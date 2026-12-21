@@ -1,0 +1,376 @@
+﻿@model CineVerse.EntityLayer.Entities.Genre
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    // Seçilebilir ikonlar (hepsi Bootstrap Icons 1.11'de mevcut)
+    var iconOptions = new List<(string Css, string Label)>
+    {
+        ("bi bi-lightning-charge", "Action"),        ("bi bi-compass", "Adventure"),
+        ("bi bi-stars", "Animation"),                ("bi bi-emoji-laughing", "Comedy"),
+        ("bi bi-fingerprint", "Crime"),              ("bi bi-camera-video", "Documentary"),
+        ("bi bi-mask", "Drama"),                     ("bi bi-magic", "Fantasy"),
+        ("bi bi-moon-stars", "Horror"),              ("bi bi-search", "Mystery"),
+        ("bi bi-heart", "Romance"),                  ("bi bi-rocket-takeoff", "Science Fiction"),
+        ("bi bi-eye", "Thriller"),                   ("bi bi-hourglass-split", "History"),
+        ("bi bi-music-note-beamed", "Music"),        ("bi bi-sun", "Western"),
+        ("bi bi-shield", "War"),                     ("bi bi-people", "Family"),
+        ("bi bi-trophy", "Sports"),                  ("bi bi-robot", "Sci-Fi / AI"),
+        ("bi bi-film", "Film"),                      ("bi bi-camera-reels", "Classic"),
+        ("bi bi-tv", "TV"),                          ("bi bi-controller", "Gaming"),
+        ("bi bi-incognito", "Spy / Noir"),           ("bi bi-balloon-heart", "Kids"),
+        ("bi bi-bug", "Monster"),                    ("bi bi-globe-americas", "World"),
+        ("bi bi-tree", "Nature"),                    ("bi bi-airplane", "Travel"),
+        ("bi bi-car-front", "Racing"),               ("bi bi-gem", "Heist"),
+        ("bi bi-fire", "Disaster"),                  ("bi bi-snow2", "Holiday"),
+        ("bi bi-water", "Ocean"),                    ("bi bi-palette", "Art"),
+        ("bi bi-book", "Biography"),                 ("bi bi-feather", "Period"),
+        ("bi bi-crosshair", "Shooter"),              ("bi bi-binoculars", "Investigation")
+    };
+
+    var selectedIcon = Model?.GenreIcon;
+    // Kayıtlı ikon listede yoksa başa ekle ki seçili gelsin
+    if (!string.IsNullOrWhiteSpace(selectedIcon) && !iconOptions.Any(x => x.Css == selectedIcon))
+    {
+        iconOptions.Insert(0, (selectedIcon, "Current icon"));
+    }
+
+    var isActive = Model?.GenreStatus ?? true;
+    var previewIcon = string.IsNullOrWhiteSpace(selectedIcon) ? "bi bi-question-lg" : selectedIcon;
+    var previewTitle = string.IsNullOrWhiteSpace(Model?.GenreTitle) ? "Genre title" : Model.GenreTitle;
+}
+
+<style>
+    /* Radio tabanlı ikon seçici (diğer stiller admin layout'tan gelir) */
+    .icon-radio {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+    }
+
+        .icon-radio + .icon-option {
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .icon-radio:checked + .icon-option {
+            background: var(--ad-accent-soft);
+            border-color: var(--ad-accent);
+            color: #ff4d7d;
+            box-shadow: 0 0 0 3px rgba(229, 9, 70, .12);
+        }
+
+        .icon-radio:focus-visible + .icon-option {
+            outline: 2px solid var(--ad-accent);
+            outline-offset: 2px;
+        }
+
+    .icon-picker__grid {
+        max-height: 260px;
+    }
+
+    .create-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    .create-card {
+        padding: 1.4rem;
+    }
+
+    .create-card__title {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 0 0 .2rem;
+    }
+
+    .create-card__desc {
+        color: var(--ad-text-2);
+        font-size: .82rem;
+        margin: 0 0 1.2rem;
+    }
+
+    .create-aside {
+        position: sticky;
+        top: calc(var(--navbar-h) + 1.5rem);
+        display: grid;
+        gap: 1rem;
+    }
+
+    .create-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: .5rem;
+        margin-top: 1.4rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--ad-border);
+    }
+
+    .validation-text {
+        display: block;
+        font-size: .76rem;
+        color: #fca5a5;
+        margin-top: .35rem;
+    }
+
+    .validation-summary-errors ul {
+        margin: 0 0 1rem;
+        padding: .75rem 1rem .75rem 2rem;
+        border-radius: var(--ad-radius);
+        background: rgba(239, 68, 68, .08);
+        border: 1px solid rgba(239, 68, 68, .3);
+        color: #fecaca;
+        font-size: .84rem;
+    }
+
+    .current-values {
+        margin: 0;
+        display: grid;
+        gap: .1rem;
+    }
+
+        .current-values div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: .55rem 0;
+            border-bottom: 1px solid var(--ad-border);
+            font-size: .84rem;
+        }
+
+            .current-values div:last-child {
+                border-bottom: 0;
+            }
+
+        .current-values dt {
+            color: var(--ad-text-3);
+            font-weight: 500;
+        }
+
+        .current-values dd {
+            margin: 0;
+            text-align: right;
+        }
+
+    .danger-zone {
+        border-color: rgba(239, 68, 68, .35);
+    }
+
+        .danger-zone p {
+            color: var(--ad-text-2);
+            font-size: .82rem;
+            margin: 0 0 1rem;
+        }
+
+    @@media (max-width: 991.98px) {
+        .create-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .create-aside {
+            position: static;
+        }
+    }
+</style>
+
+<main class="admin-content" id="adminContent" tabindex="-1">
+
+    <!-- AdminPageHeaderComponent START -->
+    <section class="page-header" aria-labelledby="pageTitle">
+        <div>
+            <span class="page-header__eyebrow"><i class="bi bi-tags-fill"></i>Content Management / Genres</span>
+            <h1 id="pageTitle">Kategori Güncelle</h1>
+            <p>Update the details of <strong>@Model?.GenreTitle</strong> <span class="id-chip">#@Model?.GenreId</span></p>
+        </div>
+        <div class="page-header__actions">
+            <a class="ad-btn" asp-action="Index"><i class="bi bi-arrow-left"></i>Back to Genres</a>
+        </div>
+    </section>
+    <!-- AdminPageHeaderComponent END -->
+    @if (Model == null)
+    {
+        <section class="ad-card">
+            <div class="empty-state">
+                <div class="empty-state__icon"><i class="bi bi-exclamation-circle"></i></div>
+                <h3>Genre Not Found</h3>
+                <p>The genre you are trying to edit does not exist or may have been deleted.</p>
+                <a class="ad-btn ad-btn--primary" asp-action="Index"><i class="bi bi-arrow-left"></i>Back to Genres</a>
+            </div>
+        </section>
+    }
+    else
+    {
+        <!-- UpdateGenreFormComponent START -->
+        <form asp-action="UpdateGenre" method="post" id="updateGenreForm" novalidate>
+            <input type="hidden" name="GenreId" value="@Model.GenreId">
+            <div asp-validation-summary="ModelOnly"></div>
+
+            <div class="create-layout">
+
+                <!-- Sol: Form alanları -->
+                <section class="ad-card create-card" aria-labelledby="formTitle">
+                    <h2 class="create-card__title" id="formTitle">Genre Details</h2>
+                    <p class="create-card__desc">Fields marked with <span style="color: var(--ad-accent)">*</span> are required.</p>
+
+                    <div class="form-grid">
+                        <!-- GenreTitle -->
+                        <div class="span-2">
+                            <label class="form-label-ad" for="GenreTitle">
+                                <span>Genre Title <span class="req">*</span></span>
+                                <small><span id="titleCount">@(Model.GenreTitle?.Length ?? 0)</span> / 80</small>
+                            </label>
+                            <input class="ad-input" type="text" id="GenreTitle" name="GenreTitle" value="@Model.GenreTitle"
+                                   maxlength="80" placeholder="e.g. Science Fiction" required autocomplete="off">
+                            <span asp-validation-for="GenreTitle" class="validation-text"></span>
+                        </div>
+
+                        <!-- GenreStatus -->
+                        <div class="span-2">
+                            <span class="form-label-ad"><span>Genre Status</span></span>
+                            <label class="ad-switch" for="GenreStatus">
+                                <span class="ad-switch__text">
+                                    <strong id="statusLabel">@(isActive ? "Active" : "Inactive")</strong>
+                                    <small>Active genres are visible on the CineVerse website</small>
+                                </span>
+                                <span class="form-check form-switch m-0 p-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="GenreStatus" name="GenreStatus" value="true" checked="@isActive">
+                                </span>
+                            </label>
+                            <!-- Checkbox işaretli değilse "false" gönderilir -->
+                            <input type="hidden" name="GenreStatus" value="false">
+                        </div>
+
+                        <!-- GenreIcon: ikon seçici -->
+                        <div class="span-2">
+                            <span class="form-label-ad" id="iconPickerLabel">
+                                <span>Genre Icon <span class="req">*</span></span>
+                                <small>@iconOptions.Count icons</small>
+                            </span>
+                            <div class="icon-picker">
+                                <div class="icon-picker__search">
+                                    <i class="bi bi-search" aria-hidden="true"></i>
+                                    <label class="visually-hidden" for="iconSearch">Search icons</label>
+                                    <input class="ad-input" type="search" id="iconSearch" placeholder="Search icons (e.g. heart, horror, music)…" autocomplete="off">
+                                </div>
+                                <div class="icon-picker__grid" role="radiogroup" aria-labelledby="iconPickerLabel">
+                                    @for (var i = 0; i < iconOptions.Count; i++)
+                                    {
+                                        var icon = iconOptions[i];
+                                        <span class="icon-picker__item" data-search="@icon.Css @icon.Label.ToLower()">
+                                            <input class="icon-radio" type="radio" name="GenreIcon" id="icon_@i" value="@icon.Css"
+                                                   checked="@(selectedIcon == icon.Css)" required>
+                                            <label class="icon-option" for="icon_@i" title="@icon.Css (@icon.Label)">
+                                                <i class="@icon.Css" aria-hidden="true"></i>
+                                                <span class="visually-hidden">@icon.Label</span>
+                                            </label>
+                                        </span>
+                                    }
+                                </div>
+                                <div class="icon-picker__foot">
+                                    <span id="selectedIconName">@(string.IsNullOrWhiteSpace(selectedIcon) ? "No icon selected" : selectedIcon)</span>
+                                    <span>Bootstrap Icons 1.11</span>
+                                </div>
+                            </div>
+                            <span asp-validation-for="GenreIcon" class="validation-text"></span>
+                        </div>
+                    </div>
+
+                    <div class="create-actions">
+                        <a class="ad-btn" asp-action="Index">Cancel</a>
+                        <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-check2"></i>Save Changes</button>
+                    </div>
+                </section>
+
+                <!-- Sağ: Önizleme, mevcut değerler, silme -->
+                <aside class="create-aside">
+                    <section class="ad-card create-card" aria-labelledby="previewTitle">
+                        <h2 class="create-card__title" id="previewTitle">Live Preview</h2>
+                        <p class="create-card__desc">How the genre will appear on the CineVerse website.</p>
+                        <div class="genre-preview" aria-live="polite">
+                            <span class="genre-preview__label">CineVerse website</span>
+                            <div class="genre-preview__row">
+                                <span class="preview-pill @(isActive ? "" : "is-inactive")" id="previewPill">
+                                    <i class="@previewIcon" data-preview-icon></i><span data-preview-title>@previewTitle</span>
+                                </span>
+                                <span class="preview-card">
+                                    <span class="genre-icon"><i class="@previewIcon" data-preview-icon></i></span>
+                                    <span><strong data-preview-title>@previewTitle</strong><small id="previewMeta">@(isActive ? "Active" : "Inactive")</small></span>
+                                </span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="ad-card create-card" aria-labelledby="currentTitle">
+                        <h2 class="create-card__title" id="currentTitle">Current Values</h2>
+                        <p class="create-card__desc">Saved in the database before your changes.</p>
+                        <dl class="current-values">
+                            <div><dt>ID</dt><dd><span class="id-chip">#@Model.GenreId</span></dd></div>
+                            <div><dt>Title</dt><dd>@Model.GenreTitle</dd></div>
+                            <div><dt>Icon</dt><dd><i class="@Model.GenreIcon me-1"></i><code class="icon-code">@Model.GenreIcon</code></dd></div>
+                            <div>
+                                <dt>Status</dt>
+                                <dd>
+                                    @if (Model.GenreStatus)
+                                    {
+                                        <span class="status-badge status-badge--active">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-badge--inactive">Inactive</span>
+                                    }
+                                </dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <section class="ad-card create-card danger-zone" aria-labelledby="dangerTitle">
+                        <h2 class="create-card__title" id="dangerTitle">Delete Genre</h2>
+                        <p>Permanently removes this genre. Genres linked to movies should be deactivated instead.</p>
+                        <a class="ad-btn ad-btn--danger" asp-action="DeleteGenre" asp-route-id="@Model.GenreId"
+                           onclick="return confirm('@Model.GenreTitle kategorisi silinsin mi?');"><i class="bi bi-trash3"></i>Delete Genre</a>
+                    </section>
+                </aside>
+            </div>
+        </form>
+        <!-- UpdateGenreFormComponent END -->
+    }
+</main>
+
+<script>
+    // Yalnızca önizleme ve ikon arama içindir; form script olmadan da çalışır.
+    (function() {
+        const form = document.getElementById('updateGenreForm');
+        if (!form) return;
+        const title = document.getElementById('GenreTitle');
+        const status = document.getElementById('GenreStatus');
+        const search = document.getElementById('iconSearch');
+
+        function updatePreview() {
+            const text = title.value.trim() || 'Genre title';
+            const checkedIcon = form.querySelector('input[name="GenreIcon"]:checked');
+            const iconClass = checkedIcon ? checkedIcon.value : 'bi bi-question-lg';
+            form.querySelectorAll('[data-preview-title]').forEach(el => el.textContent = text);
+            form.querySelectorAll('[data-preview-icon]').forEach(el => el.className = iconClass);
+            document.getElementById('titleCount').textContent = title.value.length;
+            document.getElementById('selectedIconName').textContent = checkedIcon ? iconClass : 'No icon selected';
+            document.getElementById('statusLabel').textContent = status.checked ? 'Active' : 'Inactive';
+            document.getElementById('previewMeta').textContent = status.checked ? 'Active' : 'Inactive';
+            document.getElementById('previewPill').classList.toggle('is-inactive', !status.checked);
+        }
+
+        search.addEventListener('input', function() {
+            const q = search.value.trim().toLowerCase();
+            form.querySelectorAll('.icon-picker__item').forEach(item => {
+                item.hidden = q !== '' && !item.dataset.search.includes(q);
+            });
+        });
+
+        form.addEventListener('input', updatePreview);
+        form.addEventListener('change', updatePreview);
+    })();
+</script>
+
