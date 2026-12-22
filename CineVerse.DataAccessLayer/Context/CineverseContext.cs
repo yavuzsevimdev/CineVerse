@@ -10,7 +10,7 @@ namespace CineVerse.DataAccessLayer.Context
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=localhost\\SQLEXPRESS;initial catalog=CineverseDb; integrated security=true; trust server certificate=true");
+            optionsBuilder.UseSqlServer("Server=localhost;initial catalog=CineverseDb; integrated security=true; trust server certificate=true");
         }
 
         public DbSet<Actor> Actors { get; set; }
