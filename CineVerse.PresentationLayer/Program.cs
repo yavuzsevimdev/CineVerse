@@ -1,21 +1,14 @@
-using CineVerse.BusinessLayer.Abstract;
-using CineVerse.BusinessLayer.Concrete;
-using CineVerse.DataAccessLayer.Abstract;
-using CineVerse.DataAccessLayer.Context;
-using CineVerse.DataAccessLayer.EntityFramework;
+using CineVerse.BusinessLayer.Containers;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddDbContext<CineverseContext>();
+builder.Services.AddCineVerseServices();
 
-builder.Services.AddScoped<IGenreService, GenreManager>();
-builder.Services.AddScoped<IGenreDal, EfGenreDal>();
-
-builder.Services.AddScoped<IMovieService, MovieManager>();
-builder.Services.AddScoped<IMovieDal, EfMovieDal>();
-
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+});
 
 var app = builder.Build();
 
@@ -39,11 +32,9 @@ app.MapControllerRoute(
     pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

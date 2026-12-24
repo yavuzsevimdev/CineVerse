@@ -1,6 +1,7 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
+using System.Linq.Expressions;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
@@ -33,6 +34,11 @@ namespace CineVerse.BusinessLayer.Concrete
         public Review TGetById(int id)
         {
             return _reviewDal.GetById(id);
+        }
+
+        public List<Review> TGetListByFilter(Expression<Func<Review, bool>> filter)
+        {
+            throw new NotImplementedException();
         }
 
         public void TInsert(Review entity)

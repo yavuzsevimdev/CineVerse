@@ -1,0 +1,544 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@model CineVerse.EntityLayer.Entities.Movie
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    var genreItems = ViewBag.Genres as List<SelectListItem> ?? new List<SelectListItem>();
+    var releaseYear = Model?.MovieReleaseDate.Year > 1 ? Model.MovieReleaseDate.Year.ToString() : "";
+}
+
+<style>
+    .create-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    .form-stack {
+        display: grid;
+        gap: 1.25rem;
+    }
+
+    .create-card {
+        padding: 1.4rem;
+    }
+
+    .create-card__head {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .create-card__icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        font-size: 1rem;
+        flex: 0 0 auto;
+    }
+
+    .create-card__title {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .create-card__desc {
+        color: var(--ad-text-2);
+        font-size: .8rem;
+        margin: .1rem 0 0;
+    }
+
+    .form-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.1rem 1.25rem;
+    }
+
+        .form-grid-3 .span-3 {
+            grid-column: 1 / -1;
+        }
+
+    .ad-select.w-100 {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ad-textarea {
+        width: 100%;
+        min-height: 130px;
+        padding: .7rem .8rem;
+        border-radius: var(--ad-radius);
+        border: 1px solid var(--ad-border);
+        background: var(--ad-content);
+        color: var(--ad-text);
+        font-size: .86rem;
+        line-height: 1.6;
+        resize: vertical;
+    }
+
+        .ad-textarea:focus {
+            outline: 0;
+            border-color: rgba(229, 9, 70, .6);
+            box-shadow: 0 0 0 3px rgba(229, 9, 70, .12);
+        }
+
+    .input-suffix {
+        position: relative;
+    }
+
+        .input-suffix .ad-input {
+            padding-right: 3.2rem;
+        }
+
+        .input-suffix span {
+            position: absolute;
+            right: .8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: .76rem;
+            color: var(--ad-text-3);
+            pointer-events: none;
+        }
+
+    .validation-text {
+        display: block;
+        font-size: .76rem;
+        color: #fca5a5;
+        margin-top: .35rem;
+    }
+
+        .validation-text:empty {
+            display: none;
+        }
+
+    .validation-summary-errors ul {
+        margin: 0 0 1rem;
+        padding: .75rem 1rem .75rem 2rem;
+        border-radius: var(--ad-radius);
+        background: rgba(239, 68, 68, .08);
+        border: 1px solid rgba(239, 68, 68, .3);
+        color: #fecaca;
+        font-size: .84rem;
+    }
+
+    .create-aside {
+        position: sticky;
+        top: calc(var(--navbar-h) + 1.5rem);
+        display: grid;
+        gap: 1.25rem;
+    }
+
+    .switch-list {
+        display: grid;
+        gap: .6rem;
+    }
+
+    .create-actions {
+        display: grid;
+        gap: .5rem;
+    }
+
+        .create-actions .ad-btn {
+            width: 100%;
+            height: 42px;
+        }
+
+    /* Önizleme */
+    .movie-preview {
+        position: relative;
+        border-radius: var(--ad-radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--ad-border);
+        background: #0b0f17;
+    }
+
+    .movie-preview__cover {
+        height: 120px;
+        background: linear-gradient(135deg, rgba(229, 9, 70, .25), #0b0f17) center / cover no-repeat;
+    }
+
+        .movie-preview__cover::after {
+            content: "";
+            display: block;
+            height: 100%;
+            background: linear-gradient(0deg, #0b0f17, transparent 70%);
+        }
+
+    .movie-preview__body {
+        display: flex;
+        gap: .9rem;
+        align-items: flex-end;
+        padding: 0 1rem 1rem;
+        margin-top: -60px;
+        position: relative;
+    }
+
+    .movie-preview__poster {
+        width: 78px;
+        aspect-ratio: 2 / 3;
+        border-radius: 8px;
+        overflow: hidden;
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, rgba(229, 9, 70, .3), #151a26);
+        border: 1px solid var(--ad-border);
+        font-family: var(--ad-font-display);
+        font-weight: 800;
+        font-size: 1.6rem;
+        color: rgba(255, 255, 255, .7);
+        box-shadow: 0 14px 30px -12px #000;
+        position: relative;
+    }
+
+        .movie-preview__poster img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .movie-preview__title {
+        font-family: var(--ad-font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin: 0;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .movie-preview__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .35rem .7rem;
+        font-size: .76rem;
+        color: var(--ad-text-2);
+        margin-top: .35rem;
+    }
+
+        .movie-preview__meta i {
+            color: #F5C518;
+        }
+
+    .movie-preview__tagline {
+        font-size: .78rem;
+        font-style: italic;
+        color: var(--ad-text-3);
+        padding: 0 1rem 1rem;
+        margin: 0;
+    }
+
+    @@media (max-width: 1199.98px) {
+        .form-grid-3 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 991.98px) {
+        .create-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .create-aside {
+            position: static;
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .form-grid-3 {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<main class="admin-content" id="adminContent" tabindex="-1">
+
+    <!-- AdminPageHeaderComponent START -->
+    <section class="page-header" aria-labelledby="pageTitle">
+        <div>
+            <span class="page-header__eyebrow"><i class="bi bi-film"></i>İçerik Yönetimi / Filmler</span>
+            <h1 id="pageTitle">Yeni Film Ekle</h1>
+            <p>Kataloğa yeni bir film ekleyin. Yıldızlı alanlar zorunludur.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="ad-btn" href="/Admin/AdminMovie/Index/"><i class="bi bi-arrow-left"></i>Filmlere Dön</a>
+        </div>
+    </section>
+    <!-- AdminPageHeaderComponent END -->
+    <!-- CreateMovieFormComponent START -->
+    <form method="post" id="createMovieForm" novalidate>
+        <div asp-validation-summary="ModelOnly"></div>
+
+        <div class="create-layout">
+            <div class="form-stack">
+
+                <!-- Temel Bilgiler -->
+                <section class="ad-card create-card" aria-labelledby="basicTitle">
+                    <div class="create-card__head">
+                        <span class="create-card__icon tone-accent"><i class="bi bi-card-text"></i></span>
+                        <div><h2 class="create-card__title" id="basicTitle">Temel Bilgiler</h2><p class="create-card__desc">Başlık, kategori ve açıklama</p></div>
+                    </div>
+                    <div class="form-grid">
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieTitle"><span>Film Başlığı <span class="req">*</span></span></label>
+                            <input class="ad-input" asp-for="MovieTitle" maxlength="150" placeholder="ör. Yıldızlararası" required autocomplete="off">
+                            <span asp-validation-for="MovieTitle" class="validation-text"></span>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieOriginalTitle"><span>Orijinal Başlık</span><small>Boşsa başlık kullanılır</small></label>
+                            <input class="ad-input" asp-for="MovieOriginalTitle" maxlength="150" placeholder="ör. Interstellar" autocomplete="off">
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="GenreId"><span>Kategori <span class="req">*</span></span></label>
+                            <select class="ad-select w-100" asp-for="GenreId" asp-items="genreItems" required>
+                                <option value="">Kategori seçin…</option>
+                            </select>
+                            <span asp-validation-for="GenreId" class="validation-text"></span>
+                            @if (!genreItems.Any())
+                            {
+                                <span class="validation-text">Aktif kategori bulunamadı. Önce bir kategori ekleyin.</span>
+                            }
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieSlug"><span>Slug (URL)</span><small>Otomatik oluşur</small></label>
+                            <input class="ad-input" asp-for="MovieSlug" maxlength="160" placeholder="yildizlararasi" autocomplete="off" spellcheck="false" style="font-family: var(--ad-font-mono); font-size: .82rem">
+                        </div>
+                        <div class="span-2">
+                            <label class="form-label-ad" asp-for="MovieTagline"><span>Slogan</span></label>
+                            <input class="ad-input" asp-for="MovieTagline" maxlength="200" placeholder="ör. İnsanlık Dünya'da doğdu. Burada ölmek için değil." autocomplete="off">
+                        </div>
+                        <div class="span-2">
+                            <label class="form-label-ad" asp-for="MovieDescription"><span>Açıklama <span class="req">*</span></span><small><span id="descCount">0</span> karakter</small></label>
+                            <textarea class="ad-textarea" asp-for="MovieDescription" maxlength="2000" placeholder="Filmin kısa özeti…" required></textarea>
+                            <span asp-validation-for="MovieDescription" class="validation-text"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Yayın Bilgileri -->
+                <section class="ad-card create-card" aria-labelledby="releaseTitle">
+                    <div class="create-card__head">
+                        <span class="create-card__icon tone-info"><i class="bi bi-calendar-event"></i></span>
+                        <div><h2 class="create-card__title" id="releaseTitle">Yayın Bilgileri</h2><p class="create-card__desc">Tarih, süre, puan ve teknik bilgiler</p></div>
+                    </div>
+                    <div class="form-grid-3">
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieReleaseDate"><span>Çıkış Tarihi <span class="req">*</span></span></label>
+                            <input class="ad-input" asp-for="MovieReleaseDate" type="date" asp-format="{0:yyyy-MM-dd}" required>
+                            <span asp-validation-for="MovieReleaseDate" class="validation-text"></span>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieDuration"><span>Süre <span class="req">*</span></span></label>
+                            <div class="input-suffix">
+                                <input class="ad-input" asp-for="MovieDuration" type="number" min="1" max="600" step="1" placeholder="169" required>
+                                <span>dakika</span>
+                            </div>
+                            <span asp-validation-for="MovieDuration" class="validation-text"></span>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieImdbRating"><span>IMDb Puanı</span></label>
+                            <div class="input-suffix">
+                                <input class="ad-input" asp-for="MovieImdbRating" type="number" min="0" max="10" step="0.1" placeholder="8.7">
+                                <span>/ 10</span>
+                            </div>
+                            <span asp-validation-for="MovieImdbRating" class="validation-text"></span>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieAgeRating"><span>Yaş Sınırı</span></label>
+                            <select class="ad-select w-100" asp-for="MovieAgeRating">
+                                <option value="G">G – Genel izleyici</option>
+                                <option value="PG">PG – Aile rehberliği</option>
+                                <option value="PG-13">PG-13 – 13 yaş üstü</option>
+                                <option value="R">R – 17 yaş üstü</option>
+                                <option value="NC-17">NC-17 – Yalnızca yetişkin</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieQuality"><span>Görüntü Kalitesi</span></label>
+                            <select class="ad-select w-100" asp-for="MovieQuality">
+                                <option value="HD">HD</option>
+                                <option value="Full HD">Full HD</option>
+                                <option value="4K UHD">4K UHD</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieLanguage"><span>Orijinal Dil</span></label>
+                            <input class="ad-input" asp-for="MovieLanguage" list="languageOptions" maxlength="50" placeholder="English" autocomplete="off">
+                            <datalist id="languageOptions">
+                                <option value="English"></option>
+                                <option value="Turkish"></option>
+                                <option value="French"></option>
+                                <option value="German"></option>
+                                <option value="Korean"></option>
+                                <option value="Japanese"></option>
+                                <option value="Spanish"></option>
+                            </datalist>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieCountry"><span>Ülke</span></label>
+                            <input class="ad-input" asp-for="MovieCountry" list="countryOptions" maxlength="60" placeholder="United States" autocomplete="off">
+                            <datalist id="countryOptions">
+                                <option value="United States"></option>
+                                <option value="United Kingdom"></option>
+                                <option value="Turkey"></option>
+                                <option value="France"></option>
+                                <option value="Germany"></option>
+                                <option value="South Korea"></option>
+                                <option value="Japan"></option>
+                            </datalist>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieBudget"><span>Bütçe</span></label>
+                            <div class="input-suffix">
+                                <input class="ad-input" asp-for="MovieBudget" type="number" min="0" step="1" placeholder="165000000">
+                                <span>USD</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieBoxOffice"><span>Gişe Hasılatı</span></label>
+                            <div class="input-suffix">
+                                <input class="ad-input" asp-for="MovieBoxOffice" type="number" min="0" step="1" placeholder="730000000">
+                                <span>USD</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Medya -->
+                <section class="ad-card create-card" aria-labelledby="mediaTitle">
+                    <div class="create-card__head">
+                        <span class="create-card__icon tone-success"><i class="bi bi-images"></i></span>
+                        <div><h2 class="create-card__title" id="mediaTitle">Medya</h2><p class="create-card__desc">Görsel ve video bağlantıları</p></div>
+                    </div>
+                    <div class="form-grid">
+                        <div>
+                            <label class="form-label-ad" asp-for="MoviePosterUrl"><span>Afiş URL <span class="req">*</span></span><small>Dikey (2:3)</small></label>
+                            <input class="ad-input" asp-for="MoviePosterUrl" type="url" placeholder="https://image.tmdb.org/t/p/w500/…jpg" required spellcheck="false">
+                            <span asp-validation-for="MoviePosterUrl" class="validation-text"></span>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieCoverImageUrl"><span>Kapak Görseli URL</span><small>Yatay (16:9)</small></label>
+                            <input class="ad-input" asp-for="MovieCoverImageUrl" type="url" placeholder="https://image.tmdb.org/t/p/original/…jpg" spellcheck="false">
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieTrailerUrl"><span>Fragman URL</span></label>
+                            <input class="ad-input" asp-for="MovieTrailerUrl" type="url" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false">
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="MovieVideoUrl"><span>Video URL</span></label>
+                            <input class="ad-input" asp-for="MovieVideoUrl" type="url" placeholder="https://…/film.mp4" spellcheck="false">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sağ sütun: önizleme, yayın ayarları, kaydet -->
+            <aside class="create-aside">
+                <section class="ad-card create-card" aria-labelledby="previewTitle">
+                    <div class="create-card__head">
+                        <span class="create-card__icon tone-neutral"><i class="bi bi-eye"></i></span>
+                        <div><h2 class="create-card__title" id="previewTitle">Önizleme</h2><p class="create-card__desc">Sitede böyle görünecek</p></div>
+                    </div>
+                    <div class="movie-preview" aria-live="polite">
+                        <div class="movie-preview__cover" id="previewCover"></div>
+                        <div class="movie-preview__body">
+                            <div class="movie-preview__poster"><span id="previewInitial">?</span><img id="previewPoster" src="" alt="" hidden></div>
+                            <div style="min-width: 0">
+                                <h3 class="movie-preview__title" id="previewTitleText">@(string.IsNullOrWhiteSpace(Model?.MovieTitle) ? "Film başlığı" : Model.MovieTitle)</h3>
+                                <div class="movie-preview__meta">
+                                    <span><i class="bi bi-star-fill"></i> <span id="previewImdb">–</span></span>
+                                    <span id="previewYear">@releaseYear</span>
+                                    <span id="previewGenre">Kategori</span>
+                                    <span id="previewQuality">@Model?.MovieQuality</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="movie-preview__tagline" id="previewTagline"></p>
+                    </div>
+                </section>
+
+                <section class="ad-card create-card" aria-labelledby="publishTitle">
+                    <div class="create-card__head">
+                        <span class="create-card__icon tone-warning"><i class="bi bi-toggles"></i></span>
+                        <div><h2 class="create-card__title" id="publishTitle">Yayın Ayarları</h2></div>
+                    </div>
+                    <div class="switch-list">
+                        <label class="ad-switch" for="MovieStatus">
+                            <span class="ad-switch__text"><strong>Yayında</strong><small>Kapalıysa film sitede görünmez</small></span>
+                            <span class="form-check form-switch m-0 p-0"><input class="form-check-input" asp-for="MovieStatus" role="switch"></span>
+                        </label>
+                        <label class="ad-switch" for="MovieIsFeatured">
+                            <span class="ad-switch__text"><strong>Öne Çıkan</strong><small>Ana sayfa vitrininde gösterilir</small></span>
+                            <span class="form-check form-switch m-0 p-0"><input class="form-check-input" asp-for="MovieIsFeatured" role="switch"></span>
+                        </label>
+                        <label class="ad-switch" for="MovieIsTrending">
+                            <span class="ad-switch__text"><strong>Trend</strong><small>"Trend Olanlar" listesinde gösterilir</small></span>
+                            <span class="form-check form-switch m-0 p-0"><input class="form-check-input" asp-for="MovieIsTrending" role="switch"></span>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="ad-card create-card">
+                    <div class="create-actions">
+                        <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-plus-lg"></i>Filmi Kaydet</button>
+                        <a class="ad-btn" href="/Admin/AdminMovie/Index/">Vazgeç</a>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </form>
+    <!-- CreateMovieFormComponent END -->
+</main>
+
+<script>
+    // Slug üretimi ve canlı önizleme (form script olmadan da kaydeder)
+    (function() {
+        const form = document.getElementById('createMovieForm');
+        if (!form) return;
+        const $ = (id) => document.getElementById(id);
+        const title = $('MovieTitle'), slug = $('MovieSlug'), genre = $('GenreId');
+        let slugTouched = slug.value.trim() !== '';
+
+        function toSlug(text) {
+            const map = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u' };
+            return text.toLocaleLowerCase('tr-TR')
+                .replace(/[çğıöşü]/g, (c) => map[c])
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        }
+
+        function setImage(img, url, fallback) {
+            img.hidden = !url;
+            fallback.hidden = Boolean(url);
+            if (url) { img.src = url; img.onerror = () => { img.hidden = true; fallback.hidden = false; }; }
+        }
+
+        function updatePreview() {
+            const t = title.value.trim();
+            $('previewTitleText').textContent = t || 'Film başlığı';
+            $('previewInitial').textContent = t ? t.charAt(0).toLocaleUpperCase('tr-TR') : '?';
+            $('previewImdb').textContent = $('MovieImdbRating').value || '–';
+            ('previewYear').textContent = (('MovieReleaseDate').value || '').slice(0, 4);
+            $('previewGenre').textContent = genre.value ? genre.options[genre.selectedIndex].text : 'Kategori';
+            $('previewQuality').textContent = $('MovieQuality').value;
+            $('previewTagline').textContent = $('MovieTagline').value.trim();
+            $('descCount').textContent = $('MovieDescription').value.length;
+            setImage($('previewPoster'), $('MoviePosterUrl').value.trim(), $('previewInitial'));
+            const cover = $('MovieCoverImageUrl').value.trim();
+            $('previewCover').style.backgroundImage = cover ? 'linear-gradient(0deg, #0b0f17, transparent 70%), url("' + cover.replace(/"/g, '%22') + '")' : '';
+        }
+
+        title.addEventListener('input', () => { if (!slugTouched) slug.value = toSlug(title.value); });
+        slug.addEventListener('input', () => { slugTouched = slug.value.trim() !== ''; });
+        slug.addEventListener('blur', () => { slug.value = toSlug(slug.value); });
+        form.addEventListener('input', updatePreview);
+        form.addEventListener('change', updatePreview);
+        updatePreview();
+    })();
+</script>
+

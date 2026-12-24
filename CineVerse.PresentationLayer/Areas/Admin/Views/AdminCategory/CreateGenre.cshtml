@@ -2,7 +2,7 @@
 @{
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
-    // Seçilebilir ikonlar (hepsi Bootstrap Icons 1.11'de mevcut)
+    // Seçilebilir ikonlar (Bootstrap Icons 1.11)
     var iconOptions = new (string Css, string Label)[]
     {
         ("bi bi-lightning-charge", "Action"),        ("bi bi-compass", "Adventure"),
@@ -154,12 +154,13 @@
             <p>Add a new genre to the CineVerse catalog.</p>
         </div>
         <div class="page-header__actions">
-            <a class="ad-btn" asp-action="Index"><i class="bi bi-arrow-left"></i>Back to Genres</a>
+            <a class="ad-btn" asp-action="CategoryList"><i class="bi bi-arrow-left"></i>Back to Genres</a>
         </div>
     </section>
     <!-- AdminPageHeaderComponent END -->
     <!-- CreateGenreFormComponent START -->
-    <form asp-action="CreateGenre" method="post" id="createGenreForm" novalidate>
+    <!-- Doğrulama yalnızca sunucu tarafında yapılır. -->
+    <form asp-area="Admin" asp-controller="AdminCategory" asp-action="CreateGenre" method="post" id="createGenreForm" novalidate>
         <div asp-validation-summary="ModelOnly"></div>
 
         <div class="create-layout">
@@ -174,10 +175,10 @@
                     <div class="span-2">
                         <label class="form-label-ad" for="GenreTitle">
                             <span>Genre Title <span class="req">*</span></span>
-                            <small><span id="titleCount">@(Model?.GenreTitle?.Length ?? 0)</span> / 80</small>
+                            <small><span id="titleCount">@(Model?.GenreTitle?.Length ?? 0)</span> characters</small>
                         </label>
                         <input class="ad-input" type="text" id="GenreTitle" name="GenreTitle" value="@Model?.GenreTitle"
-                               maxlength="80" placeholder="e.g. Science Fiction" required autocomplete="off">
+                               placeholder="e.g. Science Fiction" autocomplete="off">
                         <span asp-validation-for="GenreTitle" class="validation-text"></span>
                     </div>
 
@@ -215,7 +216,7 @@
                                     var icon = iconOptions[i];
                                     <span class="icon-picker__item" data-search="@icon.Css @icon.Label.ToLower()">
                                         <input class="icon-radio" type="radio" name="GenreIcon" id="icon_@i" value="@icon.Css"
-                                               checked="@(selectedIcon == icon.Css)" required>
+                                               checked="@(selectedIcon == icon.Css)">
                                         <label class="icon-option" for="icon_@i" title="@icon.Css (@icon.Label)">
                                             <i class="@icon.Css" aria-hidden="true"></i>
                                             <span class="visually-hidden">@icon.Label</span>
@@ -233,7 +234,7 @@
                 </div>
 
                 <div class="create-actions">
-                    <a class="ad-btn" asp-action="Index">Cancel</a>
+                    <a class="ad-btn" asp-action="CategoryList">Cancel</a>
                     <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-plus-lg"></i>Create Genre</button>
                 </div>
             </section>
@@ -273,7 +274,8 @@
 </main>
 
 <script>
-    // Yalnızca önizleme ve ikon arama içindir; form script olmadan da çalışır.
+    // Yalnızca canlı önizleme, karakter sayacı ve ikon arama.
+    // Form gönderimine müdahale edilmez; doğrulama sunucuya bırakılır.
     (function() {
         const form = document.getElementById('createGenreForm');
         if (!form) return;

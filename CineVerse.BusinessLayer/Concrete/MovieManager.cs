@@ -1,9 +1,8 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
+using CineVerse.BusinessLayer.Helpers;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Linq.Expressions;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
@@ -18,7 +17,7 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public void TDelete(Movie entity)
         {
-            throw new NotImplementedException();
+            _movieDal.Delete(entity);
         }
 
         public List<Movie> TGetAll()
@@ -26,19 +25,31 @@ namespace CineVerse.BusinessLayer.Concrete
             return _movieDal.GetAll();
         }
 
+        public List<Movie> TGetAllMoviesWithGenres()
+        {
+            return _movieDal.GetAllMoviesWithGenres();
+        }
+
         public Movie TGetById(int id)
         {
-            throw new NotImplementedException();
+            return _movieDal.GetById(id);
+        }
+
+        public List<Movie> TGetListByFilter(Expression<Func<Movie, bool>> filter)
+        {
+            return _movieDal.GetListByFilter(filter);
         }
 
         public void TInsert(Movie entity)
         {
-            throw new NotImplementedException();
+            entity.MovieSlug = SlugHelper.GenerateSlug(entity.MovieTitle);
+
+            _movieDal.Insert(entity);
         }
 
         public void TUpdate(Movie entity)
         {
-            throw new NotImplementedException();
+            _movieDal.Update(entity);
         }
     }
 }

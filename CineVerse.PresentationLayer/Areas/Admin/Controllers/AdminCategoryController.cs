@@ -1,5 +1,6 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
@@ -29,8 +30,19 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult CreateGenre(Genre genre)
         {
-            _genreService.TInsert(genre);
-            return RedirectToAction("CategoryList");
+            try
+            {
+                _genreService.TInsert(genre);
+                return RedirectToAction("CategoryList");
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                return View(genre);
+            }
         }
 
         public IActionResult DeleteGenre(int id)
