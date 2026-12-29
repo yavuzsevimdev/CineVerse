@@ -1,0 +1,246 @@
+﻿@model CineVerse.PresentationLayer.Models.Movies.MoviesIndexViewModel
+
+@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
+    var selectedSort = string.IsNullOrWhiteSpace(Model.Filters.SortBy)
+        ? "popular"
+        : Model.Filters.SortBy.Trim().ToLowerInvariant();
+}
+
+<!-- MovieCatalogToolbarViewComponent START -->
+
+<div class="catalog-toolbar" id="catalog-toolbar">
+
+    <div class="catalog-toolbar__top">
+
+        <div>
+
+            <h2 class="catalog-title" id="catalogTitle" tabindex="-1">
+                @Localizer["ExploreMovies"]
+            </h2>
+
+            <p class="catalog-count" aria-live="polite">
+
+                <strong data-result-count="">
+                    @Model.TotalCount
+                </strong>
+
+                <span id="resultNoun">
+                    @Localizer["Movies"]
+                </span>
+
+                @Localizer["Found"]
+
+            </p>
+
+        </div>
+
+        <div class="catalog-toolbar__controls">
+
+            <button class="btn-filter-toggle"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#filterSidebar"
+                    aria-controls="filterSidebar">
+
+                <i class="bi bi-sliders2"></i>
+
+                @Localizer["Filters"]
+
+                <span class="filter-count-badge"
+                      data-active-filter-count="">
+                </span>
+
+            </button>
+
+            <!-- SORT CONTROL -->
+            <form asp-controller="Movies"
+                  asp-action="Index"
+                  method="get"
+                  class="sort-control">
+
+                @* Preserve existing filters when changing sort order. *@
+
+                @if (!string.IsNullOrWhiteSpace(Model.Filters.Search))
+                {
+                    <input type="hidden"
+                           name="search"
+                           value="@Model.Filters.Search" />
+                }
+
+                @if (Model.Filters.GenreId.HasValue)
+                {
+                    <input type="hidden"
+                           name="genreId"
+                           value="@Model.Filters.GenreId" />
+                }
+
+                @foreach (var genreId in Model.Filters.Genres)
+                {
+                    <input type="hidden"
+                           name="genres"
+                           value="@genreId" />
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.Filters.Collection))
+                {
+                    <input type="hidden"
+                           name="collection"
+                           value="@Model.Filters.Collection" />
+                }
+
+                @if (Model.Filters.MinYear.HasValue)
+                {
+                    <input type="hidden"
+                           name="minYear"
+                           value="@Model.Filters.MinYear" />
+                }
+
+                @if (Model.Filters.MaxYear.HasValue)
+                {
+                    <input type="hidden"
+                           name="maxYear"
+                           value="@Model.Filters.MaxYear" />
+                }
+
+                @if (Model.Filters.MinRating.HasValue)
+                {
+                    <input type="hidden"
+                           name="minRating"
+                           value="@Model.Filters.MinRating.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+                }
+
+                @foreach (var duration in Model.Filters.Duration)
+                {
+                    <input type="hidden"
+                           name="duration"
+                           value="@duration" />
+                }
+
+                @foreach (var country in Model.Filters.Country)
+                {
+                    <input type="hidden"
+                           name="country"
+                           value="@country" />
+                }
+
+                @foreach (var language in Model.Filters.Language)
+                {
+                    <input type="hidden"
+                           name="language"
+                           value="@language" />
+                }
+
+                @foreach (var ageRating in Model.Filters.AgeRating)
+                {
+                    <input type="hidden"
+                           name="ageRating"
+                           value="@ageRating" />
+                }
+
+                @foreach (var quality in Model.Filters.Quality)
+                {
+                    <input type="hidden"
+                           name="quality"
+                           value="@quality" />
+                }
+
+                <input type="hidden"
+                       name="pageSize"
+                       value="@Model.PageSize" />
+
+                <label for="sortBy">
+                    @Localizer["SortBy"]
+                </label>
+
+                <select class="cv-select"
+                        id="sortBy"
+                        name="sortBy"
+                        onchange="this.form.submit()">
+
+                    <option value="popular"
+                            selected="@(selectedSort == "popular")">
+                        @Localizer["MostPopular"]
+                    </option>
+
+                    <option value="rating"
+                            selected="@(selectedSort == "rating")">
+                        @Localizer["TopRated"]
+                    </option>
+
+                    <option value="newest"
+                            selected="@(selectedSort == "newest")">
+                        @Localizer["NewestReleases"]
+                    </option>
+
+                    <option value="oldest"
+                            selected="@(selectedSort == "oldest")">
+                        @Localizer["OldestReleases"]
+                    </option>
+
+                    <option value="title-asc"
+                            selected="@(selectedSort == "title-asc")">
+                        @Localizer["TitleAZ"]
+                    </option>
+
+                    <option value="title-desc"
+                            selected="@(selectedSort == "title-desc")">
+                        @Localizer["TitleZA"]
+                    </option>
+
+                    <option value="duration-asc"
+                            selected="@(selectedSort == "duration-asc")">
+                        @Localizer["DurationShortestFirst"]
+                    </option>
+
+                    <option value="duration-desc"
+                            selected="@(selectedSort == "duration-desc")">
+                        @Localizer["DurationLongestFirst"]
+                    </option>
+
+                </select>
+
+            </form>
+
+            <!-- VIEW TOGGLE -->
+            <div class="view-toggle"
+                 role="group"
+                 aria-label="@Localizer["ChooseLayout"]">
+
+                <button class="view-toggle__btn"
+                        type="button"
+                        data-view="grid"
+                        aria-pressed="true"
+                        aria-label="@Localizer["GridView"]"
+                        title="@Localizer["GridView"]">
+
+                    <i class="bi bi-grid-3x3-gap-fill"></i>
+
+                </button>
+
+                <button class="view-toggle__btn"
+                        type="button"
+                        data-view="list"
+                        aria-pressed="false"
+                        aria-label="@Localizer["ListView"]"
+                        title="@Localizer["ListView"]">
+
+                    <i class="bi bi-view-list"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="active-filters"
+         id="activeFilters"
+         aria-label="@Localizer["ActiveFilters"]">
+    </div>
+
+</div>
+
+<!-- MovieCatalogToolbarViewComponent END -->

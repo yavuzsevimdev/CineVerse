@@ -1,0 +1,876 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Action" xml:space="preserve">
+    <value>Aksiyon</value>
+  </data>
+  <data name="ActiveFilters" xml:space="preserve">
+    <value>Aktif filtreler</value>
+  </data>
+  <data name="AddMovieToFavorites" xml:space="preserve">
+    <value>0 filmini favorilere ekle</value>
+  </data>
+  <data name="AddMovieToMyList" xml:space="preserve">
+    <value>0 filmini listeme ekle</value>
+  </data>
+  <data name="AddToFavorites" xml:space="preserve">
+    <value>Favorilere Ekle</value>
+  </data>
+  <data name="AddToMyList" xml:space="preserve">
+    <value>Listeme Ekle</value>
+  </data>
+  <data name="Admin_AccountSettings" xml:space="preserve">
+    <value>Hesap Ayarları</value>
+  </data>
+  <data name="Admin_AllNotifications" xml:space="preserve">
+    <value>Tüm Bildirimleri Gör</value>
+  </data>
+  <data name="Admin_Breadcrumb" xml:space="preserve">
+    <value>Sayfa konumu</value>
+  </data>
+  <data name="Admin_ContentManagement" xml:space="preserve">
+    <value>İçerik Yönetimi</value>
+  </data>
+  <data name="Admin_FooterNavigation" xml:space="preserve">
+    <value>Yönetim bağlantıları</value>
+  </data>
+  <data name="Admin_Fullscreen" xml:space="preserve">
+    <value>Tam Ekran</value>
+  </data>
+  <data name="Admin_FullscreenAria" xml:space="preserve">
+    <value>Tam ekran moduna geç</value>
+  </data>
+  <data name="Admin_GoToWebsite" xml:space="preserve">
+    <value>Siteye Git</value>
+  </data>
+  <data name="Admin_HelpCenter" xml:space="preserve">
+    <value>Yardım Merkezi</value>
+  </data>
+  <data name="Admin_MarkAllRead" xml:space="preserve">
+    <value>Tümünü okundu işaretle</value>
+  </data>
+  <data name="Admin_MyProfile" xml:space="preserve">
+    <value>Profilim</value>
+  </data>
+  <data name="Admin_Notifications" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="Admin_OpenWebsite" xml:space="preserve">
+    <value>CineVerse web sitesini aç</value>
+  </data>
+  <data name="Admin_ProfileMenu" xml:space="preserve">
+    <value>Profil menüsünü aç</value>
+  </data>
+  <data name="Admin_Search" xml:space="preserve">
+    <value>Yönetim panelinde ara</value>
+  </data>
+  <data name="Admin_SearchPlaceholder" xml:space="preserve">
+    <value>Sayfalarda ve ayarlarda ara...</value>
+  </data>
+  <data name="Admin_SearchResults" xml:space="preserve">
+    <value>Yönetim paneli sayfaları</value>
+  </data>
+  <data name="Admin_SidebarToggle" xml:space="preserve">
+    <value>Yan menüyü aç veya kapat</value>
+  </data>
+  <data name="Admin_SidebarToggleTitle" xml:space="preserve">
+    <value>Yan Menüyü Aç / Kapat</value>
+  </data>
+  <data name="Admin_SkipToContent" xml:space="preserve">
+    <value>Ana içeriğe geç</value>
+  </data>
+  <data name="Admin_SystemAdministrator" xml:space="preserve">
+    <value>Sistem Yöneticisi</value>
+  </data>
+  <data name="Admin_Title" xml:space="preserve">
+    <value>Yönetim Paneli</value>
+  </data>
+  <data name="Admin_UnreadNotifications" xml:space="preserve">
+    <value>Bildirimler, okunmamış 0 bildirim</value>
+  </data>
+  <data name="Admin_Version" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="AgeRating" xml:space="preserve">
+    <value>Yaş Sınırı</value>
+  </data>
+  <data name="AllGenres" xml:space="preserve">
+    <value>Tüm Türler</value>
+  </data>
+  <data name="AllMovies" xml:space="preserve">
+    <value>Tüm Filmler</value>
+  </data>
+  <data name="Animation" xml:space="preserve">
+    <value>Animasyon</value>
+  </data>
+  <data name="Any" xml:space="preserve">
+    <value>Farketmez</value>
+  </data>
+  <data name="AwardWinningMovies" xml:space="preserve">
+    <value>Ödüllü Filmler</value>
+  </data>
+  <data name="AwardWinningMoviesSubtitle" xml:space="preserve">
+    <value>Oscar kazananları ve festival efsaneleri</value>
+  </data>
+  <data name="BasedOnTotalViews" xml:space="preserve">
+    <value>Toplam izlenme sayısına göre</value>
+  </data>
+  <data name="Before2000" xml:space="preserve">
+    <value>2000 Öncesi</value>
+  </data>
+  <data name="Breadcrumb" xml:space="preserve">
+    <value>Sayfa konumu</value>
+  </data>
+  <data name="BrowseByGenre" xml:space="preserve">
+    <value>Türlere Göre Keşfet</value>
+  </data>
+  <data name="Bütçe" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CastAndCrew" xml:space="preserve">
+    <value>Oyuncular ve Ekip</value>
+  </data>
+  <data name="CatalogStatistics" xml:space="preserve">
+    <value>Katalog istatistikleri</value>
+  </data>
+  <data name="ChooseLayout" xml:space="preserve">
+    <value>Görünüm seç</value>
+  </data>
+  <data name="CineVerseHome" xml:space="preserve">
+    <value>CineVerse ana sayfa</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="ClearAll" xml:space="preserve">
+    <value>Tümünü Temizle</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>Filtreleri Temizle</value>
+  </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>Aramayı temizle</value>
+  </data>
+  <data name="CloseFilters" xml:space="preserve">
+    <value>Filtreleri kapat</value>
+  </data>
+  <data name="Comedy" xml:space="preserve">
+    <value>Komedi</value>
+  </data>
+  <data name="Common_Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Common_Inactive" xml:space="preserve">
+    <value>Pasif</value>
+  </data>
+  <data name="Common_Logout" xml:space="preserve">
+    <value>Çıkış Yap</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Common_Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="CommunityRating" xml:space="preserve">
+    <value>Topluluk Puanı</value>
+  </data>
+  <data name="Countries" xml:space="preserve">
+    <value>Ülke</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Ülke</value>
+  </data>
+  <data name="CountryAustralia" xml:space="preserve">
+    <value>Avustralya</value>
+  </data>
+  <data name="CountryCanada" xml:space="preserve">
+    <value>Kanada</value>
+  </data>
+  <data name="CountrySouthAfrica" xml:space="preserve">
+    <value>Güney Afrika</value>
+  </data>
+  <data name="CountrySouthKorea" xml:space="preserve">
+    <value>Güney Kore</value>
+  </data>
+  <data name="CountryUnitedKingdom" xml:space="preserve">
+    <value>Birleşik Krallık</value>
+  </data>
+  <data name="CountryUnitedStates" xml:space="preserve">
+    <value>Amerika Birleşik Devletleri</value>
+  </data>
+  <data name="Culture_English" xml:space="preserve">
+    <value>İngilizce</value>
+  </data>
+  <data name="Culture_SwitchToEnglish" xml:space="preserve">
+    <value>İngilizceye geç</value>
+  </data>
+  <data name="Culture_SwitchToTurkish" xml:space="preserve">
+    <value>Türkçeye geç</value>
+  </data>
+  <data name="Culture_Turkish" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="DiscoverYourNext" xml:space="preserve">
+    <value>Bir Sonraki</value>
+  </data>
+  <data name="Documentary" xml:space="preserve">
+    <value>Belgesel</value>
+  </data>
+  <data name="Drama" xml:space="preserve">
+    <value>Dram</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="DurationLongestFirst" xml:space="preserve">
+    <value>En Uzun Süre</value>
+  </data>
+  <data name="DurationShortestFirst" xml:space="preserve">
+    <value>En Kısa Süre</value>
+  </data>
+  <data name="EditorsChoice" xml:space="preserve">
+    <value>Editörün Seçimi</value>
+  </data>
+  <data name="ExploreAllMovies" xml:space="preserve">
+    <value>Tüm Filmleri Keşfet</value>
+  </data>
+  <data name="ExploreCollection" xml:space="preserve">
+    <value>Koleksiyonu Keşfet</value>
+  </data>
+  <data name="ExploreCollections" xml:space="preserve">
+    <value>Koleksiyonları Keşfet</value>
+  </data>
+  <data name="ExploreCollectionsDescription" xml:space="preserve">
+    <value>Sinemada özenle seçilmiş yolculuklar. Kataloğu filtrelemek için bir koleksiyon seç.</value>
+  </data>
+  <data name="ExploreMovie" xml:space="preserve">
+    <value>Filmi Keşfet</value>
+  </data>
+  <data name="ExploreMovies" xml:space="preserve">
+    <value>Filmleri Keşfet</value>
+  </data>
+  <data name="FavoriteMovie" xml:space="preserve">
+    <value>Favori Filmini Keşfet</value>
+  </data>
+  <data name="FeaturedMovie" xml:space="preserve">
+    <value>Öne Çıkan Film</value>
+  </data>
+  <data name="Filters" xml:space="preserve">
+    <value>Filtreler</value>
+  </data>
+  <data name="Footer_RightsReserved" xml:space="preserve">
+    <value>Tüm hakları saklıdır.</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>bulundu</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="FullCastInformationComingSoon" xml:space="preserve">
+    <value>Bu film için henüz oyuncu kadrosu bilgisi bulunmuyor.</value>
+  </data>
+  <data name="Genres" xml:space="preserve">
+    <value>Türler</value>
+  </data>
+  <data name="GenreSubtitle" xml:space="preserve">
+    <value>Tam da izlemek istediğin türü bul.</value>
+  </data>
+  <data name="GridView" xml:space="preserve">
+    <value>Izgara görünümü</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Home_BrowseMovies" xml:space="preserve">
+    <value>Filmleri Keşfet</value>
+  </data>
+  <data name="Home_ChooseSlide" xml:space="preserve">
+    <value>Slayt seç</value>
+  </data>
+  <data name="Home_DurationHoursMinutes" xml:space="preserve">
+    <value>0 sa. 1 dk.</value>
+  </data>
+  <data name="Home_DurationMinutes" xml:space="preserve">
+    <value>0 dk.</value>
+  </data>
+  <data name="Home_FeaturedMovie" xml:space="preserve">
+    <value>Öne Çıkan Film</value>
+  </data>
+  <data name="Home_FeaturedTitles" xml:space="preserve">
+    <value>Öne Çıkan Filmler</value>
+  </data>
+  <data name="Home_MoreInfo" xml:space="preserve">
+    <value>Daha Fazla Bilgi</value>
+  </data>
+  <data name="Home_NextSlide" xml:space="preserve">
+    <value>Sonraki slayt</value>
+  </data>
+  <data name="Home_NoFeaturedMovies" xml:space="preserve">
+    <value>Henüz öne çıkan film bulunmuyor.</value>
+  </data>
+  <data name="Home_NoFeaturedMoviesDescription" xml:space="preserve">
+    <value>Yeni filmlerimizi keşfetmek için film koleksiyonumuza göz at.</value>
+  </data>
+  <data name="Home_PreviousSlide" xml:space="preserve">
+    <value>Önceki slayt</value>
+  </data>
+  <data name="Home_ShowSlide" xml:space="preserve">
+    <value>Slaytı göster</value>
+  </data>
+  <data name="Home_SlidePosition" xml:space="preserve">
+    <value>Slayt 0 / 1</value>
+  </data>
+  <data name="Home_ViewDetails" xml:space="preserve">
+    <value>Detayları Gör</value>
+  </data>
+  <data name="Home_WatchTrailer" xml:space="preserve">
+    <value>Fragmanı İzle</value>
+  </data>
+  <data name="Horror" xml:space="preserve">
+    <value>Korku</value>
+  </data>
+  <data name="HourShort" xml:space="preserve">
+    <value>sa</value>
+  </data>
+  <data name="ImdbRating" xml:space="preserve">
+    <value>IMDb Puanı</value>
+  </data>
+  <data name="IMDbRatingOutOf10" xml:space="preserve">
+    <value>IMDb puanı 10 üzerinden 0</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>İngilizce</value>
+  </data>
+  <data name="LanguageFrench" xml:space="preserve">
+    <value>Fransızca</value>
+  </data>
+  <data name="LanguageGerman" xml:space="preserve">
+    <value>Almanca</value>
+  </data>
+  <data name="LanguageJapanese" xml:space="preserve">
+    <value>Japonca</value>
+  </data>
+  <data name="LanguageKorean" xml:space="preserve">
+    <value>Korece</value>
+  </data>
+  <data name="LanguageSpanish" xml:space="preserve">
+    <value>İspanyolca</value>
+  </data>
+  <data name="LanguageTurkish" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="ListView" xml:space="preserve">
+    <value>Liste görünümü</value>
+  </data>
+  <data name="MainNavigation" xml:space="preserve">
+    <value>Ana navigasyon</value>
+  </data>
+  <data name="MindBendingStories" xml:space="preserve">
+    <value>Zihin Yakan Hikâyeler</value>
+  </data>
+  <data name="MindBendingStoriesSubtitle" xml:space="preserve">
+    <value>Ters köşeler, paradokslar ve zekice kurgular</value>
+  </data>
+  <data name="MinimumImdbRating" xml:space="preserve">
+    <value>Minimum IMDb puanı</value>
+  </data>
+  <data name="MinimumRating" xml:space="preserve">
+    <value>minimum puan</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>dakika</value>
+  </data>
+  <data name="MinuteShort" xml:space="preserve">
+    <value>dk</value>
+  </data>
+  <data name="MoreInfo" xml:space="preserve">
+    <value>Daha Fazla Bilgi</value>
+  </data>
+  <data name="MoreInfoAboutMovie" xml:space="preserve">
+    <value>0 hakkında daha fazla bilgi</value>
+  </data>
+  <data name="MoreLikeThis" xml:space="preserve">
+    <value>Benzer Filmler</value>
+  </data>
+  <data name="MostPopular" xml:space="preserve">
+    <value>En Popüler</value>
+  </data>
+  <data name="MostWatchedMovies" xml:space="preserve">
+    <value>En Çok İzlenen Filmler</value>
+  </data>
+  <data name="Movie" xml:space="preserve">
+    <value>Film</value>
+  </data>
+  <data name="MovieCatalogPages" xml:space="preserve">
+    <value>Film katalog sayfaları</value>
+  </data>
+  <data name="MovieDetails" xml:space="preserve">
+    <value>Film Detayları</value>
+  </data>
+  <data name="MovieDiscoveryDescription" xml:space="preserve">
+    <value>Zamansız klasiklerden en yeni gişe rekortmenlerine kadar olağanüstü hikâyeler dünyasını keşfet.</value>
+  </data>
+  <data name="MovieFilters" xml:space="preserve">
+    <value>Film filtreleri</value>
+  </data>
+  <data name="Movies" xml:space="preserve">
+    <value>Filmler</value>
+  </data>
+  <data name="MovieSections" xml:space="preserve">
+    <value>Film bölümleri</value>
+  </data>
+  <data name="MoviesMatchYourFilters" xml:space="preserve">
+    <value>film filtrelerinize uyuyor</value>
+  </data>
+  <data name="MovieStatistics" xml:space="preserve">
+    <value>Film istatistikleri</value>
+  </data>
+  <data name="MovieVideo" xml:space="preserve">
+    <value>Film Videosu</value>
+  </data>
+  <data name="MyList" xml:space="preserve">
+    <value>Listem</value>
+  </data>
+  <data name="Navigation_Actors" xml:space="preserve">
+    <value>Oyuncular</value>
+  </data>
+  <data name="Navigation_Dashboard" xml:space="preserve">
+    <value>Kontrol Paneli</value>
+  </data>
+  <data name="Navigation_Genres" xml:space="preserve">
+    <value>Kategoriler</value>
+  </data>
+  <data name="Navigation_Home" xml:space="preserve">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Navigation_Movies" xml:space="preserve">
+    <value>Filmler</value>
+  </data>
+  <data name="Navigation_Reviews" xml:space="preserve">
+    <value>Yorumlar</value>
+  </data>
+  <data name="Navigation_Users" xml:space="preserve">
+    <value>Kullanıcılar</value>
+  </data>
+  <data name="NewAndPopular" xml:space="preserve">
+    <value>Yeni ve Popüler</value>
+  </data>
+  <data name="NewestReleases" xml:space="preserve">
+    <value>En Yeniler</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="NoDescriptionAvailable" xml:space="preserve">
+    <value>Bu film için henüz açıklama eklenmemiş.</value>
+  </data>
+  <data name="NoMediaAvailable" xml:space="preserve">
+    <value>Bu film için henüz video veya fragman eklenmemiş.</value>
+  </data>
+  <data name="NoMoviesFound" xml:space="preserve">
+    <value>Film Bulunamadı</value>
+  </data>
+  <data name="NoMoviesMatchingFilters" xml:space="preserve">
+    <value>Seçtiğiniz filtrelere uygun film bulunamadı. Filtreleri kaldırmayı deneyin.</value>
+  </data>
+  <data name="Notification_BackupCompleted" xml:space="preserve">
+    <value>Haftalık veri tabanı yedekleme işlemi tamamlandı.</value>
+  </data>
+  <data name="Notification_InactiveCategories" xml:space="preserve">
+    <value>0 kategori pasif durumda ve web sitesinde gösterilmiyor.</value>
+  </data>
+  <data name="Notification_NewSubscribers" xml:space="preserve">
+    <value>Bu hafta 0 yeni abone platforma katıldı.</value>
+  </data>
+  <data name="Notification_PendingReviews" xml:space="preserve">
+    <value>0 yeni yorum onay bekliyor.</value>
+  </data>
+  <data name="Notification_ProcessingCompleted" xml:space="preserve">
+    <value>0 filminin 4K video işleme süreci tamamlandı.</value>
+  </data>
+  <data name="OfficialTrailer" xml:space="preserve">
+    <value>Resmî Fragman</value>
+  </data>
+  <data name="OldestReleases" xml:space="preserve">
+    <value>En Eskiler</value>
+  </data>
+  <data name="OpenProfileMenu" xml:space="preserve">
+    <value>Profil menüsünü aç</value>
+  </data>
+  <data name="OpenSearch" xml:space="preserve">
+    <value>Aramayı aç</value>
+  </data>
+  <data name="OpensInNewTab" xml:space="preserve">
+    <value>Yeni sekmede açılır</value>
+  </data>
+  <data name="OpenVideo" xml:space="preserve">
+    <value>Videoyu Aç</value>
+  </data>
+  <data name="OriginalLanguage" xml:space="preserve">
+    <value>Orijinal Dil</value>
+  </data>
+  <data name="OriginalTitle" xml:space="preserve">
+    <value>Orijinal başlık: 0</value>
+  </data>
+  <data name="Over150Minutes" xml:space="preserve">
+    <value>150 dakikadan uzun</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Genel Bakış</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Sayfa</value>
+  </data>
+  <data name="PaginationInfo" xml:space="preserve">
+    <value>Toplam 2 filmden 0–1 arası gösteriliyor</value>
+  </data>
+  <data name="PlayMovieTrailer" xml:space="preserve">
+    <value>0 fragmanını oynat</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="QuickGenreNavigation" xml:space="preserve">
+    <value>Hızlı tür navigasyonu</value>
+  </data>
+  <data name="QuickRatingOptions" xml:space="preserve">
+    <value>Hızlı puan seçenekleri</value>
+  </data>
+  <data name="QuickYearRanges" xml:space="preserve">
+    <value>Hızlı yıl aralıkları</value>
+  </data>
+  <data name="RankedMovieDetails" xml:space="preserve">
+    <value>0. sıradaki 1 filmin detayları</value>
+  </data>
+  <data name="RankedMoviePoster" xml:space="preserve">
+    <value>0. sıradaki 1 film posteri</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Devamını Oku</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Son Eklenenler</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Kayıt Ol</value>
+  </data>
+  <data name="ReleaseDate" xml:space="preserve">
+    <value>Yayın Tarihi</value>
+  </data>
+  <data name="ReleaseYear" xml:space="preserve">
+    <value>Çıkış Yılı</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>Yorumlar</value>
+  </data>
+  <data name="Runtime" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="RuntimeHoursMinutes" xml:space="preserve">
+    <value>0 sa 1 dk</value>
+  </data>
+  <data name="RuntimeMinutesOnly" xml:space="preserve">
+    <value>0 dk</value>
+  </data>
+  <data name="Science Fiction" xml:space="preserve">
+    <value>Bilim Kurgu</value>
+  </data>
+  <data name="ScrollCastLeft" xml:space="preserve">
+    <value>Oyuncu kadrosunu sola kaydır</value>
+  </data>
+  <data name="ScrollCastRight" xml:space="preserve">
+    <value>Oyuncu kadrosunu sağa kaydır</value>
+  </data>
+  <data name="ScrollRecentlyAddedLeft" xml:space="preserve">
+    <value>Son eklenen filmleri sola kaydır</value>
+  </data>
+  <data name="ScrollRecentlyAddedRight" xml:space="preserve">
+    <value>Son eklenen filmleri sağa kaydır</value>
+  </data>
+  <data name="ScrollTopRatedLeft" xml:space="preserve">
+    <value>Filmleri sola kaydır</value>
+  </data>
+  <data name="ScrollTopRatedRight" xml:space="preserve">
+    <value>Filmleri sağa kaydır</value>
+  </data>
+  <data name="ScrollTopTenLeft" xml:space="preserve">
+    <value>İlk 10 filmi sola kaydır</value>
+  </data>
+  <data name="ScrollTopTenRight" xml:space="preserve">
+    <value>İlk 10 filmi sağa kaydır</value>
+  </data>
+  <data name="ScrollTrendingLeft" xml:space="preserve">
+    <value>Trend filmleri sola kaydır</value>
+  </data>
+  <data name="ScrollTrendingRight" xml:space="preserve">
+    <value>Trend filmleri sağa kaydır</value>
+  </data>
+  <data name="ScrollVideosLeft" xml:space="preserve">
+    <value>Videoları sola kaydır</value>
+  </data>
+  <data name="ScrollVideosRight" xml:space="preserve">
+    <value>Videoları sağa kaydır</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="SearchMovies" xml:space="preserve">
+    <value>Film Ara</value>
+  </data>
+  <data name="SearchMoviesAccessibility" xml:space="preserve">
+    <value>Film adı, yönetmen, tür veya yıla göre film ara</value>
+  </data>
+  <data name="SearchMoviesPlaceholder" xml:space="preserve">
+    <value>Film adı, yönetmen, tür veya yıl ara...</value>
+  </data>
+  <data name="ShareMovie" xml:space="preserve">
+    <value>Filmi Paylaş</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Giriş Yap</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Çıkış Yap</value>
+  </data>
+  <data name="SkipToMainContent" xml:space="preserve">
+    <value>Ana içeriğe geç</value>
+  </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>Sırala</value>
+  </data>
+  <data name="Starring" xml:space="preserve">
+    <value>Oyuncular</value>
+  </data>
+  <data name="Storyline" xml:space="preserve">
+    <value>Hikâye</value>
+  </data>
+  <data name="TheWorldOfCinema" xml:space="preserve">
+    <value>Sinema Dünyası</value>
+  </data>
+  <data name="Thriller" xml:space="preserve">
+    <value>Gerilim</value>
+  </data>
+  <data name="TimelessClassics" xml:space="preserve">
+    <value>Zamansız Klasikler</value>
+  </data>
+  <data name="TimelessClassicsSubtitle" xml:space="preserve">
+    <value>2000 yılından önceki unutulmaz filmler</value>
+  </data>
+  <data name="Time_DaysAgo" xml:space="preserve">
+    <value>0 gün önce</value>
+  </data>
+  <data name="Time_HoursAgo" xml:space="preserve">
+    <value>0 saat önce</value>
+  </data>
+  <data name="Time_MinutesAgo" xml:space="preserve">
+    <value>0 dakika önce</value>
+  </data>
+  <data name="Time_Yesterday" xml:space="preserve">
+    <value>Dün</value>
+  </data>
+  <data name="TitleAZ" xml:space="preserve">
+    <value>Başlık A–Z</value>
+  </data>
+  <data name="Titles" xml:space="preserve">
+    <value>film</value>
+  </data>
+  <data name="TitleZA" xml:space="preserve">
+    <value>Başlık Z–A</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="ToggleNavigation" xml:space="preserve">
+    <value>Navigasyonu aç/kapat</value>
+  </data>
+  <data name="TopRated" xml:space="preserve">
+    <value>En Yüksek Puanlı</value>
+  </data>
+  <data name="TopRatedMovies" xml:space="preserve">
+    <value>En Yüksek Puanlı Filmler</value>
+  </data>
+  <data name="TrailersAndExtras" xml:space="preserve">
+    <value>Fragmanlar ve Ekstralar</value>
+  </data>
+  <data name="Trending" xml:space="preserve">
+    <value>Trend</value>
+  </data>
+  <data name="TrendingNow" xml:space="preserve">
+    <value>Trend Filmler</value>
+  </data>
+  <data name="Under90Minutes" xml:space="preserve">
+    <value>90 dakikadan kısa</value>
+  </data>
+  <data name="VideoQuality" xml:space="preserve">
+    <value>Görüntü Kalitesi</value>
+  </data>
+  <data name="ViewAll" xml:space="preserve">
+    <value>Tümünü Gör</value>
+  </data>
+  <data name="ViewFullCast" xml:space="preserve">
+    <value>Tüm Oyuncu Kadrosunu Gör</value>
+  </data>
+  <data name="ViewFullDetails" xml:space="preserve">
+    <value>Tüm Detayları Gör</value>
+  </data>
+  <data name="ViewMovieDetails" xml:space="preserve">
+    <value>0 film detaylarını görüntüle</value>
+  </data>
+  <data name="Views" xml:space="preserve">
+    <value>İzlenme</value>
+  </data>
+  <data name="WatchAndExplore" xml:space="preserve">
+    <value>İzle ve Keşfet</value>
+  </data>
+  <data name="WatchNow" xml:space="preserve">
+    <value>Hemen İzle</value>
+  </data>
+  <data name="WatchTrailer" xml:space="preserve">
+    <value>Fragmanı İzle</value>
+  </data>
+  <data name="WeekendBlockbusters" xml:space="preserve">
+    <value>Hafta Sonu Gişe Rekortmenleri</value>
+  </data>
+  <data name="WeekendBlockbustersSubtitle" xml:space="preserve">
+    <value>Büyük ekranda izlemek için etkileyici yapımlar</value>
+  </data>
+  <data name="WorldwideBoxOffice" xml:space="preserve">
+    <value>Dünya Çapında Gişe</value>
+  </data>
+</root>

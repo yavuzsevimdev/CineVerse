@@ -1,13 +1,12 @@
 ﻿using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.DataAccessLayer.Context;
-using System;
-using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
-using System.Text;
 
 namespace CineVerse.DataAccessLayer.Repositories
 {
-    public class GenericRepository<T> : IGenericDal<T> where T : class
+    public class GenericRepository<T> : IGenericDal<T>
+        where T : class
     {
         private readonly CineverseContext _context;
 
@@ -24,17 +23,26 @@ namespace CineVerse.DataAccessLayer.Repositories
 
         public List<T> GetAll()
         {
-            return _context.Set<T>().ToList();
+            return _context.Set<T>().AsNoTracking().ToList();
         }
 
-        public T GetById(int id)
+        public T? GetById(params object[] keyValues)
         {
-            return _context.Set<T>().Find(id);
+            ArgumentNullException.ThrowIfNull(keyValues);
+
+            if (keyValues.Length == 0)
+            {
+                throw new ArgumentException("At least one primary key value is required.", nameof(keyValues));
+            }
+
+            return _context.Set<T>().Find(keyValues);
         }
 
         public List<T> GetListByFilter(Expression<Func<T, bool>> filter)
         {
-            return _context.Set<T>().Where(filter).ToList();
+            ArgumentNullException.ThrowIfNull(filter);
+
+            return _context.Set<T>().AsNoTracking().Where(filter).ToList();
         }
 
         public void Insert(T entity)

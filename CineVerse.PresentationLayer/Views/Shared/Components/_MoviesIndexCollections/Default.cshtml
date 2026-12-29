@@ -1,0 +1,79 @@
+﻿@model MovieCollectionsViewModel
+
+@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+<!-- MovieCollectionsViewComponent START -->
+
+<section class="content-section reveal is-visible"
+         id="collections"
+         aria-labelledby="collections-title">
+
+    <div class="cv-container">
+
+        <div class="section-head">
+            <div>
+                <h2 class="section-title" id="collections-title">
+                    <span class="section-title__icon">
+                        <i class="bi bi-collection"></i>
+                    </span>
+
+                    @Localizer["ExploreCollections"]
+                </h2>
+
+                <p class="section-subtitle">
+                    @Localizer["ExploreCollectionsDescription"]
+                </p>
+            </div>
+        </div>
+
+        <div class="collections-grid">
+
+            @foreach (var collection in Model.Collections)
+            {
+                var isActive = Model.SelectedCollectionKey == collection.Key;
+
+                <a asp-controller="Movies"
+                   asp-action="Index"
+                   asp-route-collection="@collection.Key"
+                   class="collection-card @collection.CssClass"
+                   data-collection="@collection.Key"
+                   aria-current="@(isActive ? "page" : null)">
+
+                    <img src="@collection.ImageUrl"
+                         alt=""
+                         loading="lazy">
+
+                    <span class="collection-card__icon">
+                        <i class="@collection.IconClass"></i>
+                    </span>
+
+                    <span class="collection-card__count">
+                        @Localizer["ExploreCollection"]
+                    </span>
+
+                    <span class="collection-card__title">
+                        @Localizer[collection.TitleKey]
+                    </span>
+
+                    <span class="collection-card__foot">
+
+                        <span class="collection-card__subtitle">
+                            @Localizer[collection.SubtitleKey]
+                        </span>
+
+                        <span class="collection-card__arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+
+                    </span>
+
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MovieCollectionsViewComponent END -->

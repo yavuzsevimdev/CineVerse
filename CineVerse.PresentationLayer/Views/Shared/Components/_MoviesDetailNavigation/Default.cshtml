@@ -1,0 +1,82 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@model CineVerse.PresentationLayer.Models.Movies.MovieDetailViewModel
+
+@inject IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
+    var reviewCount = Model.Movie?.Reviews?.Count ?? 0;
+
+    var formattedReviewCount = reviewCount.ToString(
+        "N0",
+        CultureInfo.CurrentCulture
+    );
+}
+
+<!-- MovieDetailNavigationViewComponent START -->
+<nav class="detail-tabs"
+     id="detail-tabs"
+     aria-label="@Localizer["MovieSections"]">
+
+    <div class="cv-container">
+        <ul class="detail-tabs__list">
+
+            <li>
+                <a class="detail-tab is-active"
+                   href="#overview"
+                   data-tab="overview"
+                   aria-current="true">
+
+                    <i class="bi bi-info-circle"></i>
+                    @Localizer["Overview"]
+                </a>
+            </li>
+
+            <li>
+                <a class="detail-tab"
+                   href="#cast"
+                   data-tab="cast">
+
+                    <i class="bi bi-people"></i>
+                    @Localizer["CastAndCrew"]
+                </a>
+            </li>
+
+            <li>
+                <a class="detail-tab"
+                   href="#media"
+                   data-tab="media">
+
+                    <i class="bi bi-collection-play"></i>
+                    @Localizer["TrailersAndExtras"]
+                </a>
+            </li>
+
+            <li>
+                <a class="detail-tab"
+                   href="#reviews"
+                   data-tab="reviews">
+
+                    <i class="bi bi-chat-square-quote"></i>
+                    @Localizer["Reviews"]
+
+                    <span class="detail-tab__count" id="tabReviewCount">
+                        @formattedReviewCount
+                    </span>
+                </a>
+            </li>
+
+            <li>
+                <a class="detail-tab"
+                   href="#more-like-this"
+                   data-tab="more-like-this">
+
+                    <i class="bi bi-grid"></i>
+                    @Localizer["MoreLikeThis"]
+                </a>
+            </li>
+
+        </ul>
+    </div>
+</nav>
+<!-- MovieDetailNavigationViewComponent END -->

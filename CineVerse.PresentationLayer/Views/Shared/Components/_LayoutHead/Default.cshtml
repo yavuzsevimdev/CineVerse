@@ -1,0 +1,72 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="CineVerse – Stream blockbuster movies, award-winning TV series and CineVerse Originals in stunning 4K UHD.">
+
+<meta name="theme-color" content="#080B12">
+
+<title>CineVerse – Movies & TV Series in 4K</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://image.tmdb.org">
+
+<!-- GLOBAL LAYOUT CSS -->
+<link href="~/css/layout.css"
+      rel="stylesheet"
+      asp-append-version="true" />
+
+<!-- GLOBAL COMPONENT CSS -->
+<link href="~/css/components.css"
+      rel="stylesheet"
+      asp-append-version="true" />
+
+<!-- ACCOUNT CSS -->
+@if (controller == "Account" &&
+    (action == "Login" ||
+     action == "Register" ||
+     action == "AccessDenied"))
+{
+    <link href="~/css/account.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+}
+
+<!-- HOME INDEX CSS -->
+@if (controller == "Home" && action == "Index")
+{
+    <link href="~/css/home-index.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+}
+
+<!-- MOVIES INDEX CSS -->
+@if (controller == "Movies" && action == "Index")
+{
+    <link href="~/css/movies-index.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+}
+
+<!-- MOVIES DETAIL CSS -->
+@if (controller == "Movies" && action == "Detail")
+{
+    <link href="~/css/movies-detail.css"
+          rel="stylesheet"
+          asp-append-version="true" />
+}

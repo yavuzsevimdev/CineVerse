@@ -1,0 +1,54 @@
+﻿@model MovieGenreNavigationViewModel
+
+@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+<!-- MovieGenreNavigationViewComponent START -->
+
+<nav class="genre-nav"
+     id="genre-nav"
+     aria-label="@Localizer["QuickGenreNavigation"]">
+
+    <div class="cv-container position-relative">
+
+        <ul class="genre-nav__track" id="genreNavTrack">
+
+            <!-- All Movies -->
+            <li>
+                <a asp-controller="Movies"
+                   asp-action="Index"
+                   class="genre-pill @(Model.SelectedGenreId == null ? "is-active" : "")"
+                   aria-current="@(Model.SelectedGenreId == null ? "page" : null)"
+                   data-genre="all">
+
+                    <i class="bi bi-collection-play"></i>
+                    @Localizer["AllMovies"]
+                </a>
+            </li>
+
+            <!-- Dynamic Genres -->
+            @foreach (var genre in Model.Genres)
+            {
+                var isActive = Model.SelectedGenreId == genre.GenreId;
+
+                <li>
+                    <a asp-controller="Movies"
+                       asp-action="Index"
+                       asp-route-genreId="@genre.GenreId"
+                       class="genre-pill @(isActive ? "is-active" : "")"
+                       aria-current="@(isActive ? "page" : null)"
+                       data-genre="@genre.GenreTitle"
+                       data-genre-id="@genre.GenreId">
+
+                        <i class="@genre.GenreIcon"></i>
+                        @Localizer[genre.GenreTitle]
+
+                    </a>
+                </li>
+            }
+
+        </ul>
+
+    </div>
+</nav>
+
+<!-- MovieGenreNavigationViewComponent END -->

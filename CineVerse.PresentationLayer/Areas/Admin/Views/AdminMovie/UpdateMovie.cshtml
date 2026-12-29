@@ -2,7 +2,6 @@
 @using Microsoft.AspNetCore.Mvc.Rendering
 @model CineVerse.EntityLayer.Entities.Movie
 @{
-    Layout = "~/Views/AdminLayout/Index.cshtml";
     var tr = new CultureInfo("tr-TR");
     var genreItems = ViewBag.Genres as List<SelectListItem> ?? new List<SelectListItem>();
 }

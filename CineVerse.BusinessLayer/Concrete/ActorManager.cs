@@ -1,124 +1,77 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.Tracing;
-using System.Linq.Expressions;
-using System.Text;
+using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
-    public class ActorManager : IActorService
+    public class ActorManager : GenericService<Actor>, IActorService
     {
         private readonly IActorDal _actorDal;
+        private readonly IValidator<Actor> _validator;
+        private readonly IStringLocalizer<BusinessMessages> _localizer;
 
-        public ActorManager(IActorDal actorDal)
+        public ActorManager(IActorDal actorDal, IValidator<Actor> validator, IStringLocalizer<BusinessMessages> localizer) : base(actorDal)
         {
             _actorDal = actorDal;
+            _validator = validator;
+            _localizer = localizer;
         }
 
-        public void TDelete(Actor entity)
+        public List<Actor> TGetActiveActors()
         {
-            if(entity != null)
-            {
-                _actorDal.Delete(entity);
-            }
-            else
-            {
-                //Uyarı Mesajı
-            }
+            return _actorDal.GetActiveActors();
         }
 
-        public List<Actor> TGetAll()
+        public override void TInsert(Actor entity)
         {
-            return _actorDal.GetAll();
+            NormalizeActor(entity);
+
+            _validator.ValidateAndThrow(entity);
+
+            base.TInsert(entity);
         }
 
-        public Actor TGetById(int id)
+        public override void TUpdate(Actor entity)
         {
-            return _actorDal.GetById(id);
+            if (entity.ActorId <= 0 ||
+                _actorDal.GetById(entity.ActorId) == null)
+            {
+                throw new ValidationException(
+                    _localizer["Actor_NotFound"].Value);
+            }
+
+            NormalizeActor(entity);
+
+            _validator.ValidateAndThrow(entity);
+
+            base.TUpdate(entity);
         }
 
-        public List<Actor> TGetListByFilter(Expression<Func<Actor, bool>> filter)
+        public override void TDelete(Actor entity)
         {
-            throw new NotImplementedException();
+            ArgumentNullException.ThrowIfNull(entity);
+
+            if (entity.ActorId <= 0 ||
+                _actorDal.GetById(entity.ActorId) == null)
+            {
+                throw new ValidationException(
+                    _localizer["Actor_NotFound"].Value);
+            }
+
+            base.TDelete(entity);
         }
 
-        public void TInsert(Actor entity)
+        private void NormalizeActor(Actor entity)
         {
-            if(entity.ActorName != null && entity.ActorName.Length > 5 && entity.ActorBirthPlace != null && entity.ActorNationality != null)
-            {
-                _actorDal.Insert(entity);
-            }
-            else
-            {
-                //Hata Mesajı
-            }
+            ArgumentNullException.ThrowIfNull(entity);
+
+            entity.ActorName = entity.ActorName?.Trim() ?? string.Empty;
+            entity.ActorSurname = entity.ActorSurname?.Trim() ?? string.Empty;
+            entity.ActorBirthPlace = entity.ActorBirthPlace?.Trim() ?? string.Empty;
+            entity.ActorNationality = entity.ActorNationality?.Trim() ?? string.Empty;
+            entity.ActorBiography = entity.ActorBiography?.Trim();
         }
-
-        public void TUpdate(Actor entity)
-        {
-            if (entity == null)
-            {
-                // Oyuncu bilgileri boş olamaz.
-            }
-            else if (entity.ActorId <= 0)
-            {
-                // Geçersiz oyuncu ID değeri.
-            }
-            else if (_actorDal.GetById(entity.ActorId) == null)
-            {
-                // Güncellenecek oyuncu bulunamadı.
-            }
-            else if (string.IsNullOrWhiteSpace(entity.ActorName))
-            {
-                // Oyuncu adı boş olamaz.
-            }
-            else if (entity.ActorName.Length < 2 ||
-                     entity.ActorName.Length > 50)
-            {
-                // Oyuncu adı 2-50 karakter arasında olmalıdır.
-            }
-            else if (string.IsNullOrWhiteSpace(entity.ActorSurname))
-            {
-                // Oyuncu soyadı boş olamaz.
-            }
-            else if (entity.ActorSurname.Length > 50)
-            {
-                // Oyuncu soyadı 50 karakteri geçemez.
-            }
-            else if (entity.ActorBirthDate > DateTime.Today)
-            {
-                // Doğum tarihi gelecekte olamaz.
-            }
-            else if (string.IsNullOrWhiteSpace(entity.ActorBirthPlace))
-            {
-                // Doğum yeri boş olamaz.
-            }
-            else if (string.IsNullOrWhiteSpace(entity.ActorNationality))
-            {
-                // Uyruk bilgisi boş olamaz.
-            }
-            else if (entity.ActorBiography != null &&
-                     entity.ActorBiography.Length > 2000)
-            {
-                // Biyografi 2000 karakteri geçemez.
-            }
-            else if (!string.IsNullOrWhiteSpace(entity.ActorImageUrl) &&
-                     (!Uri.TryCreate(entity.ActorImageUrl,
-                         UriKind.Absolute, out var uri) ||
-                      (uri.Scheme != Uri.UriSchemeHttp &&
-                       uri.Scheme != Uri.UriSchemeHttps)))
-            {
-                // Geçersiz görsel adresi.
-            }
-            else
-            {
-                _actorDal.Update(entity);
-            }
-        }
-
-
     }
 }

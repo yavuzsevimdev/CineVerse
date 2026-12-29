@@ -12,7 +12,7 @@
         public string ActorNationality { get; set; }
         public bool ActorStatus { get; set; }
 
-        public List<MovieActor> MovieActors { get; set; }
+        public List<MovieActor> MovieActors { get; set; } = new List<MovieActor>();
     }
 }
 

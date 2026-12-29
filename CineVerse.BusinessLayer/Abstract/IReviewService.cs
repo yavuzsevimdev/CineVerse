@@ -1,11 +1,21 @@
 ﻿using CineVerse.EntityLayer.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CineVerse.BusinessLayer.Abstract
 {
     public interface IReviewService : IGenericService<Review>
     {
+        List<Review> TGetApprovedReviewsByMovieId(int movieId);
+
+        List<Review> TGetPendingReviews();
+
+        List<Review> TGetAllReviewsWithDetails();
+
+        decimal? TGetAverageRatingByMovieId(int movieId);
+
+        int TGetApprovedReviewCountByMovieId(int movieId);
+
+        int TGetPendingReviewCount();
+
+        Review? TGetUserReviewByMovieId(string appUserId, int movieId);
     }
 }

@@ -1,0 +1,164 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@model CineVerse.PresentationLayer.Models.Movies.MovieDetailViewModel
+
+@inject IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
+    var movie = Model.Movie!;
+
+    var duration = movie.MovieDuration;
+    var durationHours = duration / 60;
+    var durationMinutes = duration % 60;
+
+    var runtime = duration switch
+    {
+        <= 0 => "—",
+        < 60 => $"{duration} {Localizer["MinuteShort"]}",
+        _ when duration % 60 == 0 =>
+            $"{duration / 60} {Localizer["HourShort"]}",
+        _ =>
+            $"{duration / 60} {Localizer["HourShort"]} {duration % 60} {Localizer["MinuteShort"]}"
+    };
+
+    var imdbRating = movie.MovieImdbRating > 0
+        ? movie.MovieImdbRating.ToString("0.0", CultureInfo.InvariantCulture)
+        : "—";
+
+    var releaseYear = movie.MovieReleaseDate != default
+        ? movie.MovieReleaseDate.Year.ToString()
+        : "—";
+
+    var country = string.IsNullOrWhiteSpace(movie.MovieCountry)
+        ? "—"
+        : movie.MovieCountry;
+
+    var language = string.IsNullOrWhiteSpace(movie.MovieLanguage)
+        ? "—"
+        : movie.MovieLanguage;
+
+    var reviews = movie.Reviews?
+        .Where(x => x.ReviewIsApproved && x.ReviewStatus)
+        .ToList() ?? new();
+
+    var reviewCount = reviews.Count;
+
+    var communityRating = reviewCount > 0
+        ? reviews.Average(x => x.ReviewRating).ToString("0.0", CultureInfo.InvariantCulture)
+        : "—";
+
+    var communityCount = reviewCount.ToString("N0", CultureInfo.CurrentCulture);
+
+    var viewCount = movie.MovieViewCount.ToString("N0", CultureInfo.CurrentCulture);
+}
+
+<!-- MovieStatisticsViewComponent START -->
+<section class="stats-section"
+         id="movie-stats"
+         aria-label="@Localizer["MovieStatistics"]">
+
+    <div class="cv-container">
+
+        <dl class="stats-bar m-0">
+
+            <!-- IMDb Rating -->
+            <div class="stat-item stat-item--imdb">
+                <dt class="stat-item__label">
+                    <i class="bi bi-star-fill"></i>
+                    @Localizer["IMDbRating"]
+                </dt>
+
+                <dd class="stat-item__value m-0">
+                    <i class="bi bi-star-fill"></i>
+                    <span id="statImdb">@imdbRating</span>
+                    <small>/10</small>
+                </dd>
+            </div>
+
+            <!-- Release Year -->
+            <div class="stat-item">
+                <dt class="stat-item__label">
+                    <i class="bi bi-calendar3"></i>
+                    @Localizer["ReleaseYear"]
+                </dt>
+
+                <dd class="stat-item__value m-0" id="statYear">
+                    @releaseYear
+                </dd>
+            </div>
+
+            <!-- Runtime -->
+            <div class="stat-item">
+                <dt class="stat-item__label">
+                    <i class="bi bi-clock"></i>
+                    @Localizer["Runtime"]
+                </dt>
+
+                <dd class="stat-item__value m-0" id="statRuntime">
+                    @runtime
+                </dd>
+            </div>
+
+            <!-- Views -->
+            <div class="stat-item">
+                <dt class="stat-item__label">
+                    <i class="bi bi-eye"></i>
+                    @Localizer["Views"]
+                </dt>
+
+                <dd class="stat-item__value m-0"
+                    id="statViews"
+                    title="@viewCount">
+                    @viewCount
+                </dd>
+            </div>
+
+            <!-- Country -->
+            <div class="stat-item">
+                <dt class="stat-item__label">
+                    <i class="bi bi-globe2"></i>
+                    @Localizer["Country"]
+                </dt>
+
+                <dd class="stat-item__value m-0"
+                    id="statCountry"
+                    title="@country">
+                    @country
+                </dd>
+            </div>
+
+            <!-- Language -->
+            <div class="stat-item">
+                <dt class="stat-item__label">
+                    <i class="bi bi-translate"></i>
+                    @Localizer["Language"]
+                </dt>
+
+                <dd class="stat-item__value m-0"
+                    id="statLanguage"
+                    title="@language">
+                    @language
+                </dd>
+            </div>
+
+            <!-- Community Rating -->
+            <div class="stat-item">
+                <dt class="stat-item__label">
+                    <i class="bi bi-people"></i>
+                    @Localizer["CommunityRating"]
+                </dt>
+
+                <dd class="stat-item__value m-0">
+                    <span id="statCommunity">@communityRating</span>
+
+                    <small id="statCommunityCount">
+                        (@communityCount)
+                    </small>
+                </dd>
+            </div>
+
+        </dl>
+
+    </div>
+</section>
+<!-- MovieStatisticsViewComponent END -->

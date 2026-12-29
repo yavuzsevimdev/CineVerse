@@ -1,0 +1,227 @@
+﻿@model MoviesIndexViewModel
+
+@using System.Globalization
+
+@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+<!-- MovieGridViewComponent START -->
+
+<div class="movie-results"
+     id="movieResults"
+     data-view="grid"
+     aria-live="polite"
+     aria-busy="false">
+
+    @foreach (var movie in Model.Movies)
+    {
+        var genreTitle = movie.Genre?.GenreTitle ?? string.Empty;
+
+        var genreSlug = genreTitle
+            .ToLowerInvariant()
+            .Replace(" ", "-");
+
+        var rating = movie.MovieImdbRating.ToString(
+            "0.0",
+            CultureInfo.InvariantCulture);
+
+        var posterUrl = !string.IsNullOrWhiteSpace(movie.MovieCoverImageUrl)
+            ? movie.MovieCoverImageUrl
+            : movie.MoviePosterUrl;
+
+        var detailUrl = Url.Action(
+            "Detail",
+            "Movies",
+            new { slug = movie.MovieSlug });
+
+        <article class="poster-card movie-card"
+                 data-content-type="movie"
+                 data-movie-id="@movie.MovieSlug"
+                 data-genre="@genreSlug"
+                 style="--i: @(Model.Movies.IndexOf(movie));">
+
+            <div class="poster-card__media"
+                 data-fallback-title="@movie.MovieTitle">
+
+                <img loading="lazy"
+                     decoding="async"
+                     src="@posterUrl"
+                     alt="@movie.MovieTitle (@movie.MovieReleaseDate.Year) movie poster">
+
+                <a class="poster-card__link"
+                   href="@detailUrl"
+                   aria-label="@Localizer["ViewMovieDetails", movie.MovieTitle]">
+                </a>
+
+                <div class="poster-card__badges">
+
+                    @if (!string.IsNullOrWhiteSpace(movie.MovieQuality))
+                    {
+                        <span class="cv-badge cv-badge--quality">
+                            @movie.MovieQuality
+                        </span>
+                    }
+
+                    @if (movie.MovieIsTrending)
+                    {
+                        <span class="cv-badge cv-badge--trend">
+                            <i class="bi bi-fire"></i>
+                            @Localizer["Trending"]
+                        </span>
+                    }
+
+                </div>
+
+                <button class="poster-card__fav js-favorite"
+                        type="button"
+                        data-movie-id="@movie.MovieSlug"
+                        aria-label="@Localizer["AddMovieToFavorites", movie.MovieTitle]"
+                        aria-pressed="false">
+
+                    <i class="bi bi-heart"></i>
+
+                </button>
+
+                <div class="movie-card__overlay">
+
+                    <button class="movie-card__play js-play"
+                            type="button"
+                            data-movie-id="@movie.MovieSlug"
+                            aria-label="@Localizer["PlayMovieTrailer", movie.MovieTitle]">
+
+                        <i class="bi bi-play-fill"></i>
+
+                    </button>
+
+                    <div class="movie-card__actions">
+
+                        <button class="btn-cv btn-cv--primary btn-cv--xs js-play"
+                                type="button"
+                                data-movie-id="@movie.MovieSlug">
+
+                            <i class="bi bi-play-fill"></i>
+                            @Localizer["WatchNow"]
+
+                        </button>
+
+                        <a class="btn-cv btn-cv--glass btn-cv--xs"
+                           href="@detailUrl"
+                           aria-label="@Localizer["MoreInfoAboutMovie", movie.MovieTitle]">
+
+                            @Localizer["MoreInfo"]
+
+                        </a>
+
+                        <button class="icon-btn js-watchlist"
+                                type="button"
+                                data-movie-id="@movie.MovieSlug"
+                                aria-label="@Localizer["AddMovieToMyList", movie.MovieTitle]"
+                                aria-pressed="false"
+                                title="@Localizer["AddToMyList"]">
+
+                            <i class="bi bi-plus-lg"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="poster-card__body movie-card__body">
+
+                <h3 class="poster-card__title">
+
+                    <a href="@detailUrl"
+                       title="@movie.MovieTitle">
+
+                        @movie.MovieTitle
+
+                    </a>
+
+                </h3>
+
+                <div class="movie-card__meta">
+
+                    <span>@movie.MovieReleaseDate.Year</span>
+
+                    @if (!string.IsNullOrWhiteSpace(genreTitle))
+                    {
+                        <span class="meta-dot">
+                            @Localizer[genreTitle]
+                        </span>
+                    }
+
+                </div>
+
+                <div class="movie-card__stats">
+
+                    <span class="imdb-score"
+                          aria-label="@Localizer["IMDbRatingOutOf10", rating]">
+
+                        <i class="bi bi-star-fill"></i>
+                        <span>@rating</span>
+
+                    </span>
+
+                    <span>
+                        @(movie.MovieDuration / 60)h @(movie.MovieDuration % 60)m
+                    </span>
+
+                    @if (!string.IsNullOrWhiteSpace(movie.MovieAgeRating))
+                    {
+                        <span class="age-rating age-rating--sm">
+                            @movie.MovieAgeRating
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </article>
+    }
+
+</div>
+
+@if (!Model.Movies.Any())
+{
+    <div class="empty-state" id="emptyState">
+
+        <div class="empty-state__visual" aria-hidden="true">
+            <i class="bi bi-camera-reels"></i>
+            <i class="bi bi-search"></i>
+        </div>
+
+        <h3>@Localizer["NoMoviesFound"]</h3>
+
+        <p>
+            @Localizer["NoMoviesMatchingFilters"]
+        </p>
+
+        <div class="empty-state__actions">
+
+            <a class="btn-cv btn-cv--primary btn-cv--sm"
+               asp-controller="Movies"
+               asp-action="Index">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+                @Localizer["ClearFilters"]
+
+            </a>
+
+            <a class="btn-cv btn-cv--glass btn-cv--sm"
+               asp-controller="Movies"
+               asp-action="Index">
+
+                <i class="bi bi-collection-play"></i>
+                @Localizer["ExploreAllMovies"]
+
+            </a>
+
+        </div>
+
+    </div>
+}
+
+<!-- MovieGridViewComponent END -->

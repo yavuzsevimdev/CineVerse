@@ -1,0 +1,622 @@
+﻿@model MovieFilterSidebarViewModel
+
+@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+<!-- MovieFilterSidebarViewComponent START -->
+
+<aside class="catalog-sidebar" aria-label="@Localizer["MovieFilters"]">
+
+    <div class="offcanvas-lg offcanvas-start filter-panel"
+         tabindex="-1"
+         id="filterSidebar"
+         aria-labelledby="filterSidebarLabel">
+
+        <div class="offcanvas-header">
+
+            <h2 class="filter-panel__title" id="filterSidebarLabel">
+                <i class="bi bi-sliders2"></i>
+                @Localizer["Filters"]
+
+                <span class="filter-count-badge"
+                      data-active-filter-count=""></span>
+            </h2>
+
+            <button type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#filterSidebar"
+                    aria-label="@Localizer["CloseFilters"]">
+            </button>
+
+        </div>
+
+        <div class="offcanvas-body">
+
+            <form id="filterForm"
+                  asp-controller="Movies"
+                  asp-action="Index"
+                  method="get"
+                  novalidate>
+
+                <div class="filter-panel__head">
+
+                    <h2 class="filter-panel__title d-none d-lg-flex">
+                        <i class="bi bi-sliders2"></i>
+                        @Localizer["Filters"]
+
+                        <span class="filter-count-badge"
+                              data-active-filter-count=""></span>
+                    </h2>
+
+                    <a class="btn-clear"
+                       asp-controller="Movies"
+                       asp-action="Index">
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        @Localizer["ClearAll"]
+
+                    </a>
+
+                </div>
+
+                <p class="filter-panel__summary">
+                    <strong data-result-count="">
+                        @Model.TotalMovieCount
+                    </strong>
+                    @Localizer["MoviesMatchYourFilters"]
+                </p>
+
+                <!-- GENRES -->
+                <div class="filter-group" data-filter-group="genres">
+
+                    <button class="filter-group__toggle"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#fg-genres"
+                            aria-expanded="true"
+                            aria-controls="fg-genres">
+
+                        <span class="group-meta">
+                            @Localizer["Genres"]
+                            <span class="group-dot"></span>
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <fieldset class="collapse show filter-group__body" id="fg-genres">
+
+                        <legend class="visually-hidden">
+                            @Localizer["Genres"]
+                        </legend>
+
+                        @foreach (var genre in Model.Genres)
+                        {
+                            <label class="cv-check @(genre.Count == 0 ? "is-empty" : "")">
+
+                                <input type="checkbox"
+                                       name="genres"
+                                       value="@genre.GenreId"
+                                       checked="@Model.SelectedGenres.Contains(genre.GenreId)" />
+
+                                <span class="cv-check__box"></span>
+
+                                <span class="cv-check__label">
+                                    @Localizer[genre.GenreTitle]
+                                </span>
+
+                                <span class="cv-check__count"
+                                      data-count-for="genres:@genre.GenreTitle">
+                                    @genre.Count
+                                </span>
+
+                            </label>
+                        }
+
+                    </fieldset>
+                </div>
+
+                <!-- RELEASE YEAR -->
+                <div class="filter-group" data-filter-group="year">
+
+                    <button class="filter-group__toggle"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#fg-year"
+                            aria-expanded="true"
+                            aria-controls="fg-year">
+
+                        <span class="group-meta">
+                            @Localizer["ReleaseYear"]
+                            <span class="group-dot"></span>
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <fieldset class="collapse show filter-group__body" id="fg-year">
+
+                        <legend class="visually-hidden">
+                            @Localizer["ReleaseYear"]
+                        </legend>
+
+                        <div class="year-range">
+
+                            <div class="cv-select-wrap">
+
+                                <small>
+                                    <label for="minYear">
+                                        @Localizer["From"]
+                                    </label>
+                                </small>
+
+                                <select class="cv-select" id="minYear" name="minYear">
+
+                                    <option value="">
+                                        @Localizer["Any"]
+                                    </option>
+
+                                    @foreach (var year in Model.Years)
+                                    {
+                                        <option value="@year"selected="@(Model.SelectedMinYear == year)">
+                                            @year
+                                        </option>
+                                    }
+
+                                </select>
+
+                            </div>
+
+                            <span class="year-range__sep pt-3">–</span>
+
+                            <div class="cv-select-wrap">
+
+                                <small>
+                                    <label for="maxYear">
+                                        @Localizer["To"]
+                                    </label>
+                                </small>
+
+                                <select class="cv-select" id="maxYear" name="maxYear">
+
+                                    <option value="">
+                                        @Localizer["Any"]
+                                    </option>
+
+                                    @foreach (var year in Model.Years)
+                                    {
+                                        <option value="@year" selected="@(Model.SelectedMaxYear == year)">
+                                            @year
+                                        </option>
+                                    }
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="chip-group" role="group"
+                             aria-label="@Localizer["QuickYearRanges"]">
+
+                            <button class="preset-chip"
+                                    type="button"
+                                    data-year-preset="2020-2025">
+                                2020–2025
+                            </button>
+
+                            <button class="preset-chip"
+                                    type="button"
+                                    data-year-preset="2010-2019">
+                                2010–2019
+                            </button>
+
+                            <button class="preset-chip"
+                                    type="button"
+                                    data-year-preset="2000-2009">
+                                2000–2009
+                            </button>
+
+                            <button class="preset-chip"
+                                    type="button"
+                                    data-year-preset="before-2000">
+                                @Localizer["Before2000"]
+                            </button>
+
+                        </div>
+
+                    </fieldset>
+                </div>
+
+                <!-- IMDb RATING -->
+                <div class="filter-group" data-filter-group="rating">
+
+                    <button class="filter-group__toggle"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#fg-rating"
+                            aria-expanded="true"
+                            aria-controls="fg-rating">
+
+                        <span class="group-meta">
+                            @Localizer["ImdbRating"]
+                            <span class="group-dot"></span>
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <fieldset class="collapse show filter-group__body" id="fg-rating">
+
+                        <legend class="visually-hidden">
+                            @Localizer["MinimumImdbRating"]
+                        </legend>
+
+                        <div class="rating-display">
+
+                            <output class="rating-display__value"
+                                    id="minRatingOutput"
+                                    for="minRating">
+
+                                <i class="bi bi-star-fill"></i>
+
+                                <span>
+                                    @(Model.SelectedMinRating == 0
+                                        ? Localizer["Any"].Value
+                                        : Model.SelectedMinRating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture))
+                                </span>
+
+                            </output>
+
+                            <small>
+                                @Localizer["MinimumRating"]
+                            </small>
+
+                        </div>
+
+                        <label class="visually-hidden" for="minRating">
+                            @Localizer["MinimumImdbRating"]
+                        </label>
+
+                        <input class="cv-range"
+                               type="range"
+                               id="minRating"
+                               name="minRating"
+                               min="0"
+                               max="9.5"
+                               step="0.1"
+                               value="@Model.SelectedMinRating.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                               style="--fill: 0%;" />
+
+                        <div class="range-scale" aria-hidden="true">
+                            <span>@Localizer["Any"]</span>
+                            <span>5</span>
+                            <span>7</span>
+                            <span>9.5</span>
+                        </div>
+
+                        <div class="chip-group" role="group"
+                             aria-label="@Localizer["QuickRatingOptions"]">
+
+                            @foreach (var rating in new[] { 9, 8, 7, 6 })
+                            {
+                                <button class="preset-chip"
+                                        type="button"
+                                        data-rating-preset="@rating">
+
+                                    <i class="bi bi-star-fill"></i>
+                                    @rating.ToString("0.0")+
+
+                                </button>
+                            }
+
+                        </div>
+
+                    </fieldset>
+                </div>
+
+                <!-- DURATION -->
+                <div class="filter-group" data-filter-group="duration">
+
+                    <button class="filter-group__toggle"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#fg-duration"
+                            aria-expanded="true"
+                            aria-controls="fg-duration">
+
+                        <span class="group-meta">
+                            @Localizer["Duration"]
+                            <span class="group-dot"></span>
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <fieldset class="collapse show filter-group__body" id="fg-duration">
+
+                        <legend class="visually-hidden">
+                            @Localizer["Duration"]
+                        </legend>
+
+                        <label class="cv-check">
+                            <input type="checkbox"
+                                   name="duration"
+                                   value="under-90"
+                                   checked="@Model.SelectedDurations.Contains("under-90")" />
+                            <span class="cv-check__box"></span>
+                            <span class="cv-check__label">@Localizer["Under90Minutes"]</span>
+                            <span class="cv-check__count" data-count-for="duration:under-90">@Model.Under90Count</span>
+                        </label>
+
+                        <label class="cv-check">
+                            <input type="checkbox"
+                                   name="duration"
+                                   value="90-120"
+                                   checked="@Model.SelectedDurations.Contains("90-120")" />
+                            <span class="cv-check__box"></span>
+                            <span class="cv-check__label">90–119 @Localizer["Minutes"]</span>
+                            <span class="cv-check__count" data-count-for="duration:90-120">@Model.From90To120Count</span>
+                        </label>
+
+                        <label class="cv-check">
+                            <input type="checkbox"
+                                   name="duration"
+                                   value="120-150"
+                                   checked="@Model.SelectedDurations.Contains("120-150")" />
+                            <span class="cv-check__box"></span>
+                            <span class="cv-check__label">120–150 @Localizer["Minutes"]</span>
+                            <span class="cv-check__count" data-count-for="duration:120-150">@Model.From120To150Count</span>
+                        </label>
+
+                        <label class="cv-check">
+                            <input type="checkbox"
+                                   name="duration"
+                                   value="over-150"
+                                   checked="@Model.SelectedDurations.Contains("over-150")" />
+                            <span class="cv-check__box"></span>
+                            <span class="cv-check__label">@Localizer["Over150Minutes"]</span>
+                            <span class="cv-check__count" data-count-for="duration:over-150">@Model.Over150Count</span>
+                        </label>
+
+                    </fieldset>
+                </div>
+
+                <!-- COUNTRY -->
+                <div class="filter-group" data-filter-group="country">
+
+                    <button class="filter-group__toggle collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#fg-country"
+                            aria-expanded="false"
+                            aria-controls="fg-country">
+
+                        <span class="group-meta">
+                            @Localizer["Country"]
+                            <span class="group-dot"></span>
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <fieldset class="collapse filter-group__body" id="fg-country">
+
+                        <legend class="visually-hidden">
+                            @Localizer["Country"]
+                        </legend>
+
+                        @foreach (var country in Model.Countries)
+                        {
+                            <label class="cv-check">
+
+                                <input type="checkbox"
+                                       name="country"
+                                       value="@country.Value"
+                                       checked="@Model.SelectedCountries.Contains(country.Value)" />
+
+                                <span class="cv-check__box"></span>
+
+                                <span class="cv-check__label">
+                                    @Localizer[country.LabelKey]
+                                </span>
+
+                                <span class="cv-check__count"
+                                      data-count-for="country:@country.Value">
+                                    @country.Count
+                                </span>
+
+                            </label>
+                        }
+
+                    </fieldset>
+                </div>
+
+                <!-- LANGUAGE -->
+                <div class="filter-group" data-filter-group="language">
+
+                    <button class="filter-group__toggle collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#fg-language"
+                            aria-expanded="false"
+                            aria-controls="fg-language">
+
+                        <span class="group-meta">
+                            @Localizer["Language"]
+                            <span class="group-dot"></span>
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <fieldset class="collapse filter-group__body" id="fg-language">
+
+                        <legend class="visually-hidden">
+                            @Localizer["Language"]
+                        </legend>
+
+                        @foreach (var language in Model.Languages)
+                        {
+                            <label class="cv-check">
+
+                                <input type="checkbox"
+                                       name="language"
+                                       value="@language.Value"
+                                       checked="@Model.SelectedLanguages.Contains(language.Value)" />
+
+                                <span class="cv-check__box"></span>
+
+                                <span class="cv-check__label">
+                                    @Localizer[language.LabelKey]
+                                </span>
+
+                                <span class="cv-check__count"
+                                      data-count-for="language:@language.Value">
+                                    @language.Count
+                                </span>
+
+                            </label>
+                        }
+
+                    </fieldset>
+                </div>
+
+                <!-- AGE RATING -->
+                <div class="filter-group" data-filter-group="ageRating">
+
+                    <button class="filter-group__toggle"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#fg-age"
+                            aria-expanded="true"
+                            aria-controls="fg-age">
+
+                        <span class="group-meta">
+                            @Localizer["AgeRating"]
+                            <span class="group-dot"></span>
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <fieldset class="collapse show filter-group__body" id="fg-age">
+
+                        <legend class="visually-hidden">
+                            @Localizer["AgeRating"]
+                        </legend>
+
+                        <div class="chip-group">
+
+                            @foreach (var age in Model.AgeRatings)
+                            {
+                                <label class="toggle-chip">
+
+                                    <input type="checkbox"
+                                           name="ageRating"
+                                           value="@age.Value"
+                                           checked="@Model.SelectedAgeRatings.Contains(age.Value)" />
+
+                                    <span>@age.Value</span>
+
+                                </label>
+                            }
+
+                        </div>
+
+                    </fieldset>
+                </div>
+
+                <!-- VIDEO QUALITY -->
+                <div class="filter-group" data-filter-group="quality">
+
+                    <button class="filter-group__toggle"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#fg-quality"
+                            aria-expanded="true"
+                            aria-controls="fg-quality">
+
+                        <span class="group-meta">
+                            @Localizer["VideoQuality"]
+                            <span class="group-dot"></span>
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <fieldset class="collapse show filter-group__body" id="fg-quality">
+
+                        <legend class="visually-hidden">
+                            @Localizer["VideoQuality"]
+                        </legend>
+
+                        <div class="chip-group">
+
+                            @foreach (var quality in Model.Qualities)
+                            {
+                                <label class="toggle-chip">
+
+                                    <input type="checkbox"
+                                           name="quality"
+                                           value="@quality.Value"
+                                           checked="@Model.SelectedQualities.Contains(quality.Value)" />
+
+                                    <span>
+                                        @if (quality.Value == "4K UHD")
+                                        {
+                                            <i class="bi bi-badge-4k"></i>
+                                        }
+
+                                        @quality.Value
+                                    </span>
+
+                                </label>
+                            }
+
+                        </div>
+
+                    </fieldset>
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="filter-panel__footer">
+
+            <a class="btn-cv btn-cv--glass filter-clear-btn"
+               asp-controller="Movies"
+               asp-action="Index">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+                <span>@Localizer["Clear"]</span>
+
+            </a>
+
+            <button class="btn-cv btn-cv--primary filter-apply-btn"
+                    type="submit"
+                    form="filterForm">
+
+                <span class="filter-apply-btn__icon">
+                    <i class="bi bi-funnel-fill"></i>
+                </span>
+
+                <span class="filter-apply-btn__content">
+                    <strong>@Localizer["Show"]</strong>
+
+                    <small>
+                        <span>@Model.TotalMovieCount</span>
+                        @Localizer["Movies"]
+                    </small>
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- MovieFilterSidebarViewComponent END -->

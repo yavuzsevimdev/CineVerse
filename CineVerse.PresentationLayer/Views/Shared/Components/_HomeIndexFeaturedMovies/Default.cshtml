@@ -1,0 +1,203 @@
+﻿@using CineVerse.EntityLayer.Entities
+@using CineVerse.PresentationLayer
+@using Microsoft.Extensions.Localization
+@using System.Globalization
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+@model IEnumerable<Movie>
+
+@{
+    var movie = Model?.FirstOrDefault();
+
+    var detailUrl = movie == null
+        ? "#"
+        : Url.Action("Detail", "Movies", new { slug = movie.MovieSlug });
+
+    var durationHours = movie?.MovieDuration / 60 ?? 0;
+    var durationMinutes = movie?.MovieDuration % 60 ?? 0;
+
+    var durationText = durationHours > 0
+        ? $"{durationHours}h {durationMinutes}m"
+        : $"{durationMinutes}m";
+
+    var ratingText = movie?.MovieImdbRating.ToString(
+        "0.0",
+        CultureInfo.InvariantCulture
+    ) ?? "0.0";
+}
+
+@if (movie != null)
+{
+    <section class="content-section reveal"
+             id="featured-movie"
+             aria-labelledby="featured-movie-title">
+
+        <div class="cv-container">
+
+            <article class="featured-banner"
+                     data-movie-id="@movie.MovieSlug">
+
+                <div class="featured-banner__media">
+
+                    <img src="@movie.MoviePosterUrl"
+                         alt="@movie.MovieTitle"
+                         loading="lazy" />
+
+                </div>
+
+                <div class="featured-banner__content">
+
+                    <div class="featured-banner__eyebrow">
+
+                        <span class="cv-badge cv-badge--accent">
+                            <i class="bi bi-award-fill"></i>
+                            @Localizer["EditorsChoice"]
+                        </span>
+
+                        @if (!string.IsNullOrWhiteSpace(movie.MovieQuality))
+                        {
+                            <span class="cv-badge cv-badge--outline">
+                                @movie.MovieQuality
+                            </span>
+                        }
+
+                    </div>
+
+                    <h2 class="featured-banner__title"
+                        id="featured-movie-title">
+
+                        @movie.MovieTitle
+
+                    </h2>
+
+                    <div class="meta-list mb-3">
+
+                        <span class="imdb">
+                            <span class="imdb__logo">IMDb</span>
+                            @ratingText
+                        </span>
+
+                        <span class="meta-dot">
+                            @movie.MovieReleaseDate.Year
+                        </span>
+
+                        @if (movie.Genre != null)
+                        {
+                            <span class="meta-dot">
+                                @movie.Genre.GenreTitle
+                            </span>
+                        }
+
+                        <span class="meta-dot">
+                            @durationText
+                        </span>
+
+                        @if (!string.IsNullOrWhiteSpace(movie.MovieAgeRating))
+                        {
+                            <span class="age-rating">
+                                @movie.MovieAgeRating
+                            </span>
+                        }
+
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(movie.MovieDescription))
+                    {
+                        <p class="featured-banner__desc">
+                            @movie.MovieDescription
+                        </p>
+                    }
+
+                    <div class="hero-actions">
+
+                        <a class="btn-cv btn-cv--light"
+                           href="@detailUrl">
+
+                            <i class="bi bi-play-fill"></i>
+                            @Localizer["WatchNow"]
+
+                        </a>
+
+                        <button class="btn-cv btn-cv--glass js-db-preview"
+                                type="button"
+                                data-movie-id="@movie.MovieSlug"
+                                data-preview-title="@movie.MovieTitle"
+                                data-preview-image="@movie.MovieCoverImageUrl"
+                                data-preview-description="@movie.MovieDescription"
+                                data-preview-rating="@ratingText"
+                                data-preview-year="@movie.MovieReleaseDate.Year"
+                                data-preview-duration="@durationText"
+                                data-preview-age="@movie.MovieAgeRating"
+                                data-preview-quality="@movie.MovieQuality"
+                                data-preview-genre="@(movie.Genre?.GenreTitle ?? "")"
+                                data-detail-url="@detailUrl">
+
+                            <i class="bi bi-info-circle"></i>
+                            @Localizer["MoreInfo"]
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+}
+
+
+<!-- ===== Shared UI: Movie Preview Modal ===== -->
+<div class="modal fade cv-modal" id="previewModal" tabindex="-1" aria-labelledby="previewTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="preview-hero">
+                <img id="previewBackdrop" src="" alt="">
+                <button class="preview-play-overlay" type="button" id="previewPlayBtn" aria-label="Play trailer"><i class="bi bi-play-fill"></i></button>
+                <div class="preview-playing" id="previewPlaying">
+                    <div>
+                        <i class="bi bi-film d-block fs-2 mb-2 text-white"></i>
+                        <span id="previewPlayingText">Loading trailer…</span>
+                        <div class="preview-playing__bar"><span></span></div>
+                    </div>
+                </div>
+                <div class="preview-hero__content">
+                    <span class="cv-badge cv-badge--accent" id="previewBadge">Movie</span>
+                    <h2 class="preview-hero__title" id="previewTitle">Title</h2>
+                    <div class="hero-actions">
+                        <a class="btn-cv btn-cv--primary btn-cv--sm" id="previewWatch" href="#"><i class="bi bi-play-fill"></i>Watch Now</a>
+                        <button class="btn-icon-circle js-watchlist" type="button" id="previewList" data-movie-id="" aria-label="Add to My List"><i class="bi bi-plus-lg"></i></button>
+                        <button class="btn-icon-circle js-favorite-circle" type="button" id="previewFav" data-movie-id="" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+            <button class="preview-close" type="button" data-bs-dismiss="modal" aria-label="Close preview"><i class="bi bi-x-lg"></i></button>
+            <div class="preview-body">
+
+                <div class="meta-list" id="previewMeta"></div>
+
+                <p class="preview-desc" id="previewDesc"></p>
+
+                <dl class="preview-facts">
+                    <div>
+                        <dt>@Localizer["Genres"]</dt>
+                        <dd id="previewGenres"></dd>
+                    </div>
+                </dl>
+
+                <a class="link-arrow mt-3"
+                   id="previewDetailLink"
+                   href="#">
+
+                    @Localizer["ViewFullDetails"]
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>

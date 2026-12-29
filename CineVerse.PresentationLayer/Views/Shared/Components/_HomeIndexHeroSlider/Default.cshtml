@@ -1,0 +1,270 @@
+﻿@using CineVerse.EntityLayer.Entities
+@using CineVerse.PresentationLayer
+@using Microsoft.Extensions.Localization
+@using System.Globalization
+@model List<Movie>
+
+@inject IStringLocalizer<SharedResource> HeroLocalizer
+
+@{
+    string FormatDuration(int totalMinutes)
+    {
+        var hours = totalMinutes / 60;
+        var minutes = totalMinutes % 60;
+
+        return hours > 0
+            ? HeroLocalizer["Home_DurationHoursMinutes", hours, minutes].Value
+            : HeroLocalizer["Home_DurationMinutes", minutes].Value;
+    }
+}
+
+@if (Model == null || !Model.Any())
+{
+    <section class="hero" id="hero"
+             aria-label="@HeroLocalizer["Home_FeaturedTitles"]">
+
+        <div class="cv-container hero-slide__content">
+            <div class="hero-slide__inner">
+                <h1 class="hero-title">
+                    @HeroLocalizer["Home_NoFeaturedMovies"]
+                </h1>
+
+                <p class="hero-desc">
+                    @HeroLocalizer["Home_NoFeaturedMoviesDescription"]
+                </p>
+
+                <div class="hero-actions">
+                    <a asp-controller="Movies"
+                       asp-action="Index"
+                       class="btn-cv btn-cv--primary">
+
+                        <i class="bi bi-film"></i>
+                        @HeroLocalizer["Home_BrowseMovies"]
+
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+}
+else
+{
+    <section class="hero"
+             id="hero"
+             aria-roledescription="carousel"
+             aria-label="@HeroLocalizer["Home_FeaturedTitles"]"
+             data-slide-label="@HeroLocalizer["Home_ShowSlide"]">
+
+        <div class="hero-slides" id="heroSlides">
+
+            @for (var i = 0; i < Model.Count; i++)
+            {
+                var movie = Model[i];
+
+                var isFirstSlide = i == 0;
+
+                var description = !string.IsNullOrWhiteSpace(movie.MovieTagline)
+                    ? movie.MovieTagline
+                    : movie.MovieDescription;
+
+                <article class="hero-slide @(isFirstSlide ? "is-active" : "")"
+                         data-movie-id="@movie.MovieId"
+                         data-content-type="movie"
+                         aria-roledescription="slide"
+                         aria-label="@HeroLocalizer["Home_SlidePosition", i + 1, Model.Count]"
+                         aria-hidden="@(!isFirstSlide ? "true" : "false")">
+
+                    <!-- BACKGROUND IMAGE -->
+                    <div class="hero-slide__media">
+
+                        @if (!string.IsNullOrWhiteSpace(movie.MoviePosterUrl))
+                        {
+                            <img src="@movie.MoviePosterUrl"
+                                 alt="@movie.MovieTitle"
+                                 loading="@(isFirstSlide ? "eager" : "lazy")"
+                                 fetchpriority="@(isFirstSlide ? "high" : "auto")" />
+                        }
+
+                    </div>
+
+                    <!-- CINEMATIC OVERLAYS -->
+                    <div class="hero-slide__overlay hero-slide__overlay--h"></div>
+                    <div class="hero-slide__overlay hero-slide__overlay--v"></div>
+                    <div class="hero-slide__overlay hero-slide__overlay--vignette"></div>
+
+                    <!-- CONTENT -->
+                    <div class="cv-container hero-slide__content">
+
+                        <div class="hero-slide__inner">
+
+                            <!-- BADGES -->
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+
+                                <span class="cv-badge cv-badge--accent">
+                                    <i class="bi bi-fire"></i>
+                                    @HeroLocalizer["Home_FeaturedMovie"]
+                                </span>
+
+                                @if (!string.IsNullOrWhiteSpace(movie.MovieQuality))
+                                {
+                                    <span class="cv-badge cv-badge--outline">
+                                        @movie.MovieQuality
+                                    </span>
+                                }
+
+                            </div>
+
+                            <!-- MOVIE TITLE -->
+                            <h1 class="hero-title">
+                                @movie.MovieTitle
+                            </h1>
+
+                            <!-- MOVIE METADATA -->
+                            <div class="meta-list hero-meta">
+
+                                <span class="imdb">
+                                    <span class="imdb__logo">IMDb</span>
+
+                                    @movie.MovieImdbRating.ToString(
+                                        "0.0",
+                                        CultureInfo.InvariantCulture)
+                                </span>
+
+                                <span class="meta-dot">
+                                    @movie.MovieReleaseDate.Year
+                                </span>
+
+                                @if (movie.Genre != null)
+                                {
+                                    <span class="meta-dot">
+                                        @movie.Genre.GenreTitle
+                                    </span>
+                                }
+
+                                @if (movie.MovieDuration > 0)
+                                {
+                                    <span class="meta-dot">
+                                        @FormatDuration(movie.MovieDuration)
+                                    </span>
+                                }
+
+                                @if (!string.IsNullOrWhiteSpace(movie.MovieAgeRating))
+                                {
+                                    <span class="age-rating">
+                                        @movie.MovieAgeRating
+                                    </span>
+                                }
+
+                            </div>
+
+                            <!-- MOVIE DESCRIPTION -->
+                            <p class="hero-desc">
+                                @description
+                            </p>
+
+                            <!-- ACTIONS -->
+                            <div class="hero-actions">
+
+                                @if (!string.IsNullOrWhiteSpace(movie.MovieTrailerUrl))
+                                {
+                                    <a href="@movie.MovieTrailerUrl"
+                                       class="btn-cv btn-cv--primary"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+
+                                        <i class="bi bi-play-fill"></i>
+                                        @HeroLocalizer["Home_WatchTrailer"]
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Movies"
+                                       asp-action="Detail"
+                                       asp-route-slug="@movie.MovieSlug"
+                                       class="btn-cv btn-cv--primary">
+
+                                        <i class="bi bi-play-fill"></i>
+                                        @HeroLocalizer["Home_ViewDetails"]
+
+                                    </a>
+                                }
+
+                                <a asp-controller="Movies"
+                                   asp-action="Detail"
+                                   asp-route-slug="@movie.MovieSlug"
+                                   class="btn-cv btn-cv--glass">
+
+                                    <i class="bi bi-info-circle"></i>
+                                    @HeroLocalizer["Home_MoreInfo"]
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+
+        <!-- HERO CONTROLS -->
+        <div class="hero-controls">
+
+            <div class="cv-container">
+
+                <div class="d-flex align-items-center">
+
+                    <div class="hero-indicators"
+                         id="heroIndicators"
+                         role="tablist"
+                         aria-label="@HeroLocalizer["Home_ChooseSlide"]">
+                    </div>
+
+                    <div class="hero-counter" aria-hidden="true">
+
+                        <strong id="heroCurrent">01</strong>
+
+                        /
+
+                        <span id="heroTotal">
+                            @Model.Count.ToString("D2")
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- PREVIOUS / NEXT -->
+                <div class="hero-arrows">
+
+                    <button class="hero-arrow"
+                            type="button"
+                            id="heroPrev"
+                            aria-label="@HeroLocalizer["Home_PreviousSlide"]">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </button>
+
+                    <button class="hero-arrow"
+                            type="button"
+                            id="heroNext"
+                            aria-label="@HeroLocalizer["Home_NextSlide"]">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+}

@@ -28,6 +28,9 @@
         public DateTime MovieCreatedDate { get; set; }
 
         public int? GenreId { get; set; }
-        public Genre Genre { get; set; }
+        public Genre? Genre { get; set; }
+
+        public List<MovieActor> MovieActors { get; set; } = new List<MovieActor>();
+        public List<Review> Reviews { get; set; } = new List<Review>();
     }
 }

@@ -13,10 +13,11 @@
         public int ReviewLikeCount { get; set; }
 
         public int MovieId { get; set; }
-        public Movie Movie { get; set; }
+        public Movie Movie { get; set; } = null!;
 
-        public int AppUserId { get; set; }
-        public AppUser AppUser { get; set; }
+        public string AppUserId { get; set; } = string.Empty;
+
+        public AppUser AppUser { get; set; } = null!;
     }
 }
 

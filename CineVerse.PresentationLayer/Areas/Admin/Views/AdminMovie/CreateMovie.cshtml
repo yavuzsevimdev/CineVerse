@@ -1,7 +1,6 @@
 ﻿@using Microsoft.AspNetCore.Mvc.Rendering
 @model CineVerse.EntityLayer.Entities.Movie
 @{
-    Layout = "~/Views/AdminLayout/Index.cshtml";
     var genreItems = ViewBag.Genres as List<SelectListItem> ?? new List<SelectListItem>();
     var releaseYear = Model?.MovieReleaseDate.Year > 1 ? Model.MovieReleaseDate.Year.ToString() : "";
 }

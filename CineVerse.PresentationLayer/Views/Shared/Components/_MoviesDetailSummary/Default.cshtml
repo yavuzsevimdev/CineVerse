@@ -1,0 +1,396 @@
+﻿@using System.Globalization
+@using CineVerse.EntityLayer.Entities
+@model CineVerse.PresentationLayer.Models.Movies.MovieDetailSummaryViewModel
+
+@{
+    var reviews = Model.ApprovedReviews ?? new List<Review>();
+
+    var ratingCount = reviews.Count;
+
+    var distribution = Enumerable.Range(1, 10)
+        .Select(score => new
+        {
+            Score = score,
+            Count = reviews.Count(x => x.ReviewRating == score)
+        })
+        .ToList();
+
+    var maxDistributionCount =
+        distribution.Max(x => x.Count);
+
+    var averageText =
+        Model.CommunityAverageRating.HasValue
+            ? Model.CommunityAverageRating.Value.ToString(
+                "0.0",
+                CultureInfo.InvariantCulture)
+            : "—";
+
+    var returnUrl =
+        $"{Context.Request.Path}{Context.Request.QueryString}#reviews";
+}
+
+<section class="detail-section"
+         id="reviews"
+         data-tab-section="reviews"
+         aria-labelledby="reviews-title">
+
+    <div class="cv-container">
+
+        <span class="section-kicker">Community</span>
+
+        <h2 class="section-title mb-2" id="reviews-title">
+            Ratings &amp; Reviews
+        </h2>
+
+        @if (TempData["ReviewSuccess"] is string successMessage)
+        {
+            <div class="alert alert-success" role="status">
+                @successMessage
+            </div>
+        }
+
+        @if (TempData["ReviewError"] is string errorMessage)
+        {
+            <div class="alert alert-danger" role="alert">
+                @errorMessage
+            </div>
+        }
+
+        <!-- RATING SUMMARY -->
+        <div class="rating-layout">
+
+            <!-- COMMUNITY -->
+            <div class="rating-card rating-card--community">
+
+                <div class="rating-card__label">
+                    <i class="bi bi-people-fill"></i>
+                    CineVerse Community
+                </div>
+
+                <div class="rating-big">
+                    <strong id="communityAverage">
+                        @averageText
+                    </strong>
+                    <span>/ 10</span>
+                </div>
+
+                <div class="rating-stars" id="communityStars"
+                     aria-label="Community average rating">
+
+                    @for (var star = 1; star <= 10; star++)
+                    {
+                        var isFilled =
+                            Model.CommunityAverageRating.HasValue &&
+                            star <= (int)Math.Round(
+                                Model.CommunityAverageRating.Value,
+                                MidpointRounding.AwayFromZero);
+
+                        <i class="bi @(isFilled ? "bi-star-fill" : "bi-star")"></i>
+                    }
+
+                </div>
+
+                <p class="rating-card__count">
+                    <strong id="communityCount">@ratingCount</strong>
+                    approved ratings and reviews
+                </p>
+
+                <div class="imdb-compare">
+
+                    <span class="imdb">
+                        <span class="imdb__logo">IMDb</span>
+
+                        <span>
+                            @Model.Movie.MovieImdbRating.ToString("0.0")
+                        </span>
+                    </span>
+
+                    <small>IMDb rating</small>
+
+                </div>
+
+            </div>
+
+            <!-- RATING DISTRIBUTION -->
+            <div class="rating-card">
+
+                <div class="rating-card__label">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    Rating Distribution
+                </div>
+
+                <div class="dist-chart" id="distChart"
+                     aria-hidden="true">
+
+                    @foreach (var item in distribution)
+                    {
+                        var height = maxDistributionCount == 0
+                            ? 0
+                            : (double)item.Count / maxDistributionCount * 100;
+
+                        var heightCss =
+                            height.ToString("0.##", CultureInfo.InvariantCulture) + "%";
+
+                        <span style="height:@heightCss"
+                              title="@item.Score/10: @item.Count ratings">
+                        </span>
+                    }
+
+                </div>
+
+                <div class="dist-rows" id="distRows">
+
+                    @foreach (var item in distribution.OrderByDescending(x => x.Score))
+                    {
+                        var width = maxDistributionCount == 0
+                            ? 0
+                            : (double)item.Count / maxDistributionCount * 100;
+
+                        var percentage = ratingCount == 0
+                            ? 0
+                            : (double)item.Count / ratingCount * 100;
+
+                        var widthCss =
+                            width.ToString("0.##", CultureInfo.InvariantCulture) + "%";
+
+                        var percentageText =
+                            percentage.ToString("0.0", CultureInfo.InvariantCulture) + "%";
+
+                        <div class="dist-row">
+
+                            <span class="dist-row__score">
+                                @item.Score
+                                <i class="bi bi-star-fill"></i>
+                            </span>
+
+                            <span class="dist-row__bar"
+                                  role="img"
+                                  aria-label="@item.Score stars: @percentageText">
+
+                                <span style="width:@widthCss"></span>
+
+                            </span>
+
+                            <span class="dist-row__pct">
+                                @percentageText
+                            </span>
+
+                        </div>
+                    }
+
+                </div>
+
+                @if (ratingCount == 0)
+                {
+                    <p class="text-secondary small mt-3 mb-0">
+                        Rating distribution will appear after the first approved review.
+                    </p>
+                }
+
+            </div>
+
+        </div>
+
+        <!-- USER REVIEWS -->
+        <div class="reviews-toolbar">
+
+            <h3>
+                User Reviews
+                <span id="reviewsShownCount">
+                    (@ratingCount)
+                </span>
+            </h3>
+
+            <div class="reviews-toolbar__controls">
+
+                @if (!Model.IsAuthenticated)
+                {
+                    <a class="btn-cv btn-cv--primary btn-cv--sm"
+                       asp-controller="Account"
+                       asp-action="Login"
+                       asp-route-returnUrl="@returnUrl">
+
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Sign In to Write a Review
+
+                    </a>
+                }
+                else if (Model.CurrentUserReview == null)
+                {
+                    <button class="btn-cv btn-cv--primary btn-cv--sm"
+                            type="button"
+                            id="writeReviewBtn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#reviewModal">
+
+                        <i class="bi bi-pencil-square"></i>
+                        Write a Review
+
+                    </button>
+                }
+                else if (!Model.CurrentUserReview.ReviewStatus)
+                {
+                    <button class="btn-cv btn-cv--glass btn-cv--sm"
+                            type="button"
+                            disabled>
+
+                        <i class="bi bi-info-circle"></i>
+                        Review Unavailable
+
+                    </button>
+                }
+                else if (!Model.CurrentUserReview.ReviewIsApproved)
+                {
+                    <button class="btn-cv btn-cv--glass btn-cv--sm"
+                            type="button"
+                            disabled>
+
+                        <i class="bi bi-clock-history"></i>
+                        Review Pending Approval
+
+                    </button>
+                }
+                else
+                {
+                    <button class="btn-cv btn-cv--glass btn-cv--sm"
+                            type="button"
+                            disabled>
+
+                        <i class="bi bi-check-circle"></i>
+                        You Have Reviewed This Movie
+
+                    </button>
+                }
+
+            </div>
+
+        </div>
+
+        <!-- REVIEW CARDS -->
+        <div class="reviews-grid" id="reviewsGrid" aria-live="polite">
+
+            @if (reviews.Count == 0)
+            {
+                <article class="review-card">
+                    <div class="review-card__body">
+                        <h3 class="review-card__title">
+                            No approved reviews yet
+                        </h3>
+
+                        <p class="review-card__text">
+                            Be the first to share your thoughts about this movie.
+                        </p>
+                    </div>
+                </article>
+            }
+            else
+            {
+                @foreach (var review in reviews)
+                {
+                    var authorName = review.AppUser?.Name;
+
+                    if (string.IsNullOrWhiteSpace(authorName))
+                    {
+                        authorName = review.AppUser?.UserName ?? "CineVerse User";
+                    }
+
+                    var initials = string.Concat(
+                        authorName
+                            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                            .Take(2)
+                            .Select(x => x[0]))
+                        .ToUpperInvariant();
+
+                    var isOwnReview =
+                        Model.CurrentUserReview?.ReviewId == review.ReviewId;
+
+                    <article class="review-card @(isOwnReview ? "is-own" : "")"
+                             data-review-id="@review.ReviewId">
+
+                        <header class="review-card__head">
+
+                            <span class="review-avatar"
+                                  aria-hidden="true"
+                                  style="--hue:@(Math.Abs(review.ReviewId * 47 % 360))">
+
+                                @initials
+
+                            </span>
+
+                            <div>
+
+                                <p class="review-card__author">
+                                    <span>@authorName</span>
+
+                                    @if (isOwnReview)
+                                    {
+                                        <span class="own-badge">You</span>
+                                    }
+                                </p>
+
+                                <time class="review-card__date"
+                                      datetime="@review.ReviewDate.ToString("yyyy-MM-dd")">
+
+                                    @review.ReviewDate.ToLocalTime().ToString("dd MMM yyyy")
+
+                                </time>
+
+                            </div>
+
+                            <span class="review-score"
+                                  aria-label="Rated @review.ReviewRating out of 10">
+
+                                <i class="bi bi-star-fill"></i>
+
+                                <span>@review.ReviewRating</span>
+
+                                <small>/10</small>
+
+                            </span>
+
+                        </header>
+
+                        <h3 class="review-card__title">
+
+                            <span>@review.ReviewTitle</span>
+
+                            @if (review.ReviewContainsSpoiler)
+                            {
+                                <span class="spoiler-badge">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    Spoiler
+                                </span>
+                            }
+
+                        </h3>
+
+                        <div class="review-card__body @(review.ReviewContainsSpoiler ? "is-spoiler" : "")">
+
+                            <p class="review-card__text">
+                                @review.ReviewComment
+                            </p>
+
+                            @if (review.ReviewContainsSpoiler)
+                            {
+                                <div class="reveal-spoiler">
+                                    <button class="btn-cv btn-cv--glass btn-cv--xs"
+                                            type="button"
+                                            data-review-action="reveal">
+
+                                        <i class="bi bi-eye"></i>
+                                        Reveal Spoiler
+
+                                    </button>
+                                </div>
+                            }
+
+                        </div>
+
+                    </article>
+                }
+            }
+
+        </div>
+
+    </div>
+</section>

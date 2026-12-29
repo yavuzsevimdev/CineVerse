@@ -1,0 +1,149 @@
+﻿@using Microsoft.Extensions.Localization
+@model CineVerse.PresentationLayer.Models.Movies.MovieDetailViewModel
+
+@inject IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
+    var castMembers = Model.Movie?.MovieActors?
+        .Where(x => x.Actor != null && x.Actor.ActorStatus)
+        .OrderBy(x => x.CastOrder)
+        .ToList() ?? new();
+
+    var hasCast = castMembers.Count > 0;
+}
+
+<!-- MovieCastViewComponent START -->
+<section class="detail-section"
+         id="cast"
+         data-tab-section="cast"
+         aria-labelledby="cast-title">
+
+    <div class="cv-container">
+
+        <div class="section-head">
+
+            <div>
+                <span class="section-kicker">
+                    @Localizer["CastAndCrew"]
+                </span>
+
+                <h2 class="section-title" id="cast-title">
+                    @Localizer["Starring"]
+                </h2>
+            </div>
+
+            <div class="section-head__tools">
+
+                @if (hasCast)
+                {
+                    <button class="link-arrow bg-transparent border-0 p-0"
+                            type="button"
+                            id="fullCastBtn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#fullCastModal">
+
+                        @Localizer["ViewFullCast"]
+
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                }
+
+                <div class="row-nav">
+
+                    <button class="row-nav__btn"
+                            type="button"
+                            data-row-prev="castTrack"
+                            aria-label="@Localizer["ScrollCastLeft"]"
+                            disabled>
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </button>
+
+                    <button class="row-nav__btn"
+                            type="button"
+                            data-row-next="castTrack"
+                            aria-label="@Localizer["ScrollCastRight"]"
+                            disabled="@(!hasCast || castMembers.Count <= 1)">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="content-row row--cast @(hasCast ? "can-next" : "")"
+             id="castRow"
+             hidden="@(!hasCast)">
+
+            <div class="content-row__track" id="castTrack">
+
+                @foreach (var cast in castMembers)
+                {
+                    var actor = cast.Actor!;
+
+                    var fullName = $"{actor.ActorName} {actor.ActorSurname}".Trim();
+
+                    var initials = string.Concat(
+                        fullName
+                            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                            .Take(2)
+                            .Select(x => x[0])
+                    ).ToUpperInvariant();
+
+                    var hue = (actor.ActorId * 47) % 360;
+
+                    <article class="cast-card"
+                             data-cast-id="@actor.ActorId">
+
+                        <div class="cast-card__portrait"
+                             style="--hue: @hue;">
+
+                            <span class="cast-card__initials"
+                                  aria-hidden="true">
+                                @initials
+                            </span>
+
+                            @if (!string.IsNullOrWhiteSpace(actor.ActorImageUrl))
+                            {
+                                <img loading="lazy"
+                                     src="@actor.ActorImageUrl"
+                                     alt="@fullName"
+                                     onerror="this.remove();">
+                            }
+
+                        </div>
+
+                        <h3 class="cast-card__name">
+                            @fullName
+                        </h3>
+
+                        <p class="cast-card__role">
+                            @cast.CharacterName
+                        </p>
+
+                    </article>
+                }
+
+            </div>
+
+        </div>
+
+        <p class="cast-empty"
+           id="castEmpty"
+           hidden="@hasCast">
+
+            <i class="bi bi-people d-block fs-3 mb-2"></i>
+
+            @Localizer["FullCastInformationComingSoon"]
+
+        </p>
+
+    </div>
+
+</section>
+<!-- MovieCastViewComponent END -->

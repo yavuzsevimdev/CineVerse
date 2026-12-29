@@ -1,0 +1,122 @@
+﻿@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+<!-- MovieDiscoveryHeroViewComponent START -->
+<section class="discovery-hero" id="discovery-hero" aria-labelledby="discovery-hero-title">
+
+    <div class="discovery-hero__media">
+        <img src="https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg"
+             alt=""
+             fetchpriority="high">
+    </div>
+
+    <div class="cv-container">
+        <div class="discovery-hero__inner">
+
+            <div>
+                <span class="discovery-hero__eyebrow">
+                    @Localizer["TheWorldOfCinema"]
+                </span>
+
+                <h1 class="discovery-hero__title" id="discovery-hero-title">
+                    @Localizer["DiscoverYourNext"]
+                    <span>@Localizer["FavoriteMovie"]</span>
+                </h1>
+
+                <p class="discovery-hero__desc">
+                    @Localizer["MovieDiscoveryDescription"]
+                </p>
+
+                <form class="hero-search"
+                      id="heroSearchForm"
+                      role="search"
+                      autocomplete="off">
+
+                    <i class="bi bi-search hero-search__icon"
+                       aria-hidden="true"></i>
+
+                    <label class="visually-hidden" for="catalogSearch">
+                        @Localizer["SearchMoviesAccessibility"]
+                    </label>
+
+                    <input class="hero-search__input"
+                           id="catalogSearch"
+                           name="search"
+                           type="search"
+                           placeholder="@Localizer["SearchMoviesPlaceholder"]"
+                           maxlength="80">
+
+                    <button class="hero-search__clear"
+                            type="button"
+                            id="catalogSearchClear"
+                            aria-label="@Localizer["ClearSearch"]"
+                            hidden>
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+
+                    <button class="btn-cv btn-cv--primary" type="submit">
+                        <i class="bi bi-search"></i>
+                        <span>@Localizer["SearchMovies"]</span>
+                    </button>
+
+                </form>
+            </div>
+
+            <dl class="hero-stats m-0"
+                aria-label="@Localizer["CatalogStatistics"]">
+
+                <div class="hero-stat">
+                    <dt class="visually-hidden">
+                        @Localizer["Movies"]
+                    </dt>
+
+                    <dd class="m-0">
+                        <span class="hero-stat__value"
+                              data-count-to="50"
+                              data-suffix="+">50+</span>
+
+                        <span class="hero-stat__label">
+                            <i class="bi bi-film" aria-hidden="true"></i>
+                            @Localizer["Movies"]
+                        </span>
+                    </dd>
+                </div>
+
+                <div class="hero-stat">
+                    <dt class="visually-hidden">
+                        @Localizer["Genres"]
+                    </dt>
+
+                    <dd class="m-0">
+                        <span class="hero-stat__value"
+                              data-count-to="8">8</span>
+
+                        <span class="hero-stat__label">
+                            <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+                            @Localizer["Genres"]
+                        </span>
+                    </dd>
+                </div>
+
+                <div class="hero-stat">
+                    <dt class="visually-hidden">
+                        @Localizer["Countries"]
+                    </dt>
+
+                    <dd class="m-0">
+                        <span class="hero-stat__value"
+                              data-count-to="9">9</span>
+
+                        <span class="hero-stat__label">
+                            <i class="bi bi-globe2" aria-hidden="true"></i>
+                            @Localizer["Countries"]
+                        </span>
+                    </dd>
+                </div>
+
+            </dl>
+
+        </div>
+    </div>
+
+</section>
+<!-- MovieDiscoveryHeroViewComponent END -->

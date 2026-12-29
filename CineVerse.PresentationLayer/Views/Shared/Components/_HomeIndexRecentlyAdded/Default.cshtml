@@ -1,0 +1,197 @@
+﻿@using CineVerse.EntityLayer.Entities
+@using CineVerse.PresentationLayer
+@using Microsoft.Extensions.Localization
+@using System.Globalization
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+@model IEnumerable<Movie>
+
+@{
+    var movies = Model?.ToList() ?? new List<Movie>();
+}
+
+@if (movies.Any())
+{
+    <section class="content-section reveal"
+             id="recently-added"
+             aria-labelledby="recently-added-title">
+
+        <div class="cv-container">
+
+            <div class="section-head">
+
+                <div>
+                    <h2 class="section-title" id="recently-added-title">
+
+                        <span class="section-title__icon">
+                            <i class="bi bi-stars"></i>
+                        </span>
+
+                        @Localizer["RecentlyAdded"]
+
+                    </h2>
+                </div>
+
+                <div class="section-head__tools">
+
+                    <a class="link-arrow"
+                       asp-controller="Movies"
+                       asp-action="Index"
+                       asp-route-sort="recent">
+
+                        @Localizer["ViewAll"]
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    <div class="row-nav">
+
+                        <button class="row-nav__btn"
+                                type="button"
+                                data-row-prev="recentTrack"
+                                aria-label="@Localizer["ScrollRecentlyAddedLeft"]">
+
+                            <i class="bi bi-chevron-left"></i>
+
+                        </button>
+
+                        <button class="row-nav__btn"
+                                type="button"
+                                data-row-next="recentTrack"
+                                aria-label="@Localizer["ScrollRecentlyAddedRight"]">
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="content-row">
+
+                <div class="content-row__track" id="recentTrack">
+
+                    @foreach (var movie in movies)
+                    {
+                        var detailUrl = Url.Action(
+                            "Detail",
+                            "Movies",
+                            new { slug = movie.MovieSlug }
+                        );
+
+                        var durationHours = movie.MovieDuration / 60;
+                        var durationMinutes = movie.MovieDuration % 60;
+
+                        var durationText = durationHours > 0
+                            ? $"{durationHours}h {durationMinutes}m"
+                            : $"{durationMinutes}m";
+
+                        <article class="poster-card"
+                                 data-movie-id="@movie.MovieSlug">
+
+                            <div class="poster-card__media"
+                                 data-fallback-title="@movie.MovieTitle">
+
+                                @if (!string.IsNullOrWhiteSpace(movie.MovieCoverImageUrl))
+                                {
+                                    <img src="@movie.MovieCoverImageUrl"
+                                         alt="@movie.MovieTitle"
+                                         loading="lazy" />
+                                }
+
+                                <a class="poster-card__link"
+                                   href="@detailUrl"
+                                   aria-label="@Localizer["ViewMovieDetails", movie.MovieTitle]">
+                                </a>
+
+                                @if (!string.IsNullOrWhiteSpace(movie.MovieQuality))
+                                {
+                                    <div class="poster-card__badges">
+
+                                        <span class="cv-badge cv-badge--quality">
+                                            @movie.MovieQuality
+                                        </span>
+
+                                    </div>
+                                }
+
+                                <div class="poster-card__overlay">
+
+                                    <div class="poster-card__actions">
+
+                                        <a class="icon-btn icon-btn--play"
+                                           href="@detailUrl"
+                                           aria-label="@Localizer["ViewMovieDetails", movie.MovieTitle]">
+
+                                            <i class="bi bi-play-fill"></i>
+
+                                        </a>
+
+                                    </div>
+
+                                    <p class="poster-card__extra">
+
+                                        <strong>
+                                            @durationText · @movie.MovieAgeRating
+                                        </strong>
+
+                                        <br />
+
+                                        @(movie.Genre?.GenreTitle ?? "")
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="poster-card__body">
+
+                                <h3 class="poster-card__title">
+
+                                    <a href="@detailUrl">
+                                        @movie.MovieTitle
+                                    </a>
+
+                                </h3>
+
+                                <div class="poster-card__meta">
+
+                                    <span class="type-tag">
+                                        @Localizer["Movie"]
+                                    </span>
+
+                                    <span>
+                                        @movie.MovieReleaseDate.Year
+                                    </span>
+
+                                    <span class="imdb meta-dot">
+
+                                        <i class="bi bi-star-fill rating-star"></i>
+
+                                        @movie.MovieImdbRating.ToString(
+                                            "0.0",
+                                            CultureInfo.InvariantCulture
+                                        )
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+}

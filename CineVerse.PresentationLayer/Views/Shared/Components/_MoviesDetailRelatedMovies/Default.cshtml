@@ -1,0 +1,277 @@
+﻿@using System.Globalization
+@using CineVerse.EntityLayer.Entities
+@model List<Movie>
+
+@{
+    var hasMovies = Model != null && Model.Any();
+}
+
+<!-- RelatedMoviesViewComponent START -->
+
+<section class="detail-section"
+         id="more-like-this"
+         data-tab-section="more-like-this"
+         aria-labelledby="related-title">
+
+    <div class="cv-container">
+
+        <div class="section-head">
+
+            <div>
+                <span class="section-kicker">
+                    More Like This
+                </span>
+
+                <h2 class="section-title" id="related-title">
+                    Similar Movies
+                </h2>
+            </div>
+
+            @if (hasMovies && Model.Count > 4)
+            {
+                <div class="row-nav">
+
+                    <button class="row-nav__btn"
+                            type="button"
+                            data-row-prev="relatedTrack"
+                            aria-label="Scroll recommendations left"
+                            disabled>
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </button>
+
+                    <button class="row-nav__btn"
+                            type="button"
+                            data-row-next="relatedTrack"
+                            aria-label="Scroll recommendations right">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </button>
+
+                </div>
+            }
+
+        </div>
+
+        @if (hasMovies)
+        {
+            <div class="content-row row--movies @(Model.Count > 4 ? "can-next" : "")">
+
+                <div class="content-row__track" id="relatedTrack">
+
+                    @foreach (var movie in Model)
+                    {
+                        var releaseYear = movie.MovieReleaseDate.Year;
+
+                        var rating = movie.MovieImdbRating.ToString(
+                            "0.0",
+                            CultureInfo.InvariantCulture);
+
+                        var hours = movie.MovieDuration / 60;
+                        var minutes = movie.MovieDuration % 60;
+
+                        var runtime = hours > 0
+                            ? $"{hours}h {minutes}m"
+                            : $"{minutes}m";
+
+                        var hasPoster =
+                            !string.IsNullOrWhiteSpace(movie.MovieCoverImageUrl);
+
+                        var hasQuality =
+                            !string.IsNullOrWhiteSpace(movie.MovieQuality);
+
+                        var hasAgeRating =
+                            !string.IsNullOrWhiteSpace(movie.MovieAgeRating);
+
+                        var detailLabel =
+                            $"View details for {movie.MovieTitle}";
+
+                        <article class="poster-card movie-card"
+                                 data-content-type="movie"
+                                 data-movie-id="@movie.MovieId"
+                                 data-genre="@movie.GenreId">
+
+                            <!-- POSTER -->
+                            <div class="poster-card__media @(hasPoster ? "" : "img-fallback")"
+                                 data-fallback-title="@movie.MovieTitle">
+
+                                @if (hasPoster)
+                                {
+                                    <img loading="lazy"
+                                         decoding="async"
+                                         src="@movie.MovieCoverImageUrl"
+                                         alt="@($"{movie.MovieTitle} ({releaseYear}) movie poster")" />
+                                }
+
+                                <a class="poster-card__link"
+                                   asp-controller="Movies"
+                                   asp-action="Detail"
+                                   asp-route-slug="@movie.MovieSlug"
+                                   aria-label="@detailLabel">
+                                </a>
+
+                                <!-- BADGES -->
+                                <div class="poster-card__badges">
+
+                                    @if (hasQuality)
+                                    {
+                                        <span class="cv-badge cv-badge--quality">
+                                            @movie.MovieQuality
+                                        </span>
+                                    }
+
+                                    @if (movie.MovieIsTrending)
+                                    {
+                                        <span class="cv-badge cv-badge--trend">
+                                            <i class="bi bi-fire"></i>
+                                            Trending
+                                        </span>
+                                    }
+
+                                </div>
+
+                                <!-- FAVORITE -->
+                                <button class="poster-card__fav js-favorite"
+                                        type="button"
+                                        data-movie-id="@movie.MovieId"
+                                        aria-label="@($"Add {movie.MovieTitle} to favorites")"
+                                        aria-pressed="false">
+
+                                    <i class="bi bi-heart"></i>
+
+                                </button>
+
+                                <!-- OVERLAY -->
+                                <div class="movie-card__overlay">
+
+                                    <a class="movie-card__play"
+                                       asp-controller="Movies"
+                                       asp-action="Detail"
+                                       asp-route-slug="@movie.MovieSlug"
+                                       aria-label="@detailLabel">
+
+                                        <i class="bi bi-play-fill"></i>
+
+                                    </a>
+
+                                    <div class="movie-card__actions">
+
+                                        <a class="btn-cv btn-cv--primary btn-cv--xs"
+                                           asp-controller="Movies"
+                                           asp-action="Detail"
+                                           asp-route-slug="@movie.MovieSlug">
+
+                                            <i class="bi bi-play-fill"></i>
+                                            Watch
+
+                                        </a>
+
+                                        <a class="btn-cv btn-cv--glass btn-cv--xs"
+                                           asp-controller="Movies"
+                                           asp-action="Detail"
+                                           asp-route-slug="@movie.MovieSlug"
+                                           aria-label="@($"More information about {movie.MovieTitle}")">
+
+                                            More Info
+
+                                        </a>
+
+                                        <button class="icon-btn js-watchlist"
+                                                type="button"
+                                                data-movie-id="@movie.MovieId"
+                                                aria-label="@($"Add {movie.MovieTitle} to My List")"
+                                                aria-pressed="false"
+                                                title="Add to My List">
+
+                                            <i class="bi bi-plus-lg"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- MOVIE INFORMATION -->
+                            <div class="poster-card__body movie-card__body">
+
+                                <h3 class="poster-card__title">
+
+                                    <a asp-controller="Movies"
+                                       asp-action="Detail"
+                                       asp-route-slug="@movie.MovieSlug"
+                                       title="@movie.MovieTitle">
+
+                                        @movie.MovieTitle
+
+                                    </a>
+
+                                </h3>
+
+                                <div class="movie-card__meta">
+
+                                    <span>
+                                        @releaseYear
+                                    </span>
+
+                                    @if (movie.Genre != null)
+                                    {
+                                        <span class="meta-dot">
+                                            @movie.Genre.GenreTitle
+                                        </span>
+                                    }
+
+                                </div>
+
+                                <div class="movie-card__stats">
+
+                                    <span class="imdb-score"
+                                          aria-label="@($"IMDb rating {rating} out of 10")">
+
+                                        <i class="bi bi-star-fill"></i>
+
+                                        <span>@rating</span>
+
+                                    </span>
+
+                                    <span>
+                                        @runtime
+                                    </span>
+
+                                    @if (hasAgeRating)
+                                    {
+                                        <span class="age-rating age-rating--sm">
+                                            @movie.MovieAgeRating
+                                        </span>
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-film fs-2 text-secondary"></i>
+
+                <p class="text-secondary mt-3 mb-0">
+                    No similar movies are available at the moment.
+                </p>
+            </div>
+        }
+
+    </div>
+
+</section>
+
+<!-- RelatedMoviesViewComponent END -->

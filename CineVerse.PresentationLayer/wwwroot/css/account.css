@@ -1,0 +1,135 @@
+/* ACCOUNT.CSS – sadece Login / Register / AccessDenied
+   Renk ve fontlar layout.css içindeki değişkenlerden gelir. */
+
+.account-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--cv-nav-h) + 32px) 20px 40px;
+}
+
+.account-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    border-radius: 16px;
+    background: var(--cv-card);
+    border: 1px solid var(--cv-border);
+}
+
+.account-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+    .account-header h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+        color: var(--cv-accent);
+    }
+
+    .account-header h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+        color: var(--cv-text);
+    }
+
+    .account-header p {
+        color: var(--cv-text-2);
+        font-size: 14px;
+    }
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .account-field label {
+        color: var(--cv-text);
+        font-size: 14px;
+    }
+
+    .account-field input {
+        width: 100%;
+        padding: 13px 15px;
+        border-radius: var(--cv-radius);
+        border: 1px solid var(--cv-border-strong);
+        background: var(--cv-bg-2);
+        color: var(--cv-text);
+        outline: none;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+        .account-field input:focus {
+            border-color: var(--cv-accent);
+            box-shadow: 0 0 0 4px var(--cv-accent-soft);
+        }
+
+    .account-field span,
+    .account-validation {
+        color: #ff6b85;
+        font-size: 13px;
+    }
+
+        .account-validation ul {
+            padding-left: 20px;
+        }
+
+.account-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--cv-radius);
+    background: var(--cv-accent);
+    color: #fff;
+    font-family: var(--cv-font-display);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+    .account-submit:hover {
+        background: var(--cv-accent-hover);
+    }
+
+.account-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cv-text-2);
+    font-size: 14px;
+}
+
+    .account-remember input {
+        accent-color: var(--cv-accent);
+    }
+
+.account-footer {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--cv-text-2);
+    font-size: 14px;
+}
+
+    .account-footer a {
+        color: var(--cv-accent);
+        font-weight: 600;
+    }
+
+.account-logout {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: 1px solid var(--cv-border-strong);
+    border-radius: var(--cv-radius);
+    background: transparent;
+    color: var(--cv-text);
+    cursor: pointer;
+}

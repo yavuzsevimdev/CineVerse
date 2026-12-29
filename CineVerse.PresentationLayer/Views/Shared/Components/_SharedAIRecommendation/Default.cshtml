@@ -1,0 +1,122 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+
+<section class="content-section reveal is-visible"
+         id="ai-discovery"
+         aria-labelledby="ai-discovery-title">
+
+    <div class="cv-container">
+
+        <div class="ai-panel">
+
+            <div class="ai-panel__grid">
+
+                <div>
+
+                    <div class="ai-spark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="#fff">
+                            <path d="M12 2.5c.4 0 .7.3.8.6l1.3 4.3a3 3 0 0 0 2 2l4.3 1.3a.8.8 0 0 1 0 1.6l-4.3 1.3a3 3 0 0 0-2 2l-1.3 4.3a.8.8 0 0 1-1.6 0l-1.3-4.3a3 3 0 0 0-2-2l-4.3-1.3a.8.8 0 0 1 0-1.6l4.3-1.3a3 3 0 0 0 2-2l1.3-4.3c.1-.3.4-.6.8-.6Z" />
+                            <path d="M19 1.5c.2 0 .3.1.4.3l.4 1.3c.1.3.3.5.6.6l1.3.4a.4.4 0 0 1 0 .8l-1.3.4a1 1 0 0 0-.6.6l-.4 1.3a.4.4 0 0 1-.8 0l-.4-1.3a1 1 0 0 0-.6-.6l-1.3-.4a.4.4 0 0 1 0-.8l1.3-.4a1 1 0 0 0 .6-.6l.4-1.3c.1-.2.2-.3.4-.3Z" opacity=".75" />
+                        </svg>
+                    </div>
+
+                    <span class="ai-label">
+                        CineVerse AI · Beta
+                    </span>
+
+                    <h2 class="ai-title" id="ai-discovery-title">
+                        Not Sure What to Watch?
+                    </h2>
+
+                    <p class="ai-subtitle">
+                        Tell us what you're in the mood for,
+                        and CineVerse AI will find your next favorite movie.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <form class="ai-form"
+                          id="aiForm"
+                          asp-controller="AIRecommendations"
+                          asp-action="Recommend"
+                          method="post"
+                          autocomplete="off">
+
+                        @Html.AntiForgeryToken()
+
+                        <i class="bi bi-magic" aria-hidden="true"></i>
+
+                        <label for="aiInput" class="visually-hidden">
+                            Describe what you want to watch
+                        </label>
+
+                        <input class="ai-input"
+                               id="aiInput"
+                               name="Prompt"
+                               type="text"
+                               placeholder="e.g. A smart space movie that will make me cry"
+                               maxlength="140"
+                               required>
+
+                        <button class="btn-cv btn-cv--primary btn-cv--sm"
+                                type="submit"
+                                id="aiSubmit">
+
+                            <i class="bi bi-stars"></i>
+                            <span>Discover Movies</span>
+
+                        </button>
+
+                    </form>
+
+                    <div class="ai-chips"
+                         role="list"
+                         aria-label="Suggested prompts">
+
+                        <button class="ai-chip" type="button"
+                                role="listitem"
+                                data-prompt="Mind-bending sci-fi movies">
+                            Mind-bending sci-fi movies
+                        </button>
+
+                        <button class="ai-chip" type="button"
+                                role="listitem"
+                                data-prompt="Something to watch tonight">
+                            Something to watch tonight
+                        </button>
+
+                        <button class="ai-chip" type="button"
+                                role="listitem"
+                                data-prompt="Best psychological thrillers">
+                            Best psychological thrillers
+                        </button>
+
+                        <button class="ai-chip" type="button"
+                                role="listitem"
+                                data-prompt="Feel-good comedies">
+                            Feel-good comedies
+                        </button>
+
+                        <button class="ai-chip" type="button"
+                                role="listitem"
+                                data-prompt="Hidden gems under 90 minutes">
+                            Hidden gems under 90 minutes
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="ai-results"
+                 id="aiResults"
+                 aria-live="polite">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

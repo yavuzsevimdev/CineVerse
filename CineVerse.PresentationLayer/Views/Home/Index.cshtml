@@ -1,9 +1,15 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
-index
+<main id="main-content">
+
+    @await Component.InvokeAsync("_HomeIndexHeroSlider")
+    @await Component.InvokeAsync("_HomeIndexTrendingMovies")
+    @await Component.InvokeAsync("_HomeIndexTopTen")
+    @await Component.InvokeAsync("_HomeIndexGenreList")
+    @await Component.InvokeAsync("_HomeIndexTopRatedMovies")
+    @await Component.InvokeAsync("_HomeIndexFeaturedMovies")
+    @await Component.InvokeAsync("_HomeIndexRecentlyAdded")
+    @await Component.InvokeAsync("_SharedAIRecommendation")
+</main>

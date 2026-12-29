@@ -1,0 +1,340 @@
+﻿@model CineVerse.PresentationLayer.Models.Movies.MovieDetailViewModel
+
+@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
+    var movie = Model.Movie!;
+
+    var backdropUrl = !string.IsNullOrWhiteSpace(movie.MoviePosterUrl)
+        ? movie.MoviePosterUrl
+        : movie.MovieCoverImageUrl;
+
+    var isOriginalTitleDifferent =
+        !string.IsNullOrWhiteSpace(movie.MovieOriginalTitle) &&
+        !string.Equals(
+            movie.MovieOriginalTitle,
+            movie.MovieTitle,
+            StringComparison.OrdinalIgnoreCase);
+
+    var rating = movie.MovieImdbRating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+
+    var hours = movie.MovieDuration / 60;
+    var minutes = movie.MovieDuration % 60;
+
+    var durationText = hours > 0
+        ? $"{hours}h {minutes}m"
+        : $"{minutes}m";
+
+    var qualityShort = movie.MovieQuality == "4K UHD"
+        ? "4K"
+        : movie.MovieQuality;
+
+    var detailUrl = Url.Action(
+        "Detail",
+        "Movies",
+        new { slug = movie.MovieSlug });
+}
+
+<!-- MovieDetailHeroViewComponent START -->
+
+<section class="detail-hero"
+         id="detail-hero"
+         aria-labelledby="movieTitle">
+
+    <div class="detail-hero__media">
+
+        <img id="heroBackdrop"
+             src="@backdropUrl"
+             alt=""
+             fetchpriority="high">
+
+    </div>
+
+    <div class="detail-hero__overlay detail-hero__overlay--h"></div>
+    <div class="detail-hero__overlay detail-hero__overlay--v"></div>
+    <div class="detail-hero__overlay detail-hero__overlay--vignette"></div>
+
+    <div class="cv-container">
+
+        <div class="detail-hero__inner">
+
+            <!-- POSTER -->
+            <figure class="detail-poster"
+                    id="heroPosterFigure"
+                    data-fallback-title="@movie.MovieTitle">
+
+                <img id="heroPoster"
+                     src="@movie.MovieCoverImageUrl"
+                     alt="@($"{movie.MovieTitle} ({movie.MovieReleaseDate.Year}) movie poster")">
+
+                @if (!string.IsNullOrWhiteSpace(movie.MovieQuality))
+                {
+                    <span class="detail-poster__badge cv-badge cv-badge--quality"
+                          id="heroPosterQuality">
+
+                        @qualityShort
+
+                    </span>
+                }
+
+            </figure>
+
+            <!-- MOVIE INFORMATION -->
+            <div class="detail-hero__info">
+
+                <!-- BREADCRUMB -->
+                <nav aria-label="@Localizer["Breadcrumb"]">
+
+                    <ol class="cv-breadcrumb" id="breadcrumb">
+
+                        <li>
+                            <a asp-controller="Home"
+                               asp-action="Index">
+
+                                @Localizer["Home"]
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Movies"
+                               asp-action="Index">
+
+                                @Localizer["Movies"]
+
+                            </a>
+                        </li>
+
+                        @if (movie.Genre != null)
+                        {
+                            <li>
+
+                                <a asp-controller="Movies"
+                                   asp-action="Index"
+                                   asp-route-genreId="@movie.GenreId"
+                                   id="breadcrumbGenre">
+
+                                    @Localizer[movie.Genre.GenreTitle]
+
+                                </a>
+
+                            </li>
+                        }
+
+                        <li>
+                            <span aria-current="page"
+                                  id="breadcrumbTitle">
+
+                                @movie.MovieTitle
+
+                            </span>
+                        </li>
+
+                    </ol>
+
+                </nav>
+
+                <!-- BADGES -->
+                <div class="detail-hero__badges">
+
+                    @if (movie.MovieIsFeatured)
+                    {
+                        <span class="cv-badge cv-badge--accent"
+                              id="heroStatusBadge">
+
+                            <i class="bi bi-stars"></i>
+                            @Localizer["FeaturedMovie"]
+
+                        </span>
+                    }
+                    else if (movie.MovieIsTrending)
+                    {
+                        <span class="cv-badge cv-badge--accent"
+                              id="heroStatusBadge">
+
+                            <i class="bi bi-fire"></i>
+                            @Localizer["Trending"]
+
+                        </span>
+                    }
+
+                    <span class="imdb-chip" id="heroImdb">
+
+                        <i class="bi bi-star-fill"></i>
+
+                        <span data-field="imdbRating">
+                            @rating
+                        </span>
+
+                        <small>IMDb</small>
+
+                    </span>
+
+                </div>
+
+                <!-- TITLE -->
+                <h1 class="detail-title" id="movieTitle">
+                    @movie.MovieTitle
+                </h1>
+
+                @if (isOriginalTitleDifferent)
+                {
+                    <p class="detail-original-title"
+                       id="movieOriginalTitle">
+
+                        @Localizer["OriginalTitle", movie.MovieOriginalTitle]
+
+                    </p>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(movie.MovieTagline))
+                {
+                    <p class="detail-tagline" id="movieTagline">
+                        @movie.MovieTagline
+                    </p>
+                }
+
+                <!-- META -->
+                <div class="meta-list detail-meta" id="heroMeta">
+
+                    <span data-field="releaseYear">
+                        @movie.MovieReleaseDate.Year
+                    </span>
+
+                    <span class="meta-dot" data-field="duration">
+                        @durationText
+                    </span>
+
+                    @if (!string.IsNullOrWhiteSpace(movie.MovieAgeRating))
+                    {
+                        <span class="age-rating" data-field="ageRating">
+                            @movie.MovieAgeRating
+                        </span>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(movie.MovieQuality))
+                    {
+                        <span class="cv-badge cv-badge--outline"
+                              data-field="quality">
+
+                            @movie.MovieQuality
+
+                        </span>
+                    }
+
+                </div>
+
+                <!-- GENRES -->
+                @if (movie.Genre != null)
+                {
+                    <div class="genre-badges" id="heroGenres">
+
+                        <a class="genre-badge"
+                           asp-controller="Movies"
+                           asp-action="Index"
+                           asp-route-genreId="@movie.GenreId">
+
+                            @Localizer[movie.Genre.GenreTitle]
+
+                        </a>
+
+                    </div>
+                }
+
+                <!-- DESCRIPTION -->
+                @if (!string.IsNullOrWhiteSpace(movie.MovieDescription))
+                {
+                    <p class="detail-description" id="heroDescription">
+                        @if (movie.MovieDescription.Length > 200)
+                        {
+                            @movie.MovieDescription.Substring(0, 200)
+                            <text>...</text>
+
+                            <a class="btn link-btn storyline__toggle"
+                               href="#overview"
+                               id="storylineToggle"
+                               aria-expanded="false"
+                               aria-controls="storylineText">
+                                <span>@Localizer["ReadMore"]</span>
+                            </a>
+                        }
+                        else
+                        {
+                            @movie.MovieDescription
+                        }
+                    </p>
+                }
+
+                <!-- ACTIONS -->
+                <div class="detail-actions">
+
+                    <button class="btn-cv btn-cv--primary btn-cv--xl"
+                            type="button"
+                            id="watchNowBtn"
+                            data-action="watch">
+
+                        <i class="bi bi-play-fill"></i>
+
+                        <span data-watch-label="">
+                            @Localizer["WatchNow"]
+                        </span>
+
+                    </button>
+
+                    @if (!string.IsNullOrWhiteSpace(movie.MovieTrailerUrl))
+                    {
+                        <button class="btn-cv btn-cv--outline-light"
+                                type="button"
+                                data-action="trailer">
+
+                            <i class="bi bi-film"></i>
+                            @Localizer["WatchTrailer"]
+
+                        </button>
+                    }
+
+                    <button class="btn-icon-circle js-watchlist"
+                            type="button"
+                            id="heroListBtn"
+                            data-movie-id="@movie.MovieSlug"
+                            aria-label="@Localizer["AddToMyList"]"
+                            title="@Localizer["AddToMyList"]"
+                            aria-pressed="false">
+
+                        <i class="bi bi-plus-lg"></i>
+
+                    </button>
+
+                    <button class="btn-icon-circle js-favorite"
+                            type="button"
+                            id="heroFavBtn"
+                            data-movie-id="@movie.MovieSlug"
+                            aria-label="@Localizer["AddToFavorites"]"
+                            title="@Localizer["AddToFavorites"]"
+                            aria-pressed="false">
+
+                        <i class="bi bi-heart"></i>
+
+                    </button>
+
+                    <button class="btn-icon-circle"
+                            type="button"
+                            data-action="share"
+                            aria-label="@Localizer["ShareMovie"]"
+                            title="@Localizer["ShareMovie"]">
+
+                        <i class="bi bi-share"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MovieDetailHeroViewComponent END -->

@@ -1,0 +1,37 @@
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Localization
+
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.Name;
+
+    var isTurkish = currentCulture == "tr-TR";
+
+    var targetCulture = isTurkish ? "en-US" : "tr-TR";
+    var targetLabel = isTurkish ? "EN" : "TR";
+
+    var switchTitle = isTurkish
+        ? "Switch to English"
+        : "Türkçeye geç";
+
+    var returnUrl =
+        $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<form asp-area=""
+      asp-controller="Culture"
+      asp-action="SetLanguage"
+      method="post"
+      class="culture-switcher-form">
+
+    <input type="hidden" name="culture" value="@targetCulture" />
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+    <button type="submit"
+            class="cv-language-btn"
+            title="@switchTitle"
+            aria-label="@switchTitle">
+
+        @targetLabel
+
+    </button>
+</form>

@@ -1,139 +1,181 @@
-﻿using CineVerse.BusinessLayer.Abstract;
+﻿
+using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
-using System.Linq.Expressions;
+using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
-    public class ReviewManager : IReviewService
+    public class ReviewManager : GenericService<Review>, IReviewService
     {
         private readonly IReviewDal _reviewDal;
+        private readonly IAppUserDal _appUserDal;
+        private readonly IMovieDal _movieDal;
+        private readonly IValidator<Review> _validator;
+        private readonly IStringLocalizer<BusinessMessages> _localizer;
 
-        public ReviewManager(IReviewDal reviewDal)
+        public ReviewManager(IReviewDal reviewDal, IAppUserDal appUserDal, IMovieDal movieDal, IValidator<Review> validator, IStringLocalizer<BusinessMessages> localizer) : base(reviewDal)
         {
             _reviewDal = reviewDal;
+            _appUserDal = appUserDal;
+            _movieDal = movieDal;
+            _validator = validator;
+            _localizer = localizer;
         }
 
-        public void TDelete(Review entity)
+        // Onaylanmış yorumlar
+        public List<Review> TGetApprovedReviewsByMovieId(int movieId)
         {
-            if (entity != null && entity.ReviewId > 0)
-            {
-                _reviewDal.Delete(entity);
-            }
-            else
-            {
-                // Geçersiz yorum bilgisi.
-            }
+            return _reviewDal.GetApprovedReviewsByMovieId(movieId);
         }
 
-        public List<Review> TGetAll()
+        // Onay bekleyen yorumlar
+        public List<Review> TGetPendingReviews()
         {
-            return _reviewDal.GetAll();
+            return _reviewDal.GetPendingReviews();
         }
 
-        public Review TGetById(int id)
+        // Admin: Bütün yorumlar
+        public List<Review> TGetAllReviewsWithDetails()
         {
-            return _reviewDal.GetById(id);
+            return _reviewDal.GetAllReviewsWithDetails();
         }
 
-        public List<Review> TGetListByFilter(Expression<Func<Review, bool>> filter)
+        // Ortalama kullanıcı puanı
+        public decimal? TGetAverageRatingByMovieId(int movieId)
         {
-            throw new NotImplementedException();
+            return _reviewDal.GetAverageRatingByMovieId(movieId);
         }
 
-        public void TInsert(Review entity)
+        // Onaylanmış yorum sayısı
+        public int TGetApprovedReviewCountByMovieId(int movieId)
         {
-            if (entity == null)
-            {
-                // Yorum bilgileri boş olamaz.
-            }
-            else if (string.IsNullOrWhiteSpace(entity.ReviewTitle))
-            {
-                // Yorum başlığı boş olamaz.
-            }
-            else if (entity.ReviewTitle.Length < 5 ||
-                     entity.ReviewTitle.Length > 100)
-            {
-                // Geçersiz başlık uzunluğu.
-            }
-            else if (string.IsNullOrWhiteSpace(entity.ReviewComment))
-            {
-                // Yorum içeriği boş olamaz.
-            }
-            else if (entity.ReviewComment.Length < 20 ||
-                     entity.ReviewComment.Length > 2000)
-            {
-                // Geçersiz yorum uzunluğu.
-            }
-            else if (entity.ReviewRating < 1 ||
-                     entity.ReviewRating > 10)
-            {
-                // Puan 1 ile 10 arasında olmalıdır.
-            }
-            else if (entity.MovieId <= 0)
-            {
-                // Geçersiz film bilgisi.
-            }
-            else if (entity.AppUserId <= 0)
-            {
-                // Geçersiz kullanıcı bilgisi.
-            }
-            else
-            {
-                entity.ReviewDate = DateTime.UtcNow;
-                entity.ReviewIsApproved = false;
-                entity.ReviewStatus = true;
-                entity.ReviewLikeCount = 0;
-
-                _reviewDal.Insert(entity);
-            }
+            return _reviewDal.GetApprovedReviewCountByMovieId(movieId);
         }
 
-        public void TUpdate(Review entity)
+        // Bekleyen yorum sayısı
+        public int TGetPendingReviewCount()
         {
-            if (entity == null || entity.ReviewId <= 0)
+            return _reviewDal.GetPendingReviewCount();
+        }
+
+        public override void TInsert(Review entity)
+        {
+            ArgumentNullException.ThrowIfNull(entity);
+
+            entity.ReviewTitle = entity.ReviewTitle?.Trim() ?? string.Empty;
+            entity.ReviewComment = entity.ReviewComment?.Trim() ?? string.Empty;
+
+            _validator.ValidateAndThrow(entity);
+
+            // Kullanıcı kontrolü
+            var appUser = _appUserDal.GetById(entity.AppUserId);
+
+            if (appUser == null)
             {
-                // Geçersiz yorum bilgisi.
-                return;
+                throw new ValidationException(
+                    _localizer["Review_UserNotFound"].Value);
             }
 
-            var existingReview =
-                _reviewDal.GetById(entity.ReviewId);
+            if (!appUser.AppUserStatus)
+            {
+                throw new ValidationException(
+                    _localizer["Review_UserInactive"].Value);
+            }
+
+            // Film kontrolü
+            var movie = _movieDal.GetById(entity.MovieId);
+
+            if (movie == null || !movie.MovieStatus)
+            {
+                throw new ValidationException(
+                    _localizer["Review_MovieNotFoundOrInactive"].Value);
+            }
+
+            // Aynı filme ikinci yorum kontrolü
+            if (_reviewDal.HasUserReviewedMovie(
+                entity.AppUserId,
+                entity.MovieId))
+            {
+                throw new ValidationException(
+                    _localizer["Review_AlreadyExists"].Value);
+            }
+
+            // Sistem tarafından yönetilen alanlar
+            entity.ReviewDate = DateTime.UtcNow;
+            entity.ReviewIsApproved = false;
+            entity.ReviewStatus = true;
+            entity.ReviewLikeCount = 0;
+
+            base.TInsert(entity);
+        }
+
+        public override void TUpdate(Review entity)
+        {
+            ArgumentNullException.ThrowIfNull(entity);
+
+            if (entity.ReviewId <= 0)
+            {
+                throw new ValidationException(
+                    _localizer["Review_NotFound"].Value);
+            }
+
+            var existingReview = _reviewDal.GetById(entity.ReviewId);
 
             if (existingReview == null)
             {
-                // Yorum bulunamadı.
+                throw new ValidationException(
+                    _localizer["Review_NotFound"].Value);
             }
-            else if (string.IsNullOrWhiteSpace(entity.ReviewTitle) ||
-                     entity.ReviewTitle.Length < 5 ||
-                     entity.ReviewTitle.Length > 100)
-            {
-                // Geçersiz yorum başlığı.
-            }
-            else if (string.IsNullOrWhiteSpace(entity.ReviewComment) ||
-                     entity.ReviewComment.Length < 20 ||
-                     entity.ReviewComment.Length > 2000)
-            {
-                // Geçersiz yorum içeriği.
-            }
-            else if (entity.ReviewRating < 1 ||
-                     entity.ReviewRating > 10)
-            {
-                // Geçersiz puan bilgisi.
-            }
-            else
-            {
-                existingReview.ReviewTitle = entity.ReviewTitle;
-                existingReview.ReviewComment = entity.ReviewComment;
-                existingReview.ReviewRating = entity.ReviewRating;
-                existingReview.ReviewContainsSpoiler =
-                    entity.ReviewContainsSpoiler;
 
-                existingReview.ReviewIsApproved = false;
+            existingReview.ReviewTitle =
+                entity.ReviewTitle?.Trim() ?? string.Empty;
 
-                _reviewDal.Update(existingReview);
+            existingReview.ReviewComment =
+                entity.ReviewComment?.Trim() ?? string.Empty;
+
+            existingReview.ReviewRating = entity.ReviewRating;
+
+            existingReview.ReviewContainsSpoiler =
+                entity.ReviewContainsSpoiler;
+
+            _validator.ValidateAndThrow(existingReview);
+
+            // Düzenlenen yorum yeniden onaya gönderilir.
+            existingReview.ReviewIsApproved = false;
+
+            _reviewDal.Update(existingReview);
+        }
+
+        public override void TDelete(Review entity)
+        {
+            ArgumentNullException.ThrowIfNull(entity);
+
+            if (entity.ReviewId <= 0)
+            {
+                throw new ValidationException(
+                    _localizer["Review_NotFound"].Value);
             }
+
+            var existingReview = _reviewDal.GetById(entity.ReviewId);
+
+            if (existingReview == null)
+            {
+                throw new ValidationException(
+                    _localizer["Review_NotFound"].Value);
+            }
+
+            base.TDelete(existingReview);
+        }
+
+
+        public Review? TGetUserReviewByMovieId(string appUserId, int movieId)
+        {
+            if (string.IsNullOrWhiteSpace(appUserId) || movieId <= 0)
+                return null;
+
+            return _reviewDal.GetUserReviewByMovieId(appUserId, movieId);
         }
     }
 }
-

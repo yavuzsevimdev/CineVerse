@@ -1,22 +1,27 @@
-﻿<header class="admin-navbar" id="adminNavbar">
+﻿
+<header class="admin-navbar" id="adminNavbar">
 
     <div class="admin-navbar__left">
         <button class="icon-btn" type="button" id="sidebarToggle"
-                aria-label="Yan menüyü aç veya kapat"
+                aria-label="@Localizer["Admin_SidebarToggle"]"
                 aria-controls="adminSidebar"
                 data-bs-tooltip="tooltip"
-                data-bs-title="Yan Menüyü Aç / Kapat">
+                data-bs-title="@Localizer["Admin_SidebarToggleTitle"]">
             <i class="bi bi-layout-sidebar-inset"></i>
         </button>
 
         <!-- AdminBreadcrumbComponent START -->
-        <nav aria-label="Sayfa konumu">
+        <nav aria-label="@Localizer["Admin_Breadcrumb"]">
             <ol class="admin-breadcrumb">
                 <li>
-                    <a href="admin-movies.html">İçerik Yönetimi</a>
+                    <a href="admin-movies.html">
+                        @Localizer["Admin_ContentManagement"]
+                    </a>
                 </li>
                 <li>
-                    <span aria-current="page">Kategoriler</span>
+                    <span aria-current="page">
+                        @Localizer["Navigation_Genres"]
+                    </span>
                 </li>
             </ol>
         </nav>
@@ -29,13 +34,13 @@
             <i class="bi bi-search" aria-hidden="true"></i>
 
             <label class="visually-hidden" for="adminSearchInput">
-                Yönetim panelinde ara
+                @Localizer["Admin_Search"]
             </label>
 
             <input class="admin-search__input"
                    id="adminSearchInput"
                    type="search"
-                   placeholder="Sayfalarda ve ayarlarda ara..."
+                   placeholder="@Localizer["Admin_SearchPlaceholder"]"
                    autocomplete="off"
                    role="combobox"
                    aria-expanded="false"
@@ -48,7 +53,7 @@
         <div class="admin-search__results"
              id="adminSearchResults"
              role="listbox"
-             aria-label="Yönetim paneli sayfaları"
+             aria-label="@Localizer["Admin_SearchResults"]"
              hidden>
         </div>
     </div>
@@ -59,7 +64,7 @@
         <button class="icon-btn search-toggle-mobile"
                 type="button"
                 id="mobileSearchToggle"
-                aria-label="Ara">
+                aria-label="@Localizer["Admin_Search"]">
             <i class="bi bi-search"></i>
         </button>
 
@@ -69,19 +74,19 @@
            target="_blank"
            rel="noopener"
            data-bs-tooltip="tooltip"
-           data-bs-title="CineVerse web sitesini aç">
+           data-bs-title="@Localizer["Admin_OpenWebsite"]">
 
             <i class="bi bi-box-arrow-up-right"></i>
-            <span>Siteye Git</span>
+            <span>@Localizer["Admin_GoToWebsite"]</span>
         </a>
 
         <!-- Tam Ekran Butonu -->
         <button class="icon-btn nav-fullscreen"
                 type="button"
                 id="fullscreenToggle"
-                aria-label="Tam ekran moduna geç"
+                aria-label="@Localizer["Admin_FullscreenAria"]"
                 data-bs-tooltip="tooltip"
-                data-bs-title="Tam Ekran">
+                data-bs-title="@Localizer["Admin_Fullscreen"]">
 
             <i class="bi bi-arrows-fullscreen"></i>
         </button>
@@ -95,7 +100,7 @@
                     data-bs-toggle="dropdown"
                     data-bs-auto-close="outside"
                     aria-expanded="false"
-                    aria-label="Bildirimler, okunmamış 3 bildirim">
+                    aria-label="@Localizer["Admin_UnreadNotifications", 3]">
 
                 <i class="bi bi-bell"></i>
                 <span class="unread-dot" id="notifDot"></span>
@@ -105,10 +110,10 @@
                  aria-labelledby="notifToggle">
 
                 <div class="notif-menu__head">
-                    <h2>Bildirimler</h2>
+                    <h2>@Localizer["Admin_Notifications"]</h2>
 
                     <button type="button" id="markAllRead">
-                        Tümünü okundu işaretle
+                        @Localizer["Admin_MarkAllRead"]
                     </button>
                 </div>
 
@@ -120,8 +125,12 @@
                         </span>
 
                         <div>
-                            <p>12 yeni yorum onay bekliyor.</p>
-                            <small>8 dakika önce</small>
+                            <p>
+                                @Localizer["Notification_PendingReviews", 12]
+                            </p>
+                            <small>
+                                @Localizer["Time_MinutesAgo", 8]
+                            </small>
                         </div>
                     </li>
 
@@ -132,9 +141,11 @@
 
                         <div>
                             <p>
-                                <strong>Dune: Part Two</strong> filminin 4K video işleme süreci tamamlandı.
+                                @Localizer["Notification_ProcessingCompleted", "Dune: Part Two"]
                             </p>
-                            <small>42 dakika önce</small>
+                            <small>
+                                @Localizer["Time_MinutesAgo", 42]
+                            </small>
                         </div>
                     </li>
 
@@ -144,8 +155,12 @@
                         </span>
 
                         <div>
-                            <p>3 kategori pasif durumda ve web sitesinde gösterilmiyor.</p>
-                            <small>2 saat önce</small>
+                            <p>
+                                @Localizer["Notification_InactiveCategories", 3]
+                            </p>
+                            <small>
+                                @Localizer["Time_HoursAgo", 2]
+                            </small>
                         </div>
                     </li>
 
@@ -155,8 +170,12 @@
                         </span>
 
                         <div>
-                            <p>Bu hafta 1.284 yeni abone platforma katıldı.</p>
-                            <small>Dün</small>
+                            <p>
+                                @Localizer["Notification_NewSubscribers", 1284]
+                            </p>
+                            <small>
+                                @Localizer["Time_Yesterday"]
+                            </small>
                         </div>
                     </li>
 
@@ -166,18 +185,27 @@
                         </span>
 
                         <div>
-                            <p>Haftalık veri tabanı yedekleme işlemi tamamlandı.</p>
-                            <small>2 gün önce</small>
+                            <p>
+                                @Localizer["Notification_BackupCompleted"]
+                            </p>
+                            <small>
+                                @Localizer["Time_DaysAgo", 2]
+                            </small>
                         </div>
                     </li>
 
                 </ul>
 
                 <a class="notif-menu__foot" href="admin-notifications.html">
-                    Tüm Bildirimleri Gör
+                    @Localizer["Admin_AllNotifications"]
                 </a>
 
             </div>
+        </div>
+
+        <!-- Dil Değiştirme -->
+        <div class="d-flex align-items-center ms-sm-3 mt-2 mt-sm-0">
+            @await Html.PartialAsync("_CultureSwitcher")
         </div>
 
         <span class="nav-divider" aria-hidden="true"></span>
@@ -190,13 +218,13 @@
                     id="profileToggle"
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
-                    aria-label="Profil menüsünü aç">
+                    aria-label="@Localizer["Admin_ProfileMenu"]">
 
                 <span class="avatar" aria-hidden="true">MY</span>
 
                 <span class="profile-btn__text">
                     <strong>Yavuz Bahadır SEVİM</strong>
-                    <small>Sistem Yöneticisi</small>
+                    <small>@Localizer["Admin_SystemAdministrator"]</small>
                 </span>
 
                 <i class="bi bi-chevron-down"></i>
@@ -211,7 +239,7 @@
 
                     <span>
                         <strong>Yavuz Bahadır SEVİM</strong>
-                        <small>Sistem Yöneticisi</small>
+                        <small>@Localizer["Admin_SystemAdministrator"]</small>
                     </span>
 
                 </li>
@@ -223,14 +251,14 @@
                 <li>
                     <a class="dropdown-item" href="admin-profile.html">
                         <i class="bi bi-person"></i>
-                        Profilim
+                        @Localizer["Admin_MyProfile"]
                     </a>
                 </li>
 
                 <li>
                     <a class="dropdown-item" href="admin-settings.html">
                         <i class="bi bi-gear"></i>
-                        Hesap Ayarları
+                        @Localizer["Admin_AccountSettings"]
                     </a>
                 </li>
 
@@ -241,7 +269,7 @@
                        rel="noopener">
 
                         <i class="bi bi-box-arrow-up-right"></i>
-                        Siteye Git
+                        @Localizer["Admin_GoToWebsite"]
                     </a>
                 </li>
 
@@ -255,7 +283,7 @@
                             data-action="sign-out">
 
                         <i class="bi bi-box-arrow-right"></i>
-                        Çıkış Yap
+                        @Localizer["Common_Logout"]
                     </button>
                 </li>
 
@@ -265,4 +293,3 @@
     </div>
 
 </header>
-

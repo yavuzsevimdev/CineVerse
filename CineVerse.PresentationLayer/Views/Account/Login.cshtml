@@ -1,0 +1,84 @@
+﻿@model CineVerse.PresentationLayer.Models.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<link rel="stylesheet"
+      href="~/css/account.css"
+      asp-append-version="true" />
+
+<main class="account-page">
+    <div class="account-card">
+
+        <div class="account-header">
+            <h1>CineVerse</h1>
+            <h2>Tekrar Hoş Geldin</h2>
+            <p>Hesabına giriş yaparak film deneyimine devam et.</p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post"
+              class="account-form">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="account-validation">
+            </div>
+
+            <div class="account-field">
+                <label asp-for="Email">E-posta</label>
+                <input asp-for="Email"
+                       placeholder="ornek@mail.com"
+                       autocomplete="email" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="account-field">
+                <label asp-for="Password">Şifre</label>
+                <input asp-for="Password"
+                       placeholder="Şifrenizi giriniz"
+                       autocomplete="current-password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+
+            <div class="account-remember">
+                <input asp-for="RememberMe" />
+                <label asp-for="RememberMe">Beni Hatırla</label>
+            </div>
+
+            <button type="submit" class="account-submit">
+                Giriş Yap
+            </button>
+
+        </form>
+
+        <div class="account-footer">
+            <p>
+                Henüz hesabın yok mu?
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   asp-route-returnUrl="@Model.ReturnUrl">
+                    Kayıt Ol
+                </a>
+            </p>
+        </div>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form asp-controller="Account"
+                  asp-action="Logout"
+                  method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="account-logout">
+                    Oturumu Kapat
+                </button>
+            </form>
+        }
+
+    </div>
+</main>

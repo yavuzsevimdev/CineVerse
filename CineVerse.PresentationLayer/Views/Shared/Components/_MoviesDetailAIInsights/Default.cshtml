@@ -1,0 +1,281 @@
+﻿@model CineVerse.PresentationLayer.Models.Movies.MovieDetailViewModel
+
+@{
+    var movie = Model.Movie!;
+}
+
+<!-- MovieAIInsightsViewComponent START -->
+
+<section class="detail-section"
+         id="ai-insights"
+         data-tab-section="media"
+         aria-labelledby="ai-insights-title">
+
+    <div class="cv-container">
+
+        <div class="ai-panel"
+             data-movie-title="@movie.MovieTitle">
+
+            <div class="ai-panel__grid">
+
+                <div>
+
+                    <div class="ai-spark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="#fff">
+                            <path d="M12 2.5c.4 0 .7.3.8.6l1.3 4.3a3 3 0 0 0 2 2l4.3 1.3a.8.8 0 0 1 0 1.6l-4.3 1.3a3 3 0 0 0-2 2l-1.3 4.3a.8.8 0 0 1-1.6 0l-1.3-4.3a3 3 0 0 0-2-2l-4.3-1.3a.8.8 0 0 1 0-1.6l4.3-1.3a3 3 0 0 0 2-2l1.3-4.3c.1-.3.4-.6.8-.6Z" />
+                            <path d="M19 1.5c.2 0 .3.1.4.3l.4 1.3c.1.3.3.5.6.6l1.3.4a.4.4 0 0 1 0 .8l-1.3.4a1 1 0 0 0-.6.6l-.4 1.3a.4.4 0 0 1-.8 0l-.4-1.3a1 1 0 0 0-.6-.6l-1.3-.4a.4.4 0 0 1 0-.8l1.3-.4a1 1 0 0 0 .6-.6l.4-1.3c.1-.2.2-.3.4-.3Z" opacity=".75" />
+                        </svg>
+                    </div>
+
+                    <span class="ai-label">CineVerse AI · Beta</span>
+
+                    <h2 class="ai-title" id="ai-insights-title">
+                        Beyond the Screen
+                    </h2>
+
+                    <p class="ai-subtitle">
+                        Discover the hidden layers of
+                        @movie.MovieTitle with CineVerse AI.
+                    </p>
+
+                    <span class="ai-demo-note">
+                        <i class="bi bi-info-circle"></i>
+                        AI-powered movie analysis and insights.
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <form class="ai-form ai-ask"
+                          id="aiQuestionForm"
+                          asp-controller="MovieAIInsights"
+                          asp-action="Generate"
+                          method="post"
+                          autocomplete="off">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="MovieSlug"
+                               value="@movie.MovieSlug" />
+
+                        <input type="hidden"
+                               name="InsightType"
+                               id="aiInsightType"
+                               value="question" />
+
+                        <i class="bi bi-chat-dots" aria-hidden="true"></i>
+
+                        <label class="visually-hidden" for="aiQuestion">
+                            Ask anything about @movie.MovieTitle
+                        </label>
+
+                        <input class="ai-input"
+                               id="aiQuestion"
+                               name="Question"
+                               type="text"
+                               placeholder="Ask anything about this movie..."
+                               maxlength="160" />
+
+                        <button class="btn-cv btn-cv--primary btn-cv--sm"
+                                type="submit"
+                                id="aiQuestionSubmit">
+
+                            <i class="bi bi-stars"></i>
+                            <span>Ask AI</span>
+
+                        </button>
+
+                    </form>
+
+                    <div class="ai-chips"
+                         id="aiSuggestions"
+                         role="group"
+                         aria-label="Suggested questions">
+
+                        <button type="button"
+                                class="ai-chip"
+                                data-question="Why is this movie considered a masterpiece?">
+                            Why is this movie considered a masterpiece?
+                        </button>
+
+                        <button type="button"
+                                class="ai-chip"
+                                data-question="What movies are similar to this one?">
+                            What movies are similar?
+                        </button>
+
+                        <button type="button"
+                                class="ai-chip"
+                                data-question="Is this movie suitable for family viewing?">
+                            Is this movie suitable for family viewing?
+                        </button>
+
+                        <button type="button"
+                                class="ai-chip"
+                                data-question="Explain the ending of this movie.">
+                            Explain the ending.
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INSIGHT CARDS -->
+            <div class="insight-grid" role="group" aria-label="AI insights">
+
+                <button class="insight-card insight-card--watch"
+                        type="button"
+                        data-insight="watch">
+
+                    <span class="insight-card__icon">
+                        <i class="bi bi-hand-thumbs-up"></i>
+                    </span>
+
+                    <h3 class="insight-card__title">
+                        Should I Watch This?
+                    </h3>
+
+                    <p class="insight-card__desc">
+                        A spoiler-free take on who will love it, and why.
+                    </p>
+
+                    <span class="insight-card__cta">
+                        Generate insight
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </button>
+
+                <button class="insight-card insight-card--similar"
+                        type="button"
+                        data-insight="similar">
+
+                    <span class="insight-card__icon">
+                        <i class="bi bi-magic"></i>
+                    </span>
+
+                    <h3 class="insight-card__title">
+                        Similar Movies for My Taste
+                    </h3>
+
+                    <p class="insight-card__desc">
+                        Picks matched on shared genres, mood and style.
+                    </p>
+
+                    <span class="insight-card__cta">
+                        Find matches
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </button>
+
+                <button class="insight-card insight-card--details"
+                        type="button"
+                        data-insight="details">
+
+                    <span class="insight-card__icon">
+                        <i class="bi bi-binoculars"></i>
+                    </span>
+
+                    <h3 class="insight-card__title">
+                        Hidden Details &amp; Easter Eggs
+                    </h3>
+
+                    <p class="insight-card__desc">
+                        Behind-the-scenes facts and hidden details.
+                    </p>
+
+                    <span class="insight-card__cta">
+                        Reveal details
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </button>
+
+                <button class="insight-card insight-card--explain"
+                        type="button"
+                        data-insight="explain">
+
+                    <span class="insight-card__spoiler">
+                        Spoilers
+                    </span>
+
+                    <span class="insight-card__icon">
+                        <i class="bi bi-lightbulb"></i>
+                    </span>
+
+                    <h3 class="insight-card__title">
+                        Explain the Movie
+                    </h3>
+
+                    <p class="insight-card__desc">
+                        A deeper look at the story, its ending and its ideas.
+                    </p>
+
+                    <span class="insight-card__cta">
+                        Explain it
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <!-- AI RESPONSE -->
+            <div class="ai-response"
+                 id="aiResponse"
+                 hidden
+                 aria-live="polite">
+
+                <div class="ai-response__head">
+
+                    <h3 class="ai-response__title"
+                        id="aiResponseTitle">
+
+                        <i class="bi bi-stars"></i>
+                        <span></span>
+
+                    </h3>
+
+                    <button class="btn-clear"
+                            type="button"
+                            id="aiResponseClose">
+
+                        <i class="bi bi-x-lg"></i>
+                        Close
+
+                    </button>
+
+                </div>
+
+                <p class="ai-response__question"
+                   id="aiResponseQuestion"
+                   hidden>
+                </p>
+
+                <div class="ai-response__body"
+                     id="aiResponseBody">
+                </div>
+
+                <div class="ai-response__foot">
+
+                    <span class="demo-note">
+                        <i class="bi bi-robot"></i>
+                        AI-generated insights. Interpretations may be subjective.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MovieAIInsightsViewComponent END -->

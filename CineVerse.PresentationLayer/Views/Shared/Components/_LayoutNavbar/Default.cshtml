@@ -1,0 +1,308 @@
+﻿@model CineVerse.PresentationLayer.Models.Shared.NavbarViewModel
+
+@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
+    var homeUrl = Url.Action("Index", "Home") ?? "/";
+
+    var isHomePage =
+        Model.CurrentController.Equals("Home", StringComparison.OrdinalIgnoreCase) &&
+        Model.CurrentAction.Equals("Index", StringComparison.OrdinalIgnoreCase);
+
+    var isMoviesPage =
+        Model.CurrentController.Equals("Movies", StringComparison.OrdinalIgnoreCase) &&
+        Model.CurrentAction.Equals("Index", StringComparison.OrdinalIgnoreCase);
+}
+
+<a href="#main-content" class="visually-hidden-focusable">
+    @Localizer["SkipToMainContent"]
+</a>
+
+<!-- NavbarViewComponent START -->
+
+<header>
+    <nav class="cv-navbar navbar navbar-expand-lg"
+         id="site-navbar"
+         aria-label="@Localizer["MainNavigation"]">
+
+        <div class="cv-container">
+
+            <!-- LOGO -->
+            <a class="cv-logo"
+               asp-area=""
+               asp-controller="Home"
+               asp-action="Index"
+               aria-label="@Localizer["CineVerseHome"]">
+
+                <span class="cv-logo__mark" aria-hidden="true">
+                    <svg viewBox="0 0 14 16" fill="#fff">
+                        <path d="M1 1.6v12.8c0 .9 1 1.5 1.8 1L13 9c.7-.5.7-1.5 0-2L2.8.6C2 .1 1 .7 1 1.6Z" />
+                    </svg>
+                </span>
+
+                <span class="cv-logo__text">
+                    Cine<span>Verse</span>
+                </span>
+
+            </a>
+
+            <!-- NAVIGATION -->
+            <div class="collapse navbar-collapse" id="primaryNav">
+
+                <ul class="navbar-nav cv-nav-links">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link @(isHomePage ? "active" : "")"
+                           asp-area=""
+                           asp-controller="Home"
+                           asp-action="Index"
+                           aria-current="@(isHomePage ? "page" : null)">
+
+                            @Localizer["Home"]
+
+                        </a>
+
+                    </li>
+
+                    <a class="nav-link @(isMoviesPage ? "active" : "")"
+                       asp-area=""
+                       asp-controller="Movies"
+                       asp-action="Index"
+                       aria-current="@(isMoviesPage ? "page" : null)">
+
+                        @Localizer["Movies"]
+
+                    </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="@(homeUrl)#genres">
+
+                            @Localizer["Genres"]
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="@(homeUrl)#trending">
+
+                            @Localizer["NewAndPopular"]
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="#myListPanel"
+                           data-bs-toggle="offcanvas"
+                           data-bs-target="#myListPanel"
+                           aria-controls="myListPanel">
+
+                            @Localizer["MyList"]
+
+                            <span class="nav-count"
+                                  data-watchlist-count>
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- NAV ACTIONS -->
+            <div class="cv-nav-actions">
+
+                <!-- SEARCH -->
+                <form class="cv-search"
+                      id="navSearch"
+                      asp-area=""
+                      asp-controller="Movies"
+                      asp-action="Index"
+                      method="get"
+                      role="search">
+
+                    <div class="cv-search__field">
+
+                        <button class="nav-icon-btn cv-search__toggle"
+                                type="button"
+                                id="searchToggle"
+                                aria-label="@Localizer["OpenSearch"]"
+                                aria-expanded="false"
+                                aria-controls="searchInput">
+
+                            <i class="bi bi-search"></i>
+
+                        </button>
+
+                        <input class="cv-search__input"
+                               id="searchInput"
+                               name="search"
+                               type="search"
+                               placeholder="@Localizer["SearchMoviesPlaceholder"]"
+                               autocomplete="off"
+                               aria-label="@Localizer["SearchMovies"]"
+                               tabindex="-1">
+
+                        <button type="submit"
+                                class="visually-hidden"
+                                tabindex="-1">
+
+                            @Localizer["Search"]
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- LANGUAGE SWITCHER -->
+                <div class="cv-language-switcher">
+
+                    @await Html.PartialAsync("~/Views/Shared/_CultureSwitcher.cshtml")
+
+                </div>
+
+            <!-- AUTHENTICATED USER -->
+            @if (Model.IsAuthenticated)
+            {
+                <div class="dropdown nav-profile">
+
+                    <button class="cv-avatar-btn"
+                            type="button"
+                            id="profileToggle"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                            aria-label="@Localizer["OpenProfileMenu"]">
+
+                        <span class="cv-avatar" aria-hidden="true">
+                            @Model.AvatarInitial
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end cv-dropdown"
+                        aria-labelledby="profileToggle">
+
+                        <li class="cv-dropdown__profile">
+
+                            <span class="cv-avatar">
+                                @Model.AvatarInitial
+                            </span>
+
+                            <span>
+                                <strong>
+                                    @Model.DisplayName
+                                </strong>
+
+                                <small>
+                                    @Model.Email
+                                </small>
+                            </span>
+
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="#myListPanel"
+                               data-bs-toggle="offcanvas"
+                               data-bs-target="#myListPanel">
+
+                                <i class="bi bi-bookmark"></i>
+                                @Localizer["MyList"]
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <form asp-area=""
+                                  asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <button class="dropdown-item" type="submit">
+
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    @Localizer["SignOut"]
+
+                                </button>
+
+                            </form>
+                        </li>
+
+                    </ul>
+
+                </div>
+            }
+            else
+            {
+                <!-- UNAUTHENTICATED USER -->
+                <div class="nav-auth-actions">
+
+                    <a class="btn-cv btn-cv--glass btn-cv--xs"
+                       asp-area=""
+                       asp-controller="Account"
+                       asp-action="Login"
+                       asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")">
+
+                        @Localizer["SignIn"]
+
+                    </a>
+
+                    <a class="btn-cv btn-cv--primary btn-cv--xs"
+                       asp-area=""
+                       asp-controller="Account"
+                       asp-action="Register"
+                       asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")">
+
+                        @Localizer["Register"]
+
+                    </a>
+
+                </div>
+            }
+
+                <!-- MOBILE TOGGLER -->
+                <button class="cv-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#primaryNav"
+                        aria-controls="primaryNav"
+                        aria-expanded="false"
+                        aria-label="@Localizer["ToggleNavigation"]">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+</header>
+
+<!-- NavbarViewComponent END -->

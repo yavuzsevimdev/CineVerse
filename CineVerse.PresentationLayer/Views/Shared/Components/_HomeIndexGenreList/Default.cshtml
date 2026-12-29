@@ -1,0 +1,94 @@
+﻿@using Microsoft.Extensions.Localization
+
+@inject IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@model IEnumerable<GenreHomeViewModel>
+
+@{
+    var genres = Model?.ToList() ?? new List<GenreHomeViewModel>();
+}
+
+@if (genres.Any())
+{
+    <section class="content-section reveal"
+             id="genres"
+             aria-labelledby="genres-title">
+
+        <div class="cv-container">
+
+            <div class="section-head">
+
+                <div>
+                    <h2 class="section-title" id="genres-title">
+
+                        <span class="section-title__icon">
+                            <i class="bi bi-grid-1x2"></i>
+                        </span>
+
+                        @Localizer["BrowseByGenre"]
+
+                    </h2>
+
+                    <p class="section-subtitle">
+                        @Localizer["GenreSubtitle"]
+                    </p>
+                </div>
+
+                <a class="link-arrow"
+                   asp-controller="Movies"
+                   asp-action="Index">
+
+                    @Localizer["AllGenres"]
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+            <div class="genre-grid">
+
+                @foreach (var genre in genres)
+                {
+                    <a class="genre-card @genre.CssClass"
+                       asp-controller="Movies"
+                       asp-action="Index"
+                       asp-route-genreId="@genre.GenreId"
+                       data-genre-id="@genre.GenreId">
+
+                        @if (!string.IsNullOrWhiteSpace(genre.ImageUrl))
+                        {
+                            <img src="@genre.ImageUrl"
+                                 alt=""
+                                 loading="lazy" />
+                        }
+
+                        <div class="genre-card__content">
+
+                            <div>
+
+                                <h3 class="genre-card__name">
+                                    @Localizer[genre.GenreTitle]
+                                </h3>
+
+                                <span class="genre-card__count">
+                                    @genre.MovieCount.ToString("N0")
+                                    @Localizer["Titles"]
+                                </span>
+
+                            </div>
+
+                            <span class="genre-card__arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+}

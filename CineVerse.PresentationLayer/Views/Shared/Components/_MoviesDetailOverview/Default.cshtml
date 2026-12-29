@@ -1,0 +1,212 @@
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@model CineVerse.PresentationLayer.Models.Movies.MovieDetailViewModel
+
+@inject IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
+    var movie = Model.Movie!;
+
+    var description = movie.MovieDescription;
+    var hasDescription = !string.IsNullOrWhiteSpace(description);
+
+    var duration = movie.MovieDuration;
+    var durationHours = duration / 60;
+    var durationMinutes = duration % 60;
+
+    var formattedRuntime = duration switch
+    {
+        <= 0 => "—",
+        < 60 => Localizer["RuntimeMinutesOnly", durationMinutes].Value,
+        _ => Localizer["RuntimeHoursMinutes", durationHours, durationMinutes].Value
+    };
+
+    var runtimeDetails = duration > 0
+        ? $"{duration} {Localizer["Minutes"]} ({formattedRuntime})"
+        : "—";
+
+    var releaseDate = movie.MovieReleaseDate != default
+        ? movie.MovieReleaseDate.ToString("D", CultureInfo.CurrentCulture)
+        : "—";
+
+    var countries = string.IsNullOrWhiteSpace(movie.MovieCountry)
+        ? "—"
+        : movie.MovieCountry;
+
+    var language = string.IsNullOrWhiteSpace(movie.MovieLanguage)
+        ? "—"
+        : movie.MovieLanguage;
+
+    var budget = movie.MovieBudget > 0
+        ? movie.MovieBudget.ToString("N0", CultureInfo.CurrentCulture)
+        : null;
+
+    var boxOffice = movie.MovieBoxOffice > 0
+        ? movie.MovieBoxOffice.ToString("N0", CultureInfo.CurrentCulture)
+        : null;
+
+    var hasLongDescription = hasDescription && description!.Length > 350;
+}
+
+<!-- MovieOverviewViewComponent START -->
+<section class="detail-section"
+         id="overview"
+         data-tab-section="overview"
+         aria-labelledby="overview-title">
+
+    <div class="cv-container">
+
+        <div class="overview-grid">
+
+            <!-- Overview Content -->
+            <div>
+
+                <span class="section-kicker">
+                    @Localizer["Overview"]
+                </span>
+
+                <h2 class="section-title mb-4" id="overview-title">
+                    @Localizer["Storyline"]
+                </h2>
+
+                <div class="storyline" id="storyline">
+
+                    <div class="storyline__text" id="storylineText">
+
+                        @if (hasDescription)
+                        {
+                            <p>@description</p>
+                        }
+                        else
+                        {
+                            <p>@Localizer["NoDescriptionAvailable"]</p>
+                        }
+
+                    </div>
+
+                    @if (hasLongDescription)
+                    {
+                        <button class="link-btn storyline__toggle"
+                                type="button"
+                                id="storylineToggle"
+                                aria-expanded="false"
+                                aria-controls="storylineText">
+
+                            <span>@Localizer["ReadMore"]</span>
+                            <i class="bi bi-chevron-down"></i>
+
+                        </button>
+                    }
+
+                </div>
+
+                <!-- Genres -->
+                @if (movie.Genre != null)
+                {
+                    <div class="overview-block">
+
+                        <h3>@Localizer["Genres"]</h3>
+
+                        <div class="genre-badges mb-0" id="overviewGenres">
+
+                            <a class="genre-badge"
+                               asp-controller="Movies"
+                               asp-action="Index"
+                               asp-route-genreId="@movie.GenreId">
+
+                                @movie.Genre.GenreTitle
+
+                            </a>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+            <!-- Movie Facts -->
+            <aside class="facts-panel" aria-labelledby="facts-title">
+
+                <h2 class="visually-hidden" id="facts-title">
+                    @Localizer["MovieDetails"]
+                </h2>
+
+                <dl class="facts-list" id="movieFacts">
+
+                    <!-- Release Date -->
+                    <div class="fact" data-fact="releaseDate">
+
+                        <dt>@Localizer["ReleaseDate"]</dt>
+
+                        <dd>@releaseDate</dd>
+
+                    </div>
+
+                    <!-- Countries -->
+                    @if (!string.IsNullOrWhiteSpace(movie.MovieCountry))
+                    {
+                        <div class="fact" data-fact="countries">
+
+                            <dt>@Localizer["Countries"]</dt>
+
+                            <dd>@countries</dd>
+
+                        </div>
+                    }
+
+                    <!-- Original Language -->
+                    @if (!string.IsNullOrWhiteSpace(movie.MovieLanguage))
+                    {
+                        <div class="fact" data-fact="language">
+
+                            <dt>@Localizer["OriginalLanguage"]</dt>
+
+                            <dd>@language</dd>
+
+                        </div>
+                    }
+
+                    <!-- Runtime -->
+                    <div class="fact" data-fact="runtime">
+
+                        <dt>@Localizer["Runtime"]</dt>
+
+                        <dd>@runtimeDetails</dd>
+
+                    </div>
+
+                    <!-- Budget -->
+                    @if (budget != null)
+                    {
+                        <div class="fact" data-fact="budget">
+
+                            <dt>@Localizer["Budget"]</dt>
+
+                            <dd>@budget</dd>
+
+                        </div>
+                    }
+
+                    <!-- Worldwide Box Office -->
+                    @if (boxOffice != null)
+                    {
+                        <div class="fact" data-fact="boxOffice">
+
+                            <dt>@Localizer["WorldwideBoxOffice"]</dt>
+
+                            <dd>@boxOffice</dd>
+
+                        </div>
+                    }
+
+                </dl>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- MovieOverviewViewComponent END -->

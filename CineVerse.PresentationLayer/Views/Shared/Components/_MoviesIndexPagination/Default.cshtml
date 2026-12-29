@@ -1,0 +1,192 @@
+﻿@model CineVerse.PresentationLayer.Models.Movies.MoviesIndexViewModel
+
+@using Microsoft.AspNetCore.WebUtilities
+@using Microsoft.Extensions.Primitives
+@using System.Globalization
+
+@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
+    var startItem = Model.TotalCount == 0
+        ? 0
+        : ((Model.CurrentPage - 1) * Model.PageSize) + 1;
+
+    var endItem = Math.Min(
+        Model.CurrentPage * Model.PageSize,
+        Model.TotalCount);
+
+    // Mevcut QueryString parametrelerini koru.
+    var queryParameters = Context.Request.Query
+        .Where(parameter =>
+            !string.Equals(
+                parameter.Key,
+                "page",
+                StringComparison.OrdinalIgnoreCase))
+        .Select(parameter =>
+            new KeyValuePair<string, StringValues>(
+                parameter.Key,
+                parameter.Value))
+        .ToList();
+
+    // İstenen sayfa için URL oluştur.
+    string GetPageUrl(int page)
+    {
+        var parameters =
+            new List<KeyValuePair<string, StringValues>>(queryParameters)
+            {
+                new(
+                    "page",
+                    new StringValues(
+                        page.ToString(CultureInfo.InvariantCulture)))
+            };
+
+        var baseUrl = Url.Action("Index", "Movies") ?? "/Movies";
+
+        return QueryHelpers.AddQueryString(baseUrl, parameters);
+    }
+
+    // Görüntülenecek sayfa numaralarını belirle.
+    const int visiblePageCount = 5;
+
+    var startPage = Math.Max(1, Model.CurrentPage - 2);
+
+    var endPage = Math.Min(
+        Model.TotalPages,
+        startPage + visiblePageCount - 1);
+
+    startPage = Math.Max(
+        1,
+        endPage - visiblePageCount + 1);
+
+    var visiblePages = Model.TotalPages > 0
+        ? Enumerable.Range(
+            startPage,
+            endPage - startPage + 1).ToList()
+        : new List<int>();
+}
+
+@if (Model.TotalCount > 0)
+{
+    <!-- MoviePaginationViewComponent START -->
+
+    <nav class="catalog-pagination"
+         id="catalogPagination"
+         aria-label="@Localizer["MovieCatalogPages"]">
+
+        <p class="pagination-info"
+           id="paginationInfo"
+           aria-live="polite">
+
+            @Localizer[
+                "PaginationInfo",
+                startItem,
+                endItem,
+                Model.TotalCount]
+
+        </p>
+
+        @if (Model.TotalPages > 1)
+        {
+            <ul class="cv-pagination" id="paginationList">
+
+                <!-- PREVIOUS PAGE -->
+                <li>
+
+                    @if (Model.HasPreviousPage)
+                    {
+                        <a class="page-btn"
+                           href="@GetPageUrl(Model.CurrentPage - 1)"
+                           data-page="@(Model.CurrentPage - 1)"
+                           aria-label="@Localizer["Previous"]">
+
+                            <i class="bi bi-chevron-left"></i>
+                            <span class="label">
+                                @Localizer["Previous"]
+                            </span>
+
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="page-btn"
+                              aria-disabled="true">
+
+                            <i class="bi bi-chevron-left"></i>
+                            <span class="label">
+                                @Localizer["Previous"]
+                            </span>
+
+                        </span>
+                    }
+
+                </li>
+
+                <!-- PAGE NUMBERS -->
+                @foreach (var pageNumber in visiblePages)
+                {
+                    <li>
+
+                        @if (pageNumber == Model.CurrentPage)
+                        {
+                            <span class="page-btn"
+                                  aria-current="page"
+                                  aria-label="@Localizer["Page"] @pageNumber">
+
+                                @pageNumber
+
+                            </span>
+                        }
+                        else
+                        {
+                            <a class="page-btn"
+                               href="@GetPageUrl(pageNumber)"
+                               data-page="@pageNumber"
+                               aria-label="@Localizer["Page"] @pageNumber">
+
+                                @pageNumber
+
+                            </a>
+                        }
+
+                    </li>
+                }
+
+                <!-- NEXT PAGE -->
+                <li>
+
+                    @if (Model.HasNextPage)
+                    {
+                        <a class="page-btn"
+                           href="@GetPageUrl(Model.CurrentPage + 1)"
+                           data-page="@(Model.CurrentPage + 1)"
+                           aria-label="@Localizer["Next"]">
+
+                            <span class="label">
+                                @Localizer["Next"]
+                            </span>
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="page-btn"
+                              aria-disabled="true">
+
+                            <span class="label">
+                                @Localizer["Next"]
+                            </span>
+                            <i class="bi bi-chevron-right"></i>
+
+                        </span>
+                    }
+
+                </li>
+
+            </ul>
+        }
+
+    </nav>
+
+    <!-- MoviePaginationViewComponent END -->
+}

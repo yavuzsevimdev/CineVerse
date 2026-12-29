@@ -1,0 +1,80 @@
+﻿@model CineVerse.PresentationLayer.Models.Movies.MovieDetailViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main id="main-content">
+
+    @if (Model.Movie != null)
+    {
+        <div id="movieDetailContent" data-movie-id="@Model.Movie.MovieSlug">
+
+            @await Component.InvokeAsync("_MoviesDetailHero", new { model = Model })
+            @await Component.InvokeAsync("_MoviesDetailStatistics", new { model = Model })
+            @await Component.InvokeAsync("_MoviesDetailNavigation", new { model = Model })
+            @await Component.InvokeAsync("_MoviesDetailOverview", new { model = Model })
+            @await Component.InvokeAsync("_MoviesDetailCast", new { model = Model })
+            @await Component.InvokeAsync("_MoviesDetailGallery", new { model = Model })
+            @await Component.InvokeAsync("_MoviesDetailAIInsights", new { model = Model })
+            @await Component.InvokeAsync("_MoviesDetailSummary", new { model = Model })
+            @await Component.InvokeAsync("_MoviesDetailRelatedMovies", new { movieId = Model.Movie.MovieId, genreId = Model.Movie.GenreId })
+        </div>
+    }
+    else
+    {
+        <section class="not-found" id="movieNotFound" aria-labelledby="notFoundTitle">
+
+            <div>
+
+                <div class="not-found__code" aria-hidden="true">
+                    404
+                </div>
+
+                <h1 id="notFoundTitle">
+                    Movie Not Found
+                </h1>
+
+                <p id="notFoundText">
+                    We couldn't find the movie you're looking for.
+                    It may have been removed, or the link might be incorrect.
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+
+                    <a class="btn-cv btn-cv--primary"
+                       asp-controller="Movies"
+                       asp-action="Index">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Movies
+
+                    </a>
+
+                    <a class="btn-cv btn-cv--glass"
+                       asp-controller="Home"
+                       asp-action="Index">
+
+                        <i class="bi bi-house"></i>
+                        Go to Home
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+    }
+
+</main>
+
+@await Component.InvokeAsync("_MoviesDetailModals")
+<script src="~/js/movie-detail-reviews.js"
+        asp-append-version="true"
+        defer>
+</script>
+<script src="~/js/movie-detail-ai.js"
+        asp-append-version="true"
+        defer>
+</script>

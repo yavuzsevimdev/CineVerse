@@ -1,51 +1,83 @@
-﻿using CineVerse.BusinessLayer.Abstract;
+﻿
+using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
-using System.Linq.Expressions;
+using Microsoft.Extensions.Localization;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
-    public class GenreManager : IGenreService
+    public class GenreManager : GenericService<Genre>, IGenreService
     {
         private readonly IGenreDal _genreDal;
         private readonly IValidator<Genre> _validator;
+        private readonly IStringLocalizer<BusinessMessages> _localizer;
 
-        public GenreManager(IGenreDal genreDal, IValidator<Genre> validator)
+        public GenreManager(IGenreDal genreDal, IValidator<Genre> validator, IStringLocalizer<BusinessMessages> localizer) : base(genreDal)
         {
             _genreDal = genreDal;
             _validator = validator;
+            _localizer = localizer;
         }
 
-        public void TDelete(Genre entity)
+        public override void TInsert(Genre entity)
         {
-            _genreDal.Delete(entity);
+            ValidateGenre(entity);
+            CheckDuplicateGenre(entity);
+
+            base.TInsert(entity);
         }
 
-        public List<Genre> TGetAll()
+        public override void TUpdate(Genre entity)
         {
-            return _genreDal.GetAll();
+            ValidateGenre(entity);
+            CheckDuplicateGenre(entity);
+
+            base.TUpdate(entity);
         }
 
-        public Genre TGetById(int id)
+        public override void TDelete(Genre entity)
         {
-            return _genreDal.GetById(id);
+            var movieCount = _genreDal.GetMovieCountByGenre(entity.GenreId);
+
+            if (movieCount > 0)
+            {
+                throw new ValidationException(_localizer["Genre_CannotDeleteWithMovies"].Value);
+            }
+
+            base.TDelete(entity);
         }
 
-        public List<Genre> TGetListByFilter(Expression<Func<Genre, bool>> filter)
+        public List<Genre> TGetActiveGenres()
         {
-            throw new NotImplementedException();
+            return _genreDal.GetActiveGenres();
         }
 
-        public void TInsert(Genre entity)
+        public List<Genre> TGetPopularGenres(int count)
         {
+            return _genreDal.GetPopularGenres(count);
+        }
+
+        public int TGetMovieCountByGenre(int genreId)
+        {
+            return _genreDal.GetMovieCountByGenre(genreId);
+        }
+
+        private void ValidateGenre(Genre entity)
+        {
+            entity.GenreTitle = entity.GenreTitle?.Trim() ?? string.Empty;
+
             _validator.ValidateAndThrow(entity);
-            _genreDal.Insert(entity);
         }
 
-        public void TUpdate(Genre entity)
+        private void CheckDuplicateGenre(Genre entity)
         {
-            _genreDal.Update(entity);
+            var exists = _genreDal.GetListByFilter(x => x.GenreTitle == entity.GenreTitle && x.GenreId != entity.GenreId).Any();
+
+            if (exists)
+            {
+                throw new ValidationException(_localizer["Genre_AlreadyExists"].Value);
+            }
         }
     }
 }

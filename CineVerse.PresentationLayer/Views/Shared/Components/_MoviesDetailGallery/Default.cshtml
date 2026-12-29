@@ -1,0 +1,208 @@
+﻿@using Microsoft.Extensions.Localization
+@model CineVerse.PresentationLayer.Models.Movies.MovieDetailViewModel
+
+@inject IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
+    var movie = Model.Movie!;
+
+    // Yalnızca güvenli URL'leri kabul et.
+    string? GetSafeMediaUrl(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return null;
+
+        value = value.Trim();
+
+        // Uygulama içindeki yerel URL
+        if (Url.IsLocalUrl(value))
+            return Url.Content(value);
+
+        // HTTP / HTTPS dışındaki protokolleri kabul etme.
+        if (Uri.TryCreate(value, UriKind.Absolute, out var uri) &&
+            (uri.Scheme == Uri.UriSchemeHttp ||
+             uri.Scheme == Uri.UriSchemeHttps))
+        {
+            return uri.AbsoluteUri;
+        }
+
+        return null;
+    }
+
+    var trailerUrl = GetSafeMediaUrl(movie.MovieTrailerUrl);
+    var videoUrl = GetSafeMediaUrl(movie.MovieVideoUrl);
+
+    var mediaCount =
+        (trailerUrl != null ? 1 : 0) +
+        (videoUrl != null ? 1 : 0);
+
+    var hasMedia = mediaCount > 0;
+
+    var thumbnailUrl = !string.IsNullOrWhiteSpace(movie.MovieCoverImageUrl)
+        ? movie.MovieCoverImageUrl
+        : movie.MoviePosterUrl;
+
+    var releaseYear = movie.MovieReleaseDate != default
+        ? movie.MovieReleaseDate.Year.ToString()
+        : string.Empty;
+}
+
+<!-- MovieMediaGalleryViewComponent START -->
+<section class="detail-section"
+         id="media"
+         data-tab-section="media"
+         aria-labelledby="media-title">
+
+    <div class="cv-container">
+
+        <div class="section-head">
+
+            <div>
+                <span class="section-kicker">
+                    @Localizer["WatchAndExplore"]
+                </span>
+
+                <h2 class="section-title" id="media-title">
+                    @Localizer["TrailersAndExtras"]
+                </h2>
+            </div>
+
+            @if (mediaCount > 1)
+            {
+                <div class="row-nav">
+
+                    <button class="row-nav__btn"
+                            type="button"
+                            data-row-prev="mediaTrack"
+                            aria-label="@Localizer["ScrollVideosLeft"]">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </button>
+
+                    <button class="row-nav__btn"
+                            type="button"
+                            data-row-next="mediaTrack"
+                            aria-label="@Localizer["ScrollVideosRight"]">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </button>
+
+                </div>
+            }
+
+        </div>
+
+        @if (hasMedia)
+        {
+            <div class="content-row row--media @(mediaCount > 1 ? "can-next" : "")">
+
+                <div class="content-row__track" id="mediaTrack">
+
+                    @* TRAILER *@
+                    @if (trailerUrl != null)
+                    {
+                        <a class="media-card"
+                           href="@trailerUrl"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="@Localizer["OfficialTrailer"]">
+
+                            <div class="media-card__thumb"
+                                 data-fallback-title="@Localizer["OfficialTrailer"]">
+
+                                @if (!string.IsNullOrWhiteSpace(thumbnailUrl))
+                                {
+                                    <img src="@thumbnailUrl"
+                                         alt=""
+                                         loading="lazy">
+                                }
+
+                                <span class="media-card__type cv-badge cv-badge--accent">
+                                    @Localizer["OfficialTrailer"]
+                                </span>
+
+                                <span class="media-card__external">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                    @Localizer["OpenVideo"]
+                                </span>
+
+                                <span class="media-card__play">
+                                    <i class="bi bi-play-fill"></i>
+                                </span>
+
+                            </div>
+
+                            <h3 class="media-card__title">
+                                @movie.MovieTitle – @Localizer["OfficialTrailer"]
+                            </h3>
+
+                            <p class="media-card__meta">
+                                @Localizer["OpensInNewTab"]
+                            </p>
+
+                        </a>
+                    }
+
+                    @* MOVIE VIDEO *@
+                    @if (videoUrl != null)
+                    {
+                        <a class="media-card"
+                           href="@videoUrl"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="@Localizer["MovieVideo"]">
+
+                            <div class="media-card__thumb"
+                                 data-fallback-title="@Localizer["MovieVideo"]">
+
+                                @if (!string.IsNullOrWhiteSpace(thumbnailUrl))
+                                {
+                                    <img src="@thumbnailUrl"
+                                         alt=""
+                                         loading="lazy">
+                                }
+
+                                <span class="media-card__type cv-badge cv-badge--glass">
+                                    @Localizer["MovieVideo"]
+                                </span>
+
+                                <span class="media-card__external">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                    @Localizer["OpenVideo"]
+                                </span>
+
+                                <span class="media-card__play">
+                                    <i class="bi bi-play-fill"></i>
+                                </span>
+
+                            </div>
+
+                            <h3 class="media-card__title">
+                                @movie.MovieTitle – @Localizer["MovieVideo"]
+                            </h3>
+
+                            <p class="media-card__meta">
+                                @Localizer["OpensInNewTab"]
+                            </p>
+
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <p class="media-empty" id="mediaEmpty">
+                <i class="bi bi-collection-play d-block fs-3 mb-2"></i>
+                @Localizer["NoMediaAvailable"]
+            </p>
+        }
+
+    </div>
+
+</section>
+<!-- MovieMediaGalleryViewComponent END -->

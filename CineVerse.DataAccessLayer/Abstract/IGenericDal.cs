@@ -1,4 +1,5 @@
-﻿using System.Linq.Expressions;
+﻿
+using System.Linq.Expressions;
 
 namespace CineVerse.DataAccessLayer.Abstract
 {
@@ -8,7 +9,7 @@ namespace CineVerse.DataAccessLayer.Abstract
         void Update(T entity);
         void Delete(T entity);
         List<T> GetAll();
-        T GetById(int id);
+        T? GetById(params object[] keyValues);
         List<T> GetListByFilter(Expression<Func<T, bool>> filter);
     }
 }
