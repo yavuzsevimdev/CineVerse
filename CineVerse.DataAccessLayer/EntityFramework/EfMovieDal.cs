@@ -486,5 +486,10 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                     x.MovieSlug == slug &&
                     x.MovieStatus);
         }
+
+        public Movie? GetMovieForUpdate(int movieId)
+        {
+            return _context.Movies.Include(x => x.MovieActors).FirstOrDefault(x => x.MovieId == movieId);
+        }
     }
 }

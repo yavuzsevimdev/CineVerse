@@ -1,0 +1,47 @@
+﻿@using CineVerse.PresentationLayer.Areas.Admin.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model UpdateUserModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Kullanıcı Güncelle";
+}
+
+<main class="admin-content" id="adminContent">
+
+    <header class="page-header">
+        <div>
+            <h1>Kullanıcı Güncelle</h1>
+        </div>
+    </header>
+
+    <div class="ad-card" style="max-width:760px; padding:1.5rem;">
+        <form asp-area="Admin" asp-controller="User" asp-action="UpdateUser" method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-grid">
+                <div>
+                    <label class="form-label-ad" asp-for="Name">Ad Soyad</label>
+                    <input class="ad-input w-100" asp-for="Name" />
+                </div>
+                <div>
+                    <label class="form-label-ad" asp-for="UserName">Kullanıcı Adı</label>
+                    <input class="ad-input w-100" asp-for="UserName" />
+                </div>
+                <div class="span-2">
+                    <label class="form-label-ad" asp-for="Email">E-posta</label>
+                    <input class="ad-input w-100" asp-for="Email" />
+                </div>
+
+                <div class="span-2">
+                    <label><input type="checkbox" asp-for="AppUserStatus" /> Aktif kullanıcı</label>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:.5rem; margin-top:1.25rem;">
+                <button type="submit" class="ad-btn ad-btn--primary">Güncelle</button>
+                <a class="ad-btn ad-btn--ghost" asp-area="Admin" asp-controller="User" asp-action="UserList">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</main>

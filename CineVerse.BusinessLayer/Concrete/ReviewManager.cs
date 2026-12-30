@@ -177,5 +177,21 @@ namespace CineVerse.BusinessLayer.Concrete
 
             return _reviewDal.GetUserReviewByMovieId(appUserId, movieId);
         }
+
+        public List<Review> TGetReviewsWithMovieAndUser()
+        {
+            return _reviewDal.GetReviewsWithMovieAndUser();
+        }
+
+        public void TSetReviewPublication(int reviewId, bool isPublished)
+        {
+            var review = _reviewDal.GetById(reviewId)
+                ?? throw new ValidationException(_localizer["Review_NotFound"].Value);
+
+            review.ReviewIsApproved = true;
+            review.ReviewStatus = isPublished;
+
+            _reviewDal.Update(review);
+        }
     }
 }

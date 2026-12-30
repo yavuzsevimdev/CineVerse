@@ -89,5 +89,13 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                     x.MovieId == movieId);
         }
 
+
+        public List<Review> GetReviewsWithMovieAndUser() =>
+            _context.Set<Review>()
+            .AsNoTracking()
+            .Include(x => x.Movie)
+            .Include(x => x.AppUser)
+            .ToList();
+
     }
 }

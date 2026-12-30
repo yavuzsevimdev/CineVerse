@@ -1,0 +1,87 @@
+﻿@using CineVerse.EntityLayer.Entities
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model Review
+
+@{
+    var returnUrl = Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString;
+    var userName = !string.IsNullOrWhiteSpace(Model.AppUser?.Name) ? Model.AppUser.Name : Model.AppUser?.UserName ?? "Bilinmeyen kullanıcı";
+    var (badgeClass, badgeText, cardClass) = !Model.ReviewIsApproved ? ("review-badge--pending", "Onay bekliyor", "review-card--pending")
+        : Model.ReviewStatus ? ("status-badge--active", "Yayında", "")
+        : ("status-badge--inactive", "Yayından kaldırıldı", "review-card--removed");
+}
+
+<article class="ad-card review-card @cardClass">
+    <div class="review-card__poster">
+        <i class="bi bi-film" aria-hidden="true"></i>
+        @if (!string.IsNullOrWhiteSpace(Model.Movie?.MoviePosterUrl))
+        {
+            <img src="@Model.Movie.MoviePosterUrl" alt="" loading="lazy" />
+        }
+    </div>
+
+    <div class="review-card__body">
+        <div class="review-card__top">
+            <div>
+                <span class="review-card__movie">@(Model.Movie?.MovieTitle ?? "Film bulunamadı")</span>
+                <h3>@Model.ReviewTitle</h3>
+            </div>
+            <span class="status-badge @badgeClass">@badgeText</span>
+        </div>
+
+        <div class="review-card__meta">
+            <span><i class="bi bi-person" aria-hidden="true"></i> @userName</span>
+            <span><i class="bi bi-calendar3" aria-hidden="true"></i> @Model.ReviewDate.ToString("d MMMM yyyy HH:mm", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))</span>
+            <span class="review-card__rating"><i class="bi bi-star-fill" aria-hidden="true"></i> @Model.ReviewRating</span>
+            <span><i class="bi bi-heart" aria-hidden="true"></i> @Model.ReviewLikeCount</span>
+        </div>
+
+        @if (Model.ReviewContainsSpoiler)
+        {
+            <details class="review-card__spoiler">
+                <summary><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Spoiler içeriyor, görmek için tıklayın</summary>
+                <p>@Model.ReviewComment</p>
+            </details>
+        }
+        else
+        {
+            <p class="review-card__text">@Model.ReviewComment</p>
+        }
+
+        <div class="review-card__actions">
+            @if (!Model.ReviewIsApproved)
+            {
+                <form asp-area="Admin" asp-controller="Review" asp-action="ApproveReview" method="post">
+                    <input type="hidden" name="id" value="@Model.ReviewId" />
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" class="ad-btn ad-btn--primary ad-btn--sm"><i class="bi bi-check-lg" aria-hidden="true"></i> Onayla</button>
+                </form>
+            }
+            else if (Model.ReviewStatus)
+            {
+                <form asp-area="Admin" asp-controller="Review" asp-action="UnpublishReview" method="post">
+                    <input type="hidden" name="id" value="@Model.ReviewId" />
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" class="ad-btn ad-btn--warning ad-btn--sm"><i class="bi bi-eye-slash" aria-hidden="true"></i> Yayından Kaldır</button>
+                </form>
+            }
+            else
+            {
+                <form asp-area="Admin" asp-controller="Review" asp-action="PublishReview" method="post">
+                    <input type="hidden" name="id" value="@Model.ReviewId" />
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" class="ad-btn ad-btn--primary ad-btn--sm"><i class="bi bi-eye" aria-hidden="true"></i> Yayına Al</button>
+                </form>
+            }
+
+            <details class="review-card__delete">
+                <summary class="ad-btn ad-btn--ghost ad-btn--sm"><i class="bi bi-trash" aria-hidden="true"></i> Sil</summary>
+                <form asp-area="Admin" asp-controller="Review" asp-action="DeleteReview" method="post">
+                    <input type="hidden" name="id" value="@Model.ReviewId" />
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <span>Kalıcı olarak silinsin mi?</span>
+                    <button type="submit" class="ad-btn ad-btn--danger ad-btn--sm">Evet, sil</button>
+                </form>
+            </details>
+        </div>
+    </div>
+</article>

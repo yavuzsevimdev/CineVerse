@@ -1,0 +1,242 @@
+﻿/* CineVerse Admin – Yorum Yönetimi (renkler _AdminLayout değişkenlerinden) */
+
+.stats-grid.review-stats {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.review-stats a {
+    color: inherit;
+    text-decoration: none;
+}
+
+    .review-stats a:hover {
+        border-color: var(--ad-accent);
+    }
+
+.review-flash {
+    display: flex;
+    gap: .7rem;
+    align-items: center;
+    padding: .85rem 1rem;
+    margin-bottom: 1.25rem;
+    background: var(--ad-card);
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius);
+}
+
+    .review-flash i {
+        color: var(--ad-success);
+    }
+
+.review-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    padding: .9rem;
+    margin-bottom: 1.5rem;
+}
+
+    .review-toolbar .ad-input, .review-toolbar .ad-select {
+        width: auto;
+    }
+
+    .review-toolbar .review-toolbar__search {
+        flex: 1 1 240px;
+    }
+
+    .review-toolbar .ad-select {
+        flex: 0 1 190px;
+    }
+
+.review-toolbar__check {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    cursor: pointer;
+}
+
+    .review-toolbar__check input {
+        accent-color: var(--ad-accent);
+    }
+
+.review-section {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+    .review-section h2 {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        margin: 0;
+        font-size: 1.15rem;
+        font-family: var(--ad-font-display);
+    }
+
+.review-count {
+    font-size: .8rem;
+    padding: .1rem .6rem;
+    border-radius: 99px;
+    background: var(--ad-card-2);
+    border: 1px solid var(--ad-border);
+}
+
+.review-count--pending {
+    color: var(--ad-warning);
+    border-color: var(--ad-warning);
+}
+
+.review-card {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1.1rem;
+}
+
+.review-card--pending {
+    border-left: 3px solid var(--ad-warning);
+}
+
+.review-card--removed .review-card__poster, .review-card--removed .review-card__text {
+    opacity: .55;
+}
+
+.review-card__poster {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-self: start;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: var(--ad-radius);
+    background: var(--ad-card-2);
+    font-size: 1.5rem;
+}
+
+    .review-card__poster img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.review-card__body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.review-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+
+    .review-card__top h3 {
+        margin: .15rem 0 0;
+        font-size: 1.05rem;
+    }
+
+.review-card__movie {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--ad-accent);
+}
+
+.review-badge--pending {
+    color: var(--ad-warning);
+}
+
+.review-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1rem;
+    margin: .5rem 0 .7rem;
+    font-size: .82rem;
+    opacity: .75;
+}
+
+.review-card__rating i {
+    color: var(--ad-warning);
+}
+
+.review-card__text, .review-card__spoiler p {
+    margin: 0;
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+.review-card__spoiler summary {
+    cursor: pointer;
+    color: var(--ad-warning);
+}
+
+.review-card__spoiler p {
+    margin-top: .5rem;
+}
+
+.review-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    margin-top: .9rem;
+}
+
+    .review-card__actions form {
+        margin: 0;
+    }
+
+.review-card__delete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+}
+
+    .review-card__delete summary {
+        list-style: none;
+        cursor: pointer;
+    }
+
+        .review-card__delete summary::-webkit-details-marker {
+            display: none;
+        }
+
+    .review-card__delete[open] form {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .5rem;
+        margin-top: .5rem;
+        font-size: .85rem;
+    }
+
+.review-pagination {
+    display: flex;
+    justify-content: center;
+    gap: .4rem;
+}
+
+    .review-pagination .page-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+@media (max-width: 560px) {
+    .review-card {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: .75rem;
+        padding: .85rem;
+    }
+
+    .review-toolbar .ad-select, .review-toolbar .ad-btn {
+        flex: 1 1 100%;
+    }
+}

@@ -1,0 +1,152 @@
+﻿@using CineVerse.EntityLayer.Entities
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<Movie>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Kontrol Paneli";
+
+    var genreCounts = ViewBag.GenreCounts as List<KeyValuePair<string, int>> ?? new List<KeyValuePair<string, int>>();
+    var ratingCounts = ViewBag.RatingCounts as Dictionary<int, int> ?? new Dictionary<int, int>();
+    Movie topMovie = ViewBag.TopMovie;
+    Movie mostReviewed = ViewBag.MostReviewedMovie;
+
+    int genreMax = Math.Max(1, genreCounts.Select(x => x.Value).DefaultIfEmpty(0).Max());
+    int ratingMax = Math.Max(1, ratingCounts.Values.DefaultIfEmpty(0).Max());
+
+    // Halka grafiğin dilimleri (yüzde)
+    int total = Math.Max(1, (int)ViewBag.ReviewCount);
+    int published = (int)ViewBag.PublishedCount * 100 / total;
+    int pendingEnd = published + (int)ViewBag.PendingCount * 100 / total;
+    int removedEnd = (int)ViewBag.ReviewCount == 0 ? pendingEnd : 100;
+}
+
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+
+<main class="admin-content" id="adminContent">
+
+    <header class="page-header">
+        <div>
+            <span class="page-header__eyebrow"><i class="bi bi-speedometer2"></i> Genel Bakış</span>
+            <h1>Kontrol Paneli</h1>
+            <p>CineVerse'ün güncel durumu.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="ad-btn ad-btn--primary" asp-area="Admin" asp-controller="Movie" asp-action="CreateMovie">
+                <i class="bi bi-plus-lg"></i> Yeni Film
+            </a>
+        </div>
+    </header>
+
+    <section class="stats-grid dash-stats">
+        @foreach (var (label, value, icon, tone, controller, action) in new[]
+        {
+            ("Film", (int)ViewBag.MovieCount, "bi-film", "tone-accent", "Movie", "MovieList"),
+            ("Kategori", (int)ViewBag.GenreCount, "bi-tags", "tone-warning", "Genre", "GenreList"),
+            ("Oyuncu", (int)ViewBag.ActorCount, "bi-person-video2", "tone-success", "Actor", "ActorList"),
+            ("Kullanıcı", (int)ViewBag.UserCount, "bi-people", "tone-accent", "User", "UserList"),
+            ("Yorum", (int)ViewBag.ReviewCount, "bi-chat-dots", "tone-success", "Review", "ReviewList")
+        })
+        {
+            <a class="ad-card stat-card" asp-area="Admin" asp-controller="@controller" asp-action="@action">
+                <span class="stat-card__icon @tone"><i class="bi @icon"></i></span>
+                <span class="stat-card__body">
+                    <span class="stat-card__label">Toplam @label</span>
+                    <span class="stat-card__value">@value</span>
+                </span>
+            </a>
+        }
+    </section>
+
+    <section class="dash-highlights">
+        <a class="ad-card dash-highlight dash-highlight--warning" asp-area="Admin" asp-controller="Review" asp-action="ReviewList" asp-route-status="pending">
+            <span class="dash-highlight__label"><i class="bi bi-hourglass-split"></i> Bekleyen Yorum</span>
+            <strong>@ViewBag.PendingCount</strong>
+            <span>İncelemek için tıklayın</span>
+        </a>
+        <article class="ad-card dash-highlight">
+            <span class="dash-highlight__label"><i class="bi bi-star-fill"></i> Ortalama IMDb</span>
+            <strong>@(((decimal)ViewBag.AverageImdb).ToString("0.0"))</strong>
+            <span>Tüm filmler</span>
+        </article>
+        <article class="ad-card dash-highlight">
+            <span class="dash-highlight__label"><i class="bi bi-trophy"></i> En Yüksek Puanlı</span>
+            <strong class="dash-highlight__text">@(topMovie?.MovieTitle ?? "-")</strong>
+            <span>IMDb @(topMovie?.MovieImdbRating.ToString("0.0") ?? "-")</span>
+        </article>
+        <article class="ad-card dash-highlight">
+            <span class="dash-highlight__label"><i class="bi bi-chat-heart"></i> En Çok Yorum Alan</span>
+            <strong class="dash-highlight__text">@(mostReviewed?.MovieTitle ?? "-")</strong>
+            <span>@ViewBag.MostReviewedCount yorum</span>
+        </article>
+        <article class="ad-card dash-highlight">
+            <span class="dash-highlight__label"><i class="bi bi-collection-play"></i> En Kalabalık Kategori</span>
+            <strong class="dash-highlight__text">@(genreCounts.FirstOrDefault().Key ?? "-")</strong>
+            <span>@genreCounts.FirstOrDefault().Value film</span>
+        </article>
+    </section>
+
+    <section class="dash-row">
+        <article class="ad-card dash-panel">
+            <h2>Kategorilere Göre Film Sayısı</h2>
+            <ul class="bar-chart">
+                @foreach (var item in genreCounts)
+                {
+                    <li>
+                        <span class="bar-chart__label">@item.Key</span>
+                        <span class="bar-chart__track"><span style="width:@(item.Value * 100 / genreMax)%"></span></span>
+                        <strong>@item.Value</strong>
+                    </li>
+                }
+            </ul>
+        </article>
+
+        <article class="ad-card dash-panel">
+            <h2>Yorum Durumları</h2>
+            <div class="donut-box">
+                <div class="donut" role="img" aria-label="Yorum durumu dağılımı"
+                     style="background: conic-gradient(var(--ad-success) 0 @(published)%, var(--ad-warning) @(published)% @(pendingEnd)%, var(--ad-danger) @(pendingEnd)% @(removedEnd)%, var(--ad-card-2) @(removedEnd)% 100%);">
+                    <span><strong>@ViewBag.ReviewCount</strong>yorum</span>
+                </div>
+                <ul class="donut-legend">
+                    <li><i style="background:var(--ad-success)"></i> Yayında <strong>@ViewBag.PublishedCount</strong></li>
+                    <li><i style="background:var(--ad-warning)"></i> Onay bekleyen <strong>@ViewBag.PendingCount</strong></li>
+                    <li><i style="background:var(--ad-danger)"></i> Kaldırılan <strong>@ViewBag.RemovedCount</strong></li>
+                </ul>
+            </div>
+        </article>
+    </section>
+
+    <section class="dash-row">
+        <article class="ad-card dash-panel">
+            <h2>Yorum Puanlarının Dağılımı</h2>
+            <div class="column-chart">
+                @foreach (var item in ratingCounts)
+                {
+                    <div class="column-chart__item">
+                        <strong>@item.Value</strong>
+                        <span class="column-chart__bar" style="height:@(item.Value * 160 / ratingMax)px"></span>
+                        <span>@item.Key</span>
+                    </div>
+                }
+            </div>
+        </article>
+
+        <article class="ad-card dash-panel">
+            <h2>Son Eklenen Filmler</h2>
+            <ul class="latest-list">
+                @foreach (var item in Model)
+                {
+                    <li>
+                        <img src="@item.MoviePosterUrl" alt="" loading="lazy" />
+                        <div>
+                            <strong>@item.MovieTitle</strong>
+                            <span>@item.MovieReleaseDate.Year · @item.MovieCreatedDate.ToString("dd.MM.yyyy")</span>
+                        </div>
+                        <span class="latest-list__rating"><i class="bi bi-star-fill"></i> @item.MovieImdbRating.ToString("0.0")</span>
+                    </li>
+                }
+            </ul>
+        </article>
+    </section>
+</main>

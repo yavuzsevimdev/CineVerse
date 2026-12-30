@@ -1,0 +1,245 @@
+﻿/* CineVerse Admin – Kontrol Paneli */
+
+.stats-grid.dash-stats {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.dash-stats a, a.dash-highlight {
+    color: inherit;
+    text-decoration: none;
+}
+
+    .dash-stats a:hover, a.dash-highlight:hover {
+        border-color: var(--ad-accent);
+    }
+
+.dash-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.dash-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    padding: 1.1rem;
+    min-width: 0;
+}
+
+    .dash-highlight strong {
+        font-size: 1.9rem;
+        font-family: var(--ad-font-display);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .dash-highlight .dash-highlight__text {
+        font-size: 1.1rem;
+        min-height: 2.7rem;
+    }
+
+    .dash-highlight > span:last-child {
+        font-size: .8rem;
+        opacity: .65;
+    }
+
+.dash-highlight__label {
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+    .dash-highlight__label i {
+        color: var(--ad-warning);
+        margin-right: .3rem;
+    }
+
+.dash-highlight--warning {
+    border-color: var(--ad-warning);
+}
+
+    .dash-highlight--warning strong {
+        color: var(--ad-warning);
+    }
+
+.dash-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.dash-panel {
+    padding: 1.3rem;
+    min-width: 0;
+}
+
+    .dash-panel h2 {
+        font-size: 1.05rem;
+        margin: 0 0 1.1rem;
+        font-family: var(--ad-font-display);
+    }
+
+    .dash-panel ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+/* Yatay çubuk grafik */
+.bar-chart li {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 32px;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .7rem;
+}
+
+.bar-chart__label {
+    font-size: .85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bar-chart__track {
+    height: 12px;
+    border-radius: 99px;
+    background: var(--ad-card-2);
+    overflow: hidden;
+}
+
+    .bar-chart__track span {
+        display: block;
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--ad-accent), var(--ad-warning));
+    }
+
+.bar-chart strong {
+    text-align: right;
+}
+
+/* Halka grafik */
+.donut-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.donut {
+    display: grid;
+    place-items: center;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+}
+
+    .donut span {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: var(--ad-card);
+        font-size: .85rem;
+    }
+
+        .donut span strong {
+            font-size: 2rem;
+        }
+
+.donut-legend li {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .6rem;
+}
+
+.donut-legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.donut-legend strong {
+    margin-left: auto;
+    padding-left: 1rem;
+}
+
+/* Sütun grafik */
+.column-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: .5rem;
+    height: 220px;
+}
+
+.column-chart__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+    min-width: 0;
+    font-size: .8rem;
+}
+
+.column-chart__bar {
+    width: 100%;
+    max-width: 38px;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, var(--ad-accent), rgba(229, 9, 70, .25));
+}
+
+/* Son eklenenler */
+.latest-list li {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--ad-border);
+}
+
+    .latest-list li:last-child {
+        border-bottom: 0;
+    }
+
+.latest-list img {
+    width: 40px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--ad-card-2);
+}
+
+.latest-list div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+    .latest-list div span {
+        font-size: .78rem;
+        opacity: .65;
+    }
+
+.latest-list__rating {
+    white-space: nowrap;
+}
+
+    .latest-list__rating i {
+        color: var(--ad-warning);
+    }
+
+@media (max-width: 992px) {
+    .dash-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

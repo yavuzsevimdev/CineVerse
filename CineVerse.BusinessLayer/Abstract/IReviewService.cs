@@ -17,5 +17,9 @@ namespace CineVerse.BusinessLayer.Abstract
         int TGetPendingReviewCount();
 
         Review? TGetUserReviewByMovieId(string appUserId, int movieId);
+
+        List<Review> TGetReviewsWithMovieAndUser();
+
+        void TSetReviewPublication(int reviewId, bool isPublished);
     }
 }

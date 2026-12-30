@@ -1,138 +1,305 @@
-﻿@{
+﻿@using System.Globalization
+@inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
+
+@{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    var currentCulture = CultureInfo.CurrentUICulture.Name;
+    var homeUrl = Url.Action("Index", "Home") ?? "/";
+
+    var returnUrl =
+        $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
 }
 
 <!-- FooterViewComponent START -->
 <footer class="cv-footer" id="site-footer">
+
     <div class="cv-container">
+
         <div class="row g-5">
-            <div class="col-lg-4 cv-footer__brand">
-                <a class="cv-logo" href="index.html" aria-label="CineVerse home">
+
+            <!-- BRAND -->
+            <div class="col-lg-5 cv-footer__brand">
+
+                <a class="cv-logo"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   aria-label="@Localizer["Footer_Home"]">
+
                     <span class="cv-logo__mark" aria-hidden="true">
-                        <svg viewBox="0 0 14 16" fill="#fff"><path d="M1 1.6v12.8c0 .9 1 1.5 1.8 1L13 9c.7-.5.7-1.5 0-2L2.8.6C2 .1 1 .7 1 1.6Z" /></svg>
+                        <svg viewBox="0 0 14 16" fill="#fff">
+                            <path d="M1 1.6v12.8c0 .9 1 1.5 1.8 1L13 9c.7-.5.7-1.5 0-2L2.8.6C2 .1 1 .7 1 1.6Z" />
+                        </svg>
                     </span>
-                    <span class="cv-logo__text">Cine<span>Verse</span></span>
+
+                    <span class="cv-logo__text">
+                        Cine<span>Verse</span>
+                    </span>
+
                 </a>
-                <p>Blockbuster movies, award-winning series and bold CineVerse Originals — streaming in breathtaking 4K HDR with Dolby Atmos, on every screen you love.</p>
-                <div class="social-links">
-                    <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="CineVerse on Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="https://x.com" target="_blank" rel="noopener" aria-label="CineVerse on X"><i class="bi bi-twitter-x"></i></a>
-                    <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="CineVerse on YouTube"><i class="bi bi-youtube"></i></a>
-                    <a href="https://www.tiktok.com" target="_blank" rel="noopener" aria-label="CineVerse on TikTok"><i class="bi bi-tiktok"></i></a>
-                    <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="CineVerse on Facebook"><i class="bi bi-facebook"></i></a>
-                </div>
+
+                <p>
+                    @Localizer["Footer_Description"]
+                </p>
+
             </div>
 
-            <div class="col-6 col-md-3 col-lg-2">
-                <h3>Explore</h3>
+            <!-- EXPLORE -->
+            <div class="col-6 col-lg-2">
+
+                <h3>@Localizer["Footer_Explore"]</h3>
+
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="movies.html">Movies</a></li>
-                    <li><a href="#popular-series">TV Series</a></li>
-                    <li><a href="#trending">New &amp; Popular</a></li>
-                    <li><a href="#my-list" data-bs-toggle="offcanvas" data-bs-target="#myListPanel">My List</a></li>
+
+                    <li>
+                        <a asp-area=""
+                           asp-controller="Home"
+                           asp-action="Index">
+                            @Localizer["Footer_Home"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area=""
+                           asp-controller="Movies"
+                           asp-action="Index">
+                            @Localizer["Footer_Movies"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="@(homeUrl)#genres">
+                            @Localizer["Footer_Genres"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="@(homeUrl)#trending">
+                            @Localizer["Footer_Trending"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#myListPanel"
+                           data-bs-toggle="offcanvas"
+                           data-bs-target="#myListPanel"
+                           aria-controls="myListPanel">
+                            @Localizer["Footer_MyList"]
+                        </a>
+                    </li>
+
                 </ul>
+
             </div>
 
-            <div class="col-6 col-md-3 col-lg-2">
-                <h3>Company</h3>
+            <!-- ACCOUNT -->
+            <div class="col-6 col-lg-2">
+
+                <h3>@Localizer["Footer_Account"]</h3>
+
                 <ul>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="careers.html">Careers</a></li>
-                    <li><a href="press.html">Press</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+
+                    <li>
+                        <a asp-area=""
+                           asp-controller="Account"
+                           asp-action="Login">
+                            @Localizer["Footer_SignIn"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area=""
+                           asp-controller="Account"
+                           asp-action="Register">
+                            @Localizer["Footer_Register"]
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-area=""
+                           asp-controller="Home"
+                           asp-action="Privacy">
+                            @Localizer["Footer_Privacy"]
+                        </a>
+                    </li>
+
                 </ul>
+
             </div>
 
-            <div class="col-6 col-md-3 col-lg-2">
-                <h3>Support</h3>
-                <ul>
-                    <li><a href="help.html">Help Center</a></li>
-                    <li><a href="devices.html">Supported Devices</a></li>
-                    <li><a href="privacy.html">Privacy Policy</a></li>
-                    <li><a href="terms.html">Terms of Service</a></li>
-                </ul>
+            <!-- LANGUAGE -->
+            <div class="col-lg-3">
+
+                <h3>@Localizer["Footer_Language"]</h3>
+
+                <form asp-area=""
+                      asp-controller="Culture"
+                      asp-action="SetLanguage"
+                      method="post"
+                      class="cv-footer__language-form">
+
+                    <input type="hidden"
+                           name="returnUrl"
+                           value="@returnUrl" />
+
+                    <div class="lang-select">
+
+                        <i class="bi bi-globe2" aria-hidden="true"></i>
+
+                        <label for="footerLanguageSelect"
+                               class="visually-hidden">
+                            @Localizer["Footer_Language"]
+                        </label>
+
+                        <select id="footerLanguageSelect"
+                                name="culture"
+                                onchange="this.form.submit()">
+
+                            <option value="tr-TR"
+                                    selected="@(currentCulture == "tr-TR")">
+                                @Localizer["Culture_Turkish"]
+                            </option>
+
+                            <option value="en-US"
+                                    selected="@(currentCulture == "en-US")">
+                                @Localizer["Culture_English"]
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </form>
+
             </div>
 
-            <div class="col-6 col-md-3 col-lg-2">
-                <h3>Get the App</h3>
-                <div class="app-badges mb-4">
-                    <a class="app-badge" href="#"><i class="bi bi-apple"></i><span>Download on the<strong>App Store</strong></span></a>
-                    <a class="app-badge" href="#"><i class="bi bi-google-play"></i><span>Get it on<strong>Google Play</strong></span></a>
-                </div>
-                <div class="lang-select">
-                    <i class="bi bi-globe2" aria-hidden="true"></i>
-                    <label for="languageSelect" class="visually-hidden">Language</label>
-                    <select id="languageSelect">
-                        <option value="en">English</option>
-                        <option value="es">Español</option>
-                        <option value="fr">Français</option>
-                        <option value="de">Deutsch</option>
-                        <option value="tr">Türkçe</option>
-                    </select>
-                </div>
-            </div>
         </div>
 
+        <!-- FOOTER BOTTOM -->
         <div class="cv-footer__bottom">
-            <span>&copy; <span id="copyrightYear">2026</span> CineVerse Entertainment, Inc. All rights reserved.</span>
-            <nav aria-label="Legal">
-                <a href="privacy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
-                <a href="cookies.html">Cookie Preferences</a>
-                <a href="accessibility.html">Accessibility</a>
+
+            <span>
+                &copy; @DateTime.Now.Year CineVerse.
+                @Localizer["Footer_RightsReserved"]
+            </span>
+
+            <nav aria-label="@Localizer["Footer_Privacy"]">
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Privacy">
+                    @Localizer["Footer_Privacy"]
+                </a>
+
             </nav>
+
         </div>
+
     </div>
+
 </footer>
 <!-- FooterViewComponent END -->
+<!-- SHARED UI: MY LIST OFFCANVAS -->
+<div class="offcanvas offcanvas-end cv-offcanvas"
+     tabindex="-1"
+     id="myListPanel"
+     aria-labelledby="myListTitle">
 
-
-<!-- ===== Shared UI: My List Offcanvas ===== -->
-<div class="offcanvas offcanvas-end cv-offcanvas" tabindex="-1" id="myListPanel" aria-labelledby="myListTitle">
     <div class="offcanvas-header">
-        <h2 class="offcanvas-title fs-5" id="myListTitle"><i class="bi bi-bookmark-heart me-2 text-danger"></i>My Library</h2>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+
+        <h2 class="offcanvas-title fs-5" id="myListTitle">
+            <i class="bi bi-bookmark-heart me-2 text-danger"></i>
+            @Localizer["Footer_MyLibrary"]
+        </h2>
+
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="offcanvas"
+                aria-label="@Localizer["Footer_Close"]">
+        </button>
+
     </div>
+
     <div class="offcanvas-body">
+
         <div class="cv-tabs" role="tablist">
-            <button class="cv-tab is-active" type="button" role="tab" aria-selected="true" data-list-tab="watchlist">My List</button>
-            <button class="cv-tab" type="button" role="tab" aria-selected="false" data-list-tab="favorites">Favorites</button>
+
+            <button class="cv-tab is-active"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-list-tab="watchlist">
+
+                @Localizer["Footer_MyList"]
+
+            </button>
+
+            <button class="cv-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-list-tab="favorites">
+
+                @Localizer["Footer_Favorites"]
+
+            </button>
+
         </div>
+
         <div id="myListItems"></div>
+
     </div>
+
 </div>
 
-<!-- ===== Shared UI: Toasts & Back to top ===== -->
-<div class="cv-toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
-<button class="back-to-top" type="button" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
-<!-- Bootstrap JS (collapse, dropdown, modal, offcanvas) -->
+<!-- SHARED UI: TOASTS & BACK TO TOP -->
+<div class="cv-toast-stack"
+     id="toastStack"
+     aria-live="polite"
+     aria-atomic="false">
+</div>
+
+<button class="back-to-top"
+        type="button"
+        id="backToTop"
+        aria-label="@Localizer["Footer_BackToTop"]">
+
+    <i class="bi bi-arrow-up"></i>
+
+</button>
+
+
+<!-- BOOTSTRAP JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 
+<!-- HOME / INDEX -->
 @if (controller == "Home" && action == "Index")
 {
     <script src="~/js/home-index.js"></script>
 }
 
-<!-- Movies / Index CSS -->
+
+<!-- MOVIES / INDEX -->
 @if (controller == "Movies" && action == "Index")
 {
     <script src="~/js/movies-index.js"></script>
 }
 
-<!-- Movies / Detail CSS -->
+
+<!-- MOVIES / DETAIL -->
 @if (controller == "Movies" && action == "Detail")
 {
     <script src="~/js/movies-detail.js"></script>
 }
 
-@if ((ViewContext.RouteData.Values["controller"]?.ToString() == "Home" &&
-      ViewContext.RouteData.Values["action"]?.ToString() == "Index") ||
-     (ViewContext.RouteData.Values["controller"]?.ToString() == "Movies" &&
-      ViewContext.RouteData.Values["action"]?.ToString() == "Index"))
+
+<!-- SHARED AI RECOMMENDATION -->
+@if ((controller == "Home" && action == "Index") ||
+     (controller == "Movies" && action == "Index"))
 {
     <script src="~/js/shared-ai-recommendation.js"
             asp-append-version="true"

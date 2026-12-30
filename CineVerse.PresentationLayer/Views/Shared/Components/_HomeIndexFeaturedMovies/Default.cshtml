@@ -104,9 +104,26 @@
 
                     @if (!string.IsNullOrWhiteSpace(movie.MovieDescription))
                     {
-                        <p class="featured-banner__desc">
+                        @if (movie.MovieDescription.Length > 200)
+                        {
+                            @movie.MovieDescription.Substring(0, 200)
+                            <text>...</text>
+
+                            <a class="btn link-btn storyline__toggle"
+                               href="#overview"
+                               id="storylineToggle"
+                               aria-expanded="false"
+                               aria-controls="storylineText">
+                                <span>@Localizer["ReadMore"]</span>
+                            </a>
+                        }
+                        else
+                        {
                             @movie.MovieDescription
-                        </p>
+                        }
+@*                         <p class="featured-banner__desc">
+                            @movie.MovieDescription
+                        </p> *@
                     }
 
                     <div class="hero-actions">

@@ -35,11 +35,9 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public override void TUpdate(Actor entity)
         {
-            if (entity.ActorId <= 0 ||
-                _actorDal.GetById(entity.ActorId) == null)
+            if (entity.ActorId <= 0 || _actorDal.GetById(entity.ActorId) == null)
             {
-                throw new ValidationException(
-                    _localizer["Actor_NotFound"].Value);
+                throw new ValidationException(_localizer["Actor_NotFound"].Value);
             }
 
             NormalizeActor(entity);
@@ -72,6 +70,11 @@ namespace CineVerse.BusinessLayer.Concrete
             entity.ActorBirthPlace = entity.ActorBirthPlace?.Trim() ?? string.Empty;
             entity.ActorNationality = entity.ActorNationality?.Trim() ?? string.Empty;
             entity.ActorBiography = entity.ActorBiography?.Trim();
+        }
+
+        public List<Actor> TGetActorsWithMovieActors()
+        {
+            return _actorDal.GetActorsWithMovieActors();
         }
     }
 }

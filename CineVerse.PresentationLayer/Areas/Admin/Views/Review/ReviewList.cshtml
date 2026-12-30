@@ -1,0 +1,153 @@
+﻿@using CineVerse.PresentationLayer.Areas.Admin.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model ReviewListViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Yorum Yönetimi";
+
+    string PageUrl(int page) => Url.Action("ReviewList", "Review", new
+    {
+        area = "Admin",
+        search = Model.Search,
+        status = Model.Status == "all" ? null : Model.Status,
+        movieId = Model.MovieId,
+        rating = Model.Rating,
+        spoilerOnly = Model.SpoilerOnly ? "true" : null,
+        sort = Model.Sort == "newest" ? null : Model.Sort,
+        page = page == 1 ? (int?)null : page
+    })!;
+}
+
+@* Layout'ta Styles section'ı olmadığı için sayfa CSS'i burada bağlanır. *@
+<link rel="stylesheet" href="~/css/review-management.css" asp-append-version="true" />
+
+<main class="admin-content review-page" id="adminContent">
+
+    <header class="page-header">
+        <div>
+            <span class="page-header__eyebrow"><i class="bi bi-chat-square-text" aria-hidden="true"></i> Topluluk</span>
+            <h1>Yorum Yönetimi</h1>
+            <p>Onay bekleyen yorumları inceleyin, yayındaki içerikleri yönetin.</p>
+        </div>
+    </header>
+
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div class="review-flash" role="status">
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i> @successMessage
+        </div>
+    }
+
+    <section class="stats-grid review-stats" aria-label="Yorum istatistikleri">
+        @foreach (var (label, value, icon, tone, key) in new[]
+        {
+            ("Toplam Yorum", Model.TotalCount, "bi-chat-dots", "tone-accent", "all"),
+            ("Onay Bekleyen", Model.PendingCount, "bi-hourglass-split", "tone-warning", "pending"),
+            ("Yayında", Model.PublishedCount, "bi-check2-circle", "tone-success", "published"),
+            ("Yayından Kaldırılan", Model.RemovedCount, "bi-eye-slash", "tone-accent", "removed")
+        })
+        {
+            <a class="ad-card stat-card" asp-area="Admin" asp-controller="Review" asp-action="ReviewList" asp-route-status="@key">
+                <span class="stat-card__icon @tone"><i class="bi @icon" aria-hidden="true"></i></span>
+                <span class="stat-card__body">
+                    <span class="stat-card__label">@label</span>
+                    <span class="stat-card__value">@value</span>
+                </span>
+            </a>
+        }
+    </section>
+
+    <form class="ad-card review-toolbar" asp-area="Admin" asp-controller="Review" asp-action="ReviewList" method="get">
+        <input type="search" name="search" value="@Model.Search" class="ad-input review-toolbar__search" placeholder="Film, kullanıcı veya yorumda ara" aria-label="Ara" />
+
+        <select name="status" class="ad-select" aria-label="Durum">
+            <option value="all" selected="@(Model.Status == "all")">Tüm durumlar</option>
+            <option value="pending" selected="@(Model.Status == "pending")">Onay bekleyen</option>
+            <option value="published" selected="@(Model.Status == "published")">Yayında</option>
+            <option value="removed" selected="@(Model.Status == "removed")">Yayından kaldırılan</option>
+        </select>
+
+        <select name="movieId" class="ad-select" aria-label="Film">
+            <option value="">Tüm filmler</option>
+            @foreach (var movie in Model.Movies)
+            {
+                <option value="@movie.Id" selected="@(Model.MovieId == movie.Id)">@movie.Title</option>
+            }
+        </select>
+
+        <select name="rating" class="ad-select" aria-label="Puan">
+            <option value="">Tüm puanlar</option>
+            @foreach (var value in Model.Ratings)
+            {
+                <option value="@value" selected="@(Model.Rating == value)">@value puan</option>
+            }
+        </select>
+
+        <select name="sort" class="ad-select" aria-label="Sıralama">
+            <option value="newest" selected="@(Model.Sort == "newest")">En yeni</option>
+            <option value="oldest" selected="@(Model.Sort == "oldest")">En eski</option>
+            <option value="liked" selected="@(Model.Sort == "liked")">En çok beğenilen</option>
+            <option value="rating" selected="@(Model.Sort == "rating")">En yüksek puan</option>
+        </select>
+
+        <label class="review-toolbar__check">
+            <input type="checkbox" name="spoilerOnly" value="true" checked="@Model.SpoilerOnly" /> Sadece spoiler
+        </label>
+
+        <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-funnel" aria-hidden="true"></i> Filtrele</button>
+        @if (Model.HasFilter)
+        {
+            <a class="ad-btn ad-btn--ghost" asp-area="Admin" asp-controller="Review" asp-action="ReviewList">Temizle</a>
+        }
+    </form>
+
+    @if (Model.PendingReviews.Any())
+    {
+        <section class="review-section" aria-labelledby="pendingTitle">
+            <h2 id="pendingTitle">Onay Bekleyenler <span class="review-count review-count--pending">@Model.PendingReviews.Count</span></h2>
+            @foreach (var review in Model.PendingReviews)
+            {
+                <partial name="_ReviewCard" model="review" />
+            }
+        </section>
+    }
+
+    @if (Model.Reviews.Any())
+    {
+        <section class="review-section" aria-labelledby="listTitle">
+            <h2 id="listTitle">@(Model.Status == "removed" ? "Yayından Kaldırılanlar" : Model.Status == "published" ? "Yayındaki Yorumlar" : "Diğer Yorumlar") <span class="review-count">@Model.FilteredCount</span></h2>
+            @foreach (var review in Model.Reviews)
+            {
+                <partial name="_ReviewCard" model="review" />
+            }
+        </section>
+    }
+
+    @if (!Model.PendingReviews.Any() && !Model.Reviews.Any())
+    {
+        <div class="ad-card empty-state">
+            <span class="empty-state__icon"><i class="bi bi-chat-square" aria-hidden="true"></i></span>
+            <h3>Yorum bulunamadı</h3>
+            <p>@(Model.HasFilter ? "Filtrelere uyan yorum yok." : "Henüz hiç yorum yapılmamış.")</p>
+        </div>
+    }
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="ad-pagination review-pagination" aria-label="Sayfalar">
+            @if (Model.Page > 1)
+            {
+                <a class="page-btn" href="@PageUrl(Model.Page - 1)" aria-label="Önceki sayfa"><i class="bi bi-chevron-left"></i></a>
+            }
+            @for (var i = Math.Max(1, Model.Page - 2); i <= Math.Min(Model.TotalPages, Model.Page + 2); i++)
+            {
+                <a class="page-btn" href="@PageUrl(i)" aria-current="@(i == Model.Page ? "page" : null)">@i</a>
+            }
+            @if (Model.Page < Model.TotalPages)
+            {
+                <a class="page-btn" href="@PageUrl(Model.Page + 1)" aria-label="Sonraki sayfa"><i class="bi bi-chevron-right"></i></a>
+            }
+        </nav>
+    }
+</main>

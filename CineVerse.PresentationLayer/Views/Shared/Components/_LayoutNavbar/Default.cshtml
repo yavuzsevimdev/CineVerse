@@ -65,15 +65,16 @@
 
                     </li>
 
-                    <a class="nav-link @(isMoviesPage ? "active" : "")"
-                       asp-area=""
-                       asp-controller="Movies"
-                       asp-action="Index"
-                       aria-current="@(isMoviesPage ? "page" : null)">
+                    <li class="nav-item">
+                        <a class="nav-link @(isMoviesPage ? "active" : "")"
+                           asp-area=""
+                           asp-controller="Movies"
+                           asp-action="Index"
+                           aria-current="@(isMoviesPage ? "page" : null)">
 
-                        @Localizer["Movies"]
+                            @Localizer["Movies"]
 
-                    </a>
+                        </a>
 
                     </li>
 
@@ -116,6 +117,21 @@
                         </a>
 
                     </li>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li>
+                            <a class="dropdown-item"
+                               asp-area="Admin"
+                               asp-controller="Dashboard"
+                               asp-action="Index">
+
+                                <i class="bi bi-speedometer2"></i>
+                                @Localizer["Admin_Title"]
+
+                            </a>
+                        </li>
+                    }
 
                 </ul>
 
@@ -174,116 +190,116 @@
 
                 </div>
 
-            <!-- AUTHENTICATED USER -->
-            @if (Model.IsAuthenticated)
-            {
-                <div class="dropdown nav-profile">
+                <!-- AUTHENTICATED USER -->
+                @if (Model.IsAuthenticated)
+                {
+                    <div class="dropdown nav-profile">
 
-                    <button class="cv-avatar-btn"
-                            type="button"
-                            id="profileToggle"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                            aria-label="@Localizer["OpenProfileMenu"]">
+                        <button class="cv-avatar-btn"
+                                type="button"
+                                id="profileToggle"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                aria-label="@Localizer["OpenProfileMenu"]">
 
-                        <span class="cv-avatar" aria-hidden="true">
-                            @Model.AvatarInitial
-                        </span>
-
-                        <i class="bi bi-chevron-down"></i>
-
-                    </button>
-
-                    <ul class="dropdown-menu dropdown-menu-end cv-dropdown"
-                        aria-labelledby="profileToggle">
-
-                        <li class="cv-dropdown__profile">
-
-                            <span class="cv-avatar">
+                            <span class="cv-avatar" aria-hidden="true">
                                 @Model.AvatarInitial
                             </span>
 
-                            <span>
-                                <strong>
-                                    @Model.DisplayName
-                                </strong>
+                            <i class="bi bi-chevron-down"></i>
 
-                                <small>
-                                    @Model.Email
-                                </small>
-                            </span>
+                        </button>
 
-                        </li>
+                        <ul class="dropdown-menu dropdown-menu-end cv-dropdown"
+                            aria-labelledby="profileToggle">
 
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
+                            <li class="cv-dropdown__profile">
 
-                        <li>
-                            <a class="dropdown-item"
-                               href="#myListPanel"
-                               data-bs-toggle="offcanvas"
-                               data-bs-target="#myListPanel">
+                                <span class="cv-avatar">
+                                    @Model.AvatarInitial
+                                </span>
 
-                                <i class="bi bi-bookmark"></i>
-                                @Localizer["MyList"]
+                                <span>
+                                    <strong>
+                                        @Model.DisplayName
+                                    </strong>
 
-                            </a>
-                        </li>
+                                    <small>
+                                        @Model.Email
+                                    </small>
+                                </span>
 
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
+                            </li>
 
-                        <li>
-                            <form asp-area=""
-                                  asp-controller="Account"
-                                  asp-action="Logout"
-                                  method="post">
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
 
-                                @Html.AntiForgeryToken()
+                            <li>
+                                <a class="dropdown-item"
+                                   href="#myListPanel"
+                                   data-bs-toggle="offcanvas"
+                                   data-bs-target="#myListPanel">
 
-                                <button class="dropdown-item" type="submit">
+                                    <i class="bi bi-bookmark"></i>
+                                    @Localizer["MyList"]
 
-                                    <i class="bi bi-box-arrow-right"></i>
-                                    @Localizer["SignOut"]
+                                </a>
+                            </li>
 
-                                </button>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
 
-                            </form>
-                        </li>
+                            <li>
+                                <form asp-area=""
+                                      asp-controller="Account"
+                                      asp-action="Logout"
+                                      method="post">
 
-                    </ul>
+                                    @Html.AntiForgeryToken()
 
-                </div>
-            }
-            else
-            {
-                <!-- UNAUTHENTICATED USER -->
-                <div class="nav-auth-actions">
+                                    <button class="dropdown-item" type="submit">
 
-                    <a class="btn-cv btn-cv--glass btn-cv--xs"
-                       asp-area=""
-                       asp-controller="Account"
-                       asp-action="Login"
-                       asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")">
+                                        <i class="bi bi-box-arrow-right"></i>
+                                        @Localizer["SignOut"]
 
-                        @Localizer["SignIn"]
+                                    </button>
 
-                    </a>
+                                </form>
+                            </li>
 
-                    <a class="btn-cv btn-cv--primary btn-cv--xs"
-                       asp-area=""
-                       asp-controller="Account"
-                       asp-action="Register"
-                       asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")">
+                        </ul>
 
-                        @Localizer["Register"]
+                    </div>
+                }
+                else
+                {
+                    <!-- UNAUTHENTICATED USER -->
+                    <div class="nav-auth-actions">
 
-                    </a>
+                        <a class="btn-cv btn-cv--glass btn-cv--xs"
+                           asp-area=""
+                           asp-controller="Account"
+                           asp-action="Login"
+                           asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")">
 
-                </div>
-            }
+                            @Localizer["SignIn"]
+
+                        </a>
+
+                        <a class="btn-cv btn-cv--primary btn-cv--xs"
+                           asp-area=""
+                           asp-controller="Account"
+                           asp-action="Register"
+                           asp-route-returnUrl="@($"{Context.Request.Path}{Context.Request.QueryString}")">
+
+                            @Localizer["Register"]
+
+                        </a>
+
+                    </div>
+                }
 
                 <!-- MOBILE TOGGLER -->
                 <button class="cv-toggler"

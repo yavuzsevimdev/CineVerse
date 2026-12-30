@@ -30,5 +30,6 @@ namespace CineVerse.DataAccessLayer.Abstract
 
         (List<Movie> Movies, int TotalCount) SearchMovies(MovieFilterParameters filters);
 
+        Movie? GetMovieForUpdate(int movieId);
     }
 }

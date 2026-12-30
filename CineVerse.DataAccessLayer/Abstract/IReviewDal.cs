@@ -19,5 +19,8 @@ namespace CineVerse.DataAccessLayer.Abstract
         bool HasUserReviewedMovie(string appUserId, int movieId);
 
         Review? GetUserReviewByMovieId(string appUserId, int movieId);
+
+        List<Review> GetReviewsWithMovieAndUser();
+
     }
 }

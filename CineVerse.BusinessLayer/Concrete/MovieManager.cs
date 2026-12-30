@@ -1,5 +1,4 @@
-﻿
-using CineVerse.BusinessLayer.Abstract;
+﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.BusinessLayer.Helpers;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.DTOs;
@@ -15,18 +14,15 @@ namespace CineVerse.BusinessLayer.Concrete
         private readonly IGenreDal _genreDal;
         private readonly IValidator<Movie> _validator;
         private readonly IStringLocalizer<BusinessMessages> _localizer;
+        private readonly IActorDal _actorDal;
 
-        public MovieManager(
-            IMovieDal movieDal,
-            IGenreDal genreDal,
-            IValidator<Movie> validator,
-            IStringLocalizer<BusinessMessages> localizer)
-            : base(movieDal)
+        public MovieManager(IMovieDal movieDal, IGenreDal genreDal, IValidator<Movie> validator, IStringLocalizer<BusinessMessages> localizer, IActorDal actorDal) : base(movieDal)
         {
             _movieDal = movieDal;
             _genreDal = genreDal;
             _validator = validator;
             _localizer = localizer;
+            _actorDal = actorDal;
         }
 
         public List<Movie> TGetAllMoviesWithGenres()
@@ -67,15 +63,9 @@ namespace CineVerse.BusinessLayer.Concrete
             return _movieDal.GetMovieWithDetails(slug.Trim());
         }
 
-        public List<Movie> TGetSimilarMovies(
-            int genreId,
-            int excludedMovieId,
-            int count)
+        public List<Movie> TGetSimilarMovies(int genreId, int excludedMovieId, int count)
         {
-            return _movieDal.GetSimilarMovies(
-                genreId,
-                excludedMovieId,
-                count);
+            return _movieDal.GetSimilarMovies(genreId, excludedMovieId, count);
         }
 
         public override void TInsert(Movie entity)
@@ -95,33 +85,118 @@ namespace CineVerse.BusinessLayer.Concrete
             base.TInsert(entity);
         }
 
+
+
         public override void TUpdate(Movie entity)
         {
             ArgumentNullException.ThrowIfNull(entity);
 
-            var existingMovie = _movieDal.GetById(entity.MovieId);
+            var existingMovie = _movieDal.GetMovieForUpdate(entity.MovieId);
 
             if (existingMovie == null)
             {
-                throw new ValidationException(
-                    _localizer["Movie_NotFound"].Value);
+                throw new ValidationException(_localizer["Movie_NotFound"].Value);
             }
 
             NormalizeMovie(entity);
-
             _validator.ValidateAndThrow(entity);
-
             ValidateGenre(entity.GenreId);
 
-            entity.MovieSlug = GenerateUniqueSlug(
-                entity.MovieTitle,
-                entity.MovieId);
+            var incomingCast = entity.MovieActors ?? new List<MovieActor>();
 
-            // Oluşturulma tarihini koruyoruz.
-            entity.MovieCreatedDate = existingMovie.MovieCreatedDate;
+            if (incomingCast.GroupBy(x => x.ActorId).Any(x => x.Count() > 1))
+            {
+                throw new ValidationException("Aynı oyuncu kadroya birden fazla eklenemez.");
+            }
 
-            base.TUpdate(entity);
+            var existingActorIds = existingMovie.MovieActors.Select(x => x.ActorId).ToHashSet();
+
+            foreach (var cast in incomingCast)
+            {
+                var actor = _actorDal.GetById(cast.ActorId);
+
+                if (actor == null)
+                {
+                    throw new ValidationException("Seçilen oyunculardan biri bulunamadı.");
+                }
+
+                if (!actor.ActorStatus && !existingActorIds.Contains(cast.ActorId))
+                {
+                    throw new ValidationException("Yeni eklenen oyuncular aktif durumda olmalıdır.");
+                }
+
+                if (cast.CastOrder < 0)
+                {
+                    throw new ValidationException("Oyuncu kadro sırası negatif olamaz.");
+                }
+
+                cast.CharacterName = cast.CharacterName?.Trim() ?? string.Empty;
+            }
+
+            entity.MovieSlug = GenerateUniqueSlug(entity.MovieTitle, entity.MovieId);
+
+            existingMovie.MovieTitle = entity.MovieTitle;
+            existingMovie.MovieOriginalTitle = entity.MovieOriginalTitle;
+            existingMovie.MovieSlug = entity.MovieSlug;
+            existingMovie.MovieDescription = entity.MovieDescription;
+            existingMovie.MovieTagline = entity.MovieTagline;
+
+            existingMovie.MoviePosterUrl = entity.MoviePosterUrl;
+            existingMovie.MovieCoverImageUrl = entity.MovieCoverImageUrl;
+            existingMovie.MovieTrailerUrl = entity.MovieTrailerUrl;
+            existingMovie.MovieVideoUrl = entity.MovieVideoUrl;
+
+            existingMovie.MovieReleaseDate = entity.MovieReleaseDate;
+            existingMovie.MovieDuration = entity.MovieDuration;
+            existingMovie.MovieImdbRating = entity.MovieImdbRating;
+            existingMovie.MovieAgeRating = entity.MovieAgeRating;
+            existingMovie.MovieQuality = entity.MovieQuality;
+            existingMovie.MovieLanguage = entity.MovieLanguage;
+            existingMovie.MovieCountry = entity.MovieCountry;
+
+            existingMovie.MovieBudget = entity.MovieBudget;
+            existingMovie.MovieBoxOffice = entity.MovieBoxOffice;
+
+            existingMovie.MovieIsFeatured = entity.MovieIsFeatured;
+            existingMovie.MovieIsTrending = entity.MovieIsTrending;
+            existingMovie.MovieStatus = entity.MovieStatus;
+            existingMovie.GenreId = entity.GenreId;
+
+
+            var incomingByActorId = incomingCast.ToDictionary(x => x.ActorId);
+
+            foreach (var existingMapping in existingMovie.MovieActors.ToList())
+            {
+                if (incomingByActorId.TryGetValue(existingMapping.ActorId, out var incomingMapping))
+                {
+                    existingMapping.CharacterName = incomingMapping.CharacterName;
+                    existingMapping.CastOrder = incomingMapping.CastOrder;
+                    existingMapping.IsLeadingRole = incomingMapping.IsLeadingRole;
+
+                    incomingByActorId.Remove(existingMapping.ActorId);
+                }
+                else
+                {
+                    existingMovie.MovieActors.Remove(existingMapping);
+                }
+            }
+
+            foreach (var newMapping in incomingByActorId.Values)
+            {
+                existingMovie.MovieActors.Add(new MovieActor
+                {
+                    MovieId = existingMovie.MovieId,
+                    ActorId = newMapping.ActorId,
+                    CharacterName = newMapping.CharacterName,
+                    CastOrder = newMapping.CastOrder,
+                    IsLeadingRole = newMapping.IsLeadingRole
+                });
+            }
+
+            base.TUpdate(existingMovie);
         }
+
+
 
         public override void TDelete(Movie entity)
         {
@@ -131,8 +206,7 @@ namespace CineVerse.BusinessLayer.Concrete
 
             if (existingMovie == null)
             {
-                throw new ValidationException(
-                    _localizer["Movie_NotFound"].Value);
+                throw new ValidationException(_localizer["Movie_NotFound"].Value);
             }
 
             base.TDelete(existingMovie);
@@ -149,26 +223,19 @@ namespace CineVerse.BusinessLayer.Concrete
             int page,
             int pageSize)
         {
-            if (minImdbRating.HasValue &&
-                (minImdbRating < 0 || minImdbRating > 10))
+            if (minImdbRating.HasValue && (minImdbRating < 0 || minImdbRating > 10))
             {
-                throw new ValidationException(
-                    _localizer["Movie_SearchImdbRangeInvalid"].Value);
+                throw new ValidationException(_localizer["Movie_SearchImdbRangeInvalid"].Value);
             }
 
-            if (maxImdbRating.HasValue &&
-                (maxImdbRating < 0 || maxImdbRating > 10))
+            if (maxImdbRating.HasValue && (maxImdbRating < 0 || maxImdbRating > 10))
             {
-                throw new ValidationException(
-                    _localizer["Movie_SearchImdbRangeInvalid"].Value);
+                throw new ValidationException(_localizer["Movie_SearchImdbRangeInvalid"].Value);
             }
 
-            if (minImdbRating.HasValue &&
-                maxImdbRating.HasValue &&
-                minImdbRating > maxImdbRating)
+            if (minImdbRating.HasValue && maxImdbRating.HasValue && minImdbRating > maxImdbRating)
             {
-                throw new ValidationException(
-                    _localizer["Movie_SearchRatingRangeInvalid"].Value);
+                throw new ValidationException(_localizer["Movie_SearchRatingRangeInvalid"].Value);
             }
 
             return _movieDal.SearchMovies(
@@ -187,14 +254,11 @@ namespace CineVerse.BusinessLayer.Concrete
         {
             entity.MovieTitle = entity.MovieTitle?.Trim() ?? string.Empty;
 
-            entity.MovieOriginalTitle =
-                entity.MovieOriginalTitle?.Trim() ?? string.Empty;
+            entity.MovieOriginalTitle = entity.MovieOriginalTitle?.Trim() ?? string.Empty;
 
-            entity.MovieDescription =
-                entity.MovieDescription?.Trim() ?? string.Empty;
+            entity.MovieDescription = entity.MovieDescription?.Trim() ?? string.Empty;
 
-            entity.MovieTagline =
-                entity.MovieTagline?.Trim() ?? string.Empty;
+            entity.MovieTagline = entity.MovieTagline?.Trim() ?? string.Empty;
         }
 
         private void ValidateGenre(int? genreId)
@@ -207,9 +271,7 @@ namespace CineVerse.BusinessLayer.Concrete
             }
         }
 
-        private string GenerateUniqueSlug(
-            string title,
-            int? excludedMovieId = null)
+        private string GenerateUniqueSlug(string title, int? excludedMovieId = null)
         {
             var baseSlug = SlugHelper.GenerateSlug(title);
 
@@ -241,8 +303,7 @@ namespace CineVerse.BusinessLayer.Concrete
             return _movieDal.GetActiveMoviesForFilters();
         }
 
-        public (List<Movie> Movies, int TotalCount) TSearchMovies(
-    MovieFilterParameters filters)
+        public (List<Movie> Movies, int TotalCount) TSearchMovies(MovieFilterParameters filters)
         {
             ArgumentNullException.ThrowIfNull(filters);
 

@@ -24,5 +24,15 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 .ThenBy(x => x.ActorSurname)
                 .ToList();
         }
+
+        public List<Actor> GetActorsWithMovieActors()
+        {
+            return _context.Actors
+                .AsNoTracking()
+                .Include(x => x.MovieActors)
+                .OrderBy(x => x.ActorName)
+                .ThenBy(x => x.ActorSurname)
+                .ToList();
+        }
     }
 }

@@ -20,7 +20,7 @@ namespace CineVerse.DataAccessLayer.EntityFramework
             return _context.MovieActors
                 .AsNoTracking()
                 .Include(x => x.Actor)
-                .Where(x => x.MovieId == movieId && x.Actor.ActorStatus)
+                .Where(x => x.MovieId == movieId)
                 .OrderBy(x => x.CastOrder)
                 .ToList();
         }

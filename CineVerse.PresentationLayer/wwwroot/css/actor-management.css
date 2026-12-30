@@ -1,0 +1,421 @@
+﻿/* =========================================================
+   CineVerse Admin – Oyuncu Yönetimi
+   Renk ve ölçüler _AdminLayout değişkenlerinden gelir.
+   ========================================================= */
+
+/* ---------- İstatistikler ---------- */
+.stats-grid.actor-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.actor-meter--total {
+    background: var(--ad-accent);
+}
+
+.actor-meter--active {
+    background: var(--ad-success);
+}
+
+.actor-meter--passive {
+    background: var(--ad-warning);
+}
+
+/* ---------- Bildirim mesajı ---------- */
+.actor-flash {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    border-radius: var(--ad-radius);
+    background: var(--ad-card);
+    color: var(--ad-text);
+    border: 1px solid var(--ad-border);
+}
+
+.actor-flash--success > i {
+    color: var(--ad-success);
+}
+
+.actor-flash--error > i {
+    color: var(--ad-danger);
+}
+
+/* ---------- Filtre alanı ---------- */
+.actor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    padding: .9rem;
+    margin-bottom: 1.5rem;
+}
+
+.actor-toolbar__search {
+    flex: 1 1 260px;
+    max-width: none;
+}
+
+/* ---------- Grid ---------- */
+.actor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Kart ---------- */
+.actor-card {
+    --actor-tone: var(--ad-accent);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--ad-card);
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius-lg);
+    box-shadow: var(--ad-shadow);
+    transition: transform .35s var(--ad-ease), border-color .35s, box-shadow .35s;
+}
+
+.actor-card--tone-1 {
+    --actor-tone: var(--ad-info);
+}
+
+.actor-card--tone-2 {
+    --actor-tone: var(--ad-warning);
+}
+
+.actor-card--tone-3 {
+    --actor-tone: #6a5cff;
+}
+/* layout'taki .avatar gradyanının rengi */
+
+/* Üst kenarda hover ile açılan vurgu çizgisi */
+.actor-card::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: -1px;
+    left: 14px;
+    right: 14px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ad-accent), transparent);
+    transform: scaleX(0);
+    transition: transform .45s var(--ad-ease);
+}
+
+.actor-card:hover,
+.actor-card:focus-within {
+    border-color: rgba(229, 9, 70, .55);
+    box-shadow: 0 26px 48px -22px rgba(0, 0, 0, .95), 0 0 32px -18px var(--ad-accent);
+}
+
+.actor-card:hover {
+    transform: translateY(-6px);
+}
+
+    .actor-card:hover::before,
+    .actor-card:focus-within::before {
+        transform: scaleX(1);
+    }
+
+.actor-card:has(.dropdown-menu.show) {
+    z-index: 10;
+}
+
+/* ---------- Portre ---------- */
+.actor-card__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: calc(var(--ad-radius-lg) - 1px) calc(var(--ad-radius-lg) - 1px) 0 0;
+    background: var(--ad-card-2);
+    isolation: isolate;
+}
+
+.actor-card__photo,
+.actor-card__fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.actor-card__photo {
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform .7s var(--ad-ease), filter .4s;
+}
+
+.actor-card:hover .actor-card__photo {
+    transform: scale(1.06);
+}
+
+/* Sinematik karartma: isim her fotoğrafta okunur */
+.actor-card__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, var(--ad-card) 0%, rgba(23, 28, 40, .82) 18%, transparent 52%), linear-gradient(to bottom, rgba(8, 11, 18, .55), transparent 24%);
+    pointer-events: none;
+}
+
+/* Fotoğraf yoksa baş harfler */
+.actor-card__fallback {
+    display: grid;
+    place-items: center;
+    padding-bottom: 18%;
+    background: radial-gradient(90% 70% at 50% 25%, color-mix(in srgb, var(--actor-tone) 32%, transparent), transparent 70%), linear-gradient(160deg, var(--ad-card-2), var(--ad-bg));
+}
+
+    .actor-card__fallback span {
+        display: grid;
+        place-items: center;
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        border: 1px solid color-mix(in srgb, var(--actor-tone) 60%, transparent);
+        box-shadow: 0 0 0 10px color-mix(in srgb, var(--actor-tone) 10%, transparent);
+        font-family: var(--ad-font-display);
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: .02em;
+    }
+
+.actor-card__status {
+    position: absolute;
+    z-index: 2;
+    top: .75rem;
+    left: .75rem;
+    background: rgba(8, 11, 18, .78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.actor-card__name {
+    position: absolute;
+    z-index: 2;
+    left: 1rem;
+    right: 1rem;
+    bottom: .65rem;
+    margin: 0;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, .7);
+}
+
+.actor-card__first {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.actor-card__last {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.actor-card__name::after {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin-top: .55rem;
+    border-radius: 3px;
+    background: var(--ad-accent);
+    transition: width .4s var(--ad-ease);
+}
+
+.actor-card:hover .actor-card__name::after {
+    width: 64px;
+}
+
+/* Pasif oyuncu */
+.actor-card.is-passive .actor-card__photo {
+    filter: grayscale(1) brightness(.7);
+}
+
+.actor-card.is-passive .actor-card__fallback {
+    filter: grayscale(1);
+}
+
+.actor-card.is-passive .actor-card__name::after {
+    background: var(--ad-text-3);
+}
+
+.actor-card.is-passive:hover .actor-card__photo {
+    filter: grayscale(.4) brightness(.85);
+}
+
+/* ---------- Üç nokta menüsü ---------- */
+.actor-card__menu {
+    position: absolute;
+    z-index: 4;
+    top: .65rem;
+    right: .65rem;
+}
+
+.actor-card__menu-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--ad-radius);
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(8, 11, 18, .72);
+    color: var(--ad-text);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background .2s, border-color .2s;
+}
+
+    .actor-card__menu-btn:hover,
+    .actor-card__menu-btn[aria-expanded="true"] {
+        background: var(--ad-accent);
+        border-color: var(--ad-accent);
+    }
+
+/* ---------- Bilgiler ---------- */
+.actor-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0 1rem 1rem;
+}
+
+    /* Film şeridi deliklerini andıran ayraç */
+    .actor-card__body::before {
+        content: "";
+        height: 6px;
+        margin-bottom: .8rem;
+        background: repeating-linear-gradient(90deg, var(--ad-border) 0 9px, transparent 9px 17px);
+        border-radius: 2px;
+        opacity: .8;
+    }
+
+.actor-card__facts {
+    display: grid;
+    gap: .3rem;
+    margin: 0 0 .75rem;
+    font-size: .8rem;
+}
+
+    .actor-card__facts > div {
+        display: flex;
+        gap: .55rem;
+        min-width: 0;
+    }
+
+    .actor-card__facts dt {
+        color: var(--ad-text-3);
+        font-weight: 400;
+    }
+
+    .actor-card__facts dd {
+        margin: 0;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+.actor-card__bio {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    min-height: calc(3 * 1.55em);
+    margin: 0 0 .9rem;
+    font-size: .8rem;
+    color: var(--ad-text-2);
+}
+
+.actor-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-top: auto;
+    padding-top: .8rem;
+    border-top: 1px solid var(--ad-border-soft);
+}
+
+.actor-card__films {
+    color: var(--ad-text-2);
+    font-size: .8rem;
+}
+
+    .actor-card__films i {
+        margin-right: .3rem;
+        color: var(--ad-accent);
+    }
+
+    .actor-card__films strong {
+        font-family: var(--ad-font-display);
+        font-size: 1.15rem;
+        color: var(--ad-text);
+    }
+
+/* ---------- Alt bilgi / sayfalama ---------- */
+.actor-footer {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--ad-border);
+}
+
+.actor-footer__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ---------- Silme modalı ---------- */
+.actor-confirm__icon {
+    font-size: 1.6rem;
+    color: var(--ad-text-3);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+    .stats-grid.actor-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .actor-stats .stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .actor-toolbar .ad-select {
+        flex: 1 1 140px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .actor-grid {
+        max-width: 420px;
+        margin-inline: auto;
+    }
+
+    .actor-stats .stat-card {
+        padding: .75rem;
+    }
+
+    .actor-stats .stat-card__label {
+        font-size: .7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .actor-card:hover,
+    .actor-card:hover .actor-card__photo {
+        transform: none;
+    }
+}

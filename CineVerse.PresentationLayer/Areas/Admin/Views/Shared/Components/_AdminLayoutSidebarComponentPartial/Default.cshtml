@@ -1,0 +1,206 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject CineVerse.BusinessLayer.Abstract.IReviewService ReviewService
+
+@inject Microsoft.AspNetCore.Identity.UserManager<CineVerse.EntityLayer.Entities.AppUser> UserManager
+
+@{
+    var currentUser = await UserManager.GetUserAsync(User);
+    var userName = !string.IsNullOrWhiteSpace(currentUser?.Name) ? currentUser.Name.Trim() : currentUser?.Email ?? "Admin";
+    var words = userName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var initials = (words.Length > 1 ? $"{words[0][0]}{words[words.Length - 1][0]}" : $"{words[0][0]}").ToUpper();
+
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    // Aktif controller'ın linkini işaretler
+    string Active(string name) => controller == name ? "is-active" : "";
+    // Aktif action'ın alt linkini işaretler
+    string SubActive(string name) => action == name ? "is-current" : "";
+
+    var pendingCount = ReviewService.TGetAll().Count(x => !x.ReviewIsApproved);
+}
+
+<style>
+    .nav-group ul.side-sub {
+        margin: 2px 0 6px;
+        padding-left: 2.6rem;
+    }
+
+    .side-sub a {
+        display: block;
+        padding: .3rem .6rem;
+        font-size: .8rem;
+        color: var(--ad-text-3);
+        border-radius: var(--ad-radius-sm);
+    }
+
+        .side-sub a:hover {
+            color: var(--ad-text);
+            background: var(--ad-hover);
+        }
+
+        .side-sub a.is-current {
+            color: var(--ad-text);
+            font-weight: 600;
+        }
+
+    body.sidebar-collapsed .side-sub {
+        display: none;
+    }
+</style>
+
+<!-- AdminSidebarComponent START -->
+<aside class="admin-sidebar offcanvas-lg offcanvas-start" id="adminSidebar" tabindex="-1" aria-label="Yönetim paneli navigasyonu">
+
+    <div class="sidebar__brand">
+        <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 16" fill="#fff">
+                <path d="M1 1.6v12.8c0 .9 1 1.5 1.8 1L13 9c.7-.5.7-1.5 0-2L2.8.6C2 .1 1 .7 1 1.6Z" />
+            </svg>
+        </span>
+
+        <a class="sidebar__brand-text" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" aria-label="CineVerse yönetim paneli">
+            <span class="sidebar__brand-name">Cine<span>Verse</span></span>
+            <span class="sidebar__brand-label">Yönetim Paneli</span>
+        </a>
+
+        <button class="icon-btn icon-btn--sm sidebar__collapse" type="button" id="sidebarCollapseBtn" aria-label="Menüyü daralt" aria-controls="adminSidebar" aria-expanded="true">
+            <i class="bi bi-chevron-double-left"></i>
+        </button>
+
+        <button class="icon-btn icon-btn--sm d-lg-none ms-auto" type="button" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Menüyü kapat">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <nav class="sidebar__nav" id="sidebarNav" aria-label="Yönetim bölümleri">
+
+        <!-- Genel Bakış -->
+        <div class="nav-group">
+            <span class="nav-group__label">Genel Bakış</span>
+            <ul>
+                <li>
+                    <a class="side-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" data-nav-item="Kontrol Paneli">
+                        <i class="bi bi-speedometer2"></i>
+                        <span class="side-link__label">Kontrol Paneli</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- İçerik Yönetimi -->
+        <div class="nav-group">
+            <span class="nav-group__label">İçerik Yönetimi</span>
+            <ul>
+                <li>
+                    <a class="side-link @Active("Movie")" asp-area="Admin" asp-controller="Movie" asp-action="MovieList" data-nav-item="Filmler">
+                        <i class="bi bi-film"></i>
+                        <span class="side-link__label">Filmler</span>
+                    </a>
+                    @if (controller == "Movie")
+                    {
+                        <ul class="side-sub">
+                            <li><a class="@SubActive("MovieList")" asp-area="Admin" asp-controller="Movie" asp-action="MovieList">Film Listesi</a></li>
+                            <li><a class="@SubActive("MovieListWithGenres")" asp-area="Admin" asp-controller="Movie" asp-action="MovieListWithGenres">Kategorili Liste</a></li>
+                            <li><a class="@SubActive("CreateMovie")" asp-area="Admin" asp-controller="Movie" asp-action="CreateMovie">Yeni Film</a></li>
+                            @if (action == "UpdateMovie")
+                            {
+                                <li><a class="is-current" href="@Context.Request.Path">Film Güncelle</a></li>
+                            }
+                        </ul>
+                    }
+                </li>
+
+                <li>
+                    <a class="side-link @Active("Genre")" asp-area="Admin" asp-controller="Genre" asp-action="GenreList" data-nav-item="Kategoriler">
+                        <i class="bi bi-tags"></i>
+                        <span class="side-link__label">Kategoriler</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link @Active("Actor")" asp-area="Admin" asp-controller="Actor" asp-action="ActorList" data-nav-item="Oyuncular">
+                        <i class="bi bi-person-video2"></i>
+                        <span class="side-link__label">Oyuncular</span>
+                    </a>
+                    @if (controller == "Actor")
+                    {
+                        <ul class="side-sub">
+                            <li><a class="@SubActive("ActorList")" asp-area="Admin" asp-controller="Actor" asp-action="ActorList">Oyuncu Listesi</a></li>
+                            <li><a class="@SubActive("CreateActor")" asp-area="Admin" asp-controller="Actor" asp-action="CreateActor">Yeni Oyuncu</a></li>
+                            @if (action == "UpdateActor")
+                            {
+                                <li><a class="is-current" href="@Context.Request.Path">Oyuncu Güncelle</a></li>
+                            }
+                        </ul>
+                    }
+                </li>
+            </ul>
+        </div>
+
+        <!-- Kullanıcı ve Topluluk Yönetimi -->
+        <div class="nav-group">
+            <span class="nav-group__label">Topluluk Yönetimi</span>
+            <ul>
+                <li>
+                    <a class="side-link @Active("User")" asp-area="Admin" asp-controller="User" asp-action="UserList" data-nav-item="Kullanıcılar">
+                        <i class="bi bi-people"></i>
+                        <span class="side-link__label">Kullanıcılar</span>
+                    </a>
+                    @if (controller == "User")
+                    {
+                        <ul class="side-sub">
+                            <li><a class="@SubActive("UserList")" asp-area="Admin" asp-controller="User" asp-action="UserList">Kullanıcı Listesi</a></li>
+                            <li><a class="@SubActive("CreateUser")" asp-area="Admin" asp-controller="User" asp-action="CreateUser">Yeni Kullanıcı</a></li>
+                            <li><a class="@SubActive("CreateAdmin")" asp-area="Admin" asp-controller="User" asp-action="CreateAdmin">Yeni Admin</a></li>
+                            @if (action == "UpdateUser")
+                            {
+                                <li><a class="is-current" href="@Context.Request.Path">Kullanıcı Güncelle</a></li>
+                            }
+                        </ul>
+                    }
+                </li>
+
+                <li>
+                    <a class="side-link @Active("Review")" asp-area="Admin" asp-controller="Review" asp-action="ReviewList" data-nav-item="Yorumlar">
+                        <i class="bi bi-chat-square-quote"></i>
+                        <span class="side-link__label">Yorumlar</span>
+                        @if (pendingCount > 0)
+                        {
+                            <span class="side-link__badge" aria-label="Onay bekleyen @pendingCount yorum">@pendingCount</span>
+                        }
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sistem -->
+        <div class="nav-group">
+            <span class="nav-group__label">Sistem</span>
+            <ul>
+                <li>
+                    <a class="side-link" href="~/" target="_blank" rel="noopener" data-nav-item="Siteye Git">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        <span class="side-link__label">Siteye Git</span>
+                        <i class="bi bi-arrow-up-right side-link__external" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </nav>
+
+    <!-- Yönetici Profil Alanı -->
+    <div class="sidebar__profile" data-nav-item="@userName · Sistem Yöneticisi">
+        <span class="avatar" aria-hidden="true">@initials</span>
+
+        <span class="sidebar__profile-text">
+            <span class="sidebar__profile-name">@userName</span>
+            <span class="sidebar__profile-role">Sistem Yöneticisi</span>
+        </span>
+
+        <span class="status-dot" title="Çevrimiçi"></span>
+    </div>
+
+</aside>
+<!-- AdminSidebarComponent END -->

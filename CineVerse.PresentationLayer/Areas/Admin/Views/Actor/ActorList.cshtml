@@ -1,0 +1,333 @@
+﻿@using CineVerse.EntityLayer.Entities
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<Actor>
+
+@using System.Globalization
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Oyuncu Yönetimi";
+
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    var trComparer = StringComparer.Create(tr, ignoreCase: true);
+
+    var actors = (Model ?? Enumerable.Empty<Actor>())
+        .OrderBy(a => a.ActorName, trComparer)
+        .ThenBy(a => a.ActorSurname, trComparer)
+        .ToList();
+
+    var totalCount = actors.Count;
+    var activeCount = actors.Count(a => a.ActorStatus);
+    var passiveCount = totalCount - activeCount;
+
+    var nationalities = actors
+        .Select(a => a.ActorNationality?.Trim())
+        .Where(n => !string.IsNullOrEmpty(n))
+        .Distinct(trComparer)
+        .OrderBy(n => n, trComparer)
+        .ToList();
+}
+
+@* Layout'ta Styles/Scripts section'ı olmadığı için sayfa dosyaları burada bağlanır. *@
+<link rel="stylesheet" href="~/css/actor-management.css" asp-append-version="true" />
+
+<main class="admin-content actor-page" id="adminContent">
+
+    <header class="page-header">
+        <div>
+            <span class="page-header__eyebrow">
+                <i class="bi bi-person-video2" aria-hidden="true"></i> İçerik Yönetimi
+            </span>
+            <h1>Oyuncu Yönetimi</h1>
+            <p>CineVerse oyuncu kadrosunu yönetin, profilleri güncel tutun ve yayın durumlarını kontrol edin.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="ad-btn ad-btn--primary" asp-area="Admin" asp-controller="Actor" asp-action="CreateActor">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Yeni Oyuncu Ekle
+            </a>
+        </div>
+    </header>
+
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div class="actor-flash actor-flash--success alert alert-dismissible fade show" role="status">
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            <span>@successMessage</span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="actor-flash actor-flash--error alert alert-dismissible fade show" role="alert">
+            <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
+            <span>@errorMessage</span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <section class="stats-grid actor-stats" aria-label="Oyuncu istatistikleri">
+        <article class="ad-card stat-card">
+            <span class="stat-card__icon tone-accent"><i class="bi bi-people" aria-hidden="true"></i></span>
+            <div class="stat-card__body">
+                <span class="stat-card__label">Toplam Oyuncu</span>
+                <span class="stat-card__value">@totalCount</span>
+            </div>
+            <div class="stat-card__meter" aria-hidden="true">
+                <span class="actor-meter actor-meter--total" data-meter="@(totalCount > 0 ? 100 : 0)"></span>
+            </div>
+        </article>
+        <article class="ad-card stat-card">
+            <span class="stat-card__icon tone-success"><i class="bi bi-person-check" aria-hidden="true"></i></span>
+            <div class="stat-card__body">
+                <span class="stat-card__label">Aktif Oyuncu</span>
+                <span class="stat-card__value">@activeCount</span>
+            </div>
+            <div class="stat-card__meter" aria-hidden="true">
+                <span class="actor-meter actor-meter--active" data-meter="@(totalCount > 0 ? activeCount * 100 / totalCount : 0)"></span>
+            </div>
+        </article>
+        <article class="ad-card stat-card">
+            <span class="stat-card__icon tone-warning"><i class="bi bi-person-dash" aria-hidden="true"></i></span>
+            <div class="stat-card__body">
+                <span class="stat-card__label">Pasif Oyuncu</span>
+                <span class="stat-card__value">@passiveCount</span>
+            </div>
+            <div class="stat-card__meter" aria-hidden="true">
+                <span class="actor-meter actor-meter--passive" data-meter="@(totalCount > 0 ? passiveCount * 100 / totalCount : 0)"></span>
+            </div>
+        </article>
+    </section>
+
+    @if (totalCount == 0)
+    {
+        <div class="ad-card empty-state">
+            <div class="empty-state__icon"><i class="bi bi-person-video2" aria-hidden="true"></i></div>
+            <h3>Henüz oyuncu yok</h3>
+            <p>Kadroyu oluşturmaya ilk oyuncuyu ekleyerek başlayın.</p>
+            <a class="ad-btn ad-btn--primary" asp-area="Admin" asp-controller="Actor" asp-action="CreateActor">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Yeni Oyuncu Ekle
+            </a>
+        </div>
+    }
+    else
+    {
+        <form class="ad-card actor-toolbar" id="actorFilters" role="search" aria-label="Oyuncu filtreleri" autocomplete="off">
+            <div class="toolbar-search actor-toolbar__search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="actorSearch">Oyuncu adına göre ara</label>
+                <input type="search" class="ad-input" id="actorSearch" placeholder="Oyuncu adı veya soyadı ara…" />
+            </div>
+
+            <label class="visually-hidden" for="actorStatusFilter">Durum</label>
+            <select class="ad-select" id="actorStatusFilter">
+                <option value="all">Tüm durumlar</option>
+                <option value="active">Aktif</option>
+                <option value="passive">Pasif</option>
+            </select>
+
+            @if (nationalities.Count > 0)
+            {
+                <label class="visually-hidden" for="actorNationalityFilter">Uyruk</label>
+                <select class="ad-select" id="actorNationalityFilter">
+                    <option value="">Tüm uyruklar</option>
+                    @foreach (var nationality in nationalities)
+                    {
+                        <option value="@nationality!.ToLower(tr)">@nationality</option>
+                    }
+                </select>
+            }
+
+            <label class="visually-hidden" for="actorSort">Sıralama</label>
+            <select class="ad-select" id="actorSort">
+                <option value="name-asc">İsim (A–Z)</option>
+                <option value="name-desc">İsim (Z–A)</option>
+                <option value="films-desc">Film sayısı (çoktan aza)</option>
+                <option value="films-asc">Film sayısı (azdan çoğa)</option>
+            </select>
+
+            <button type="reset" class="ad-btn ad-btn--ghost">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Temizle
+            </button>
+        </form>
+
+        <ul class="actor-grid" id="actorGrid">
+            @foreach (var actor in actors)
+            {
+                var fullName = $"{actor.ActorName} {actor.ActorSurname}".Trim();
+                var filmCount = actor.MovieActors?.Select(m => m.MovieId).Distinct().Count() ?? 0;
+                var initials = string.Concat(new[] { actor.ActorName, actor.ActorSurname }
+                    .Where(p => !string.IsNullOrWhiteSpace(p))
+                    .Select(p => p.Trim()[..1].ToUpper(tr)));
+
+                var imageUrl = actor.ActorImageUrl?.Trim();
+                if (!string.IsNullOrEmpty(imageUrl) && !imageUrl.Contains("://"))
+                {
+                    imageUrl = imageUrl.StartsWith('/') || imageUrl.StartsWith("~/")
+                        ? Url.Content(imageUrl)
+                        : Url.Content("~/" + imageUrl);
+                }
+
+                var biography = actor.ActorBiography?.Trim();
+                if (biography is { Length: > 150 })
+                {
+                    biography = biography[..150].TrimEnd() + "…";
+                }
+
+                <li class="actor-card actor-card--tone-@(Math.Abs(actor.ActorId % 4)) @(actor.ActorStatus ? "" : "is-passive")"
+                    data-name="@fullName"
+                    data-status="@(actor.ActorStatus ? "active" : "passive")"
+                    data-nationality="@(actor.ActorNationality?.Trim().ToLower(tr))"
+                    data-films="@filmCount">
+
+                    <div class="actor-card__media">
+                        <div class="actor-card__fallback" aria-hidden="true">
+                            <span>@initials</span>
+                        </div>
+                        @if (!string.IsNullOrEmpty(imageUrl))
+                        {
+                            <img class="actor-card__photo" src="@imageUrl" alt="@fullName" loading="lazy" decoding="async" />
+                        }
+
+                        <span class="status-badge actor-card__status @(actor.ActorStatus ? "status-badge--active" : "status-badge--inactive")">
+                            @(actor.ActorStatus ? "Aktif" : "Pasif")
+                        </span>
+
+                        <h2 class="actor-card__name">
+                            <span class="actor-card__first">@actor.ActorName</span>
+                            <span class="actor-card__last">@actor.ActorSurname</span>
+                        </h2>
+                    </div>
+
+                    <div class="dropdown actor-card__menu">
+                        <button type="button" class="actor-card__menu-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@fullName işlemleri">
+                            <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end ad-dropdown">
+                            <li>
+                                <a class="dropdown-item" asp-area="Admin" asp-controller="Actor" asp-action="UpdateActor" asp-route-id="@actor.ActorId">
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i> Düzenle
+                                </a>
+                            </li>
+                            <li>
+                                <form method="post" asp-area="Admin" asp-controller="Actor" asp-action="ChangeActorStatus" data-single-submit>
+                                    <input type="hidden" name="id" value="@actor.ActorId" />
+                                    <button type="submit" class="dropdown-item">
+                                        <i class="bi @(actor.ActorStatus ? "bi-pause-circle" : "bi-play-circle")" aria-hidden="true"></i>
+                                        @(actor.ActorStatus ? "Pasife Al" : "Aktifleştir")
+                                    </button>
+                                </form>
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <button type="button" class="dropdown-item text-danger-soft"
+                                        data-bs-toggle="modal" data-bs-target="#deleteActorModal"
+                                        data-actor-id="@actor.ActorId"
+                                        data-actor-name="@fullName"
+                                        data-actor-films="@filmCount"
+                                        data-actor-active="@(actor.ActorStatus ? "true" : "false")">
+                                    <i class="bi bi-trash3" aria-hidden="true"></i> Sil
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="actor-card__body">
+                        <dl class="actor-card__facts">
+                            <div>
+                                <dt><i class="bi bi-globe2" aria-hidden="true"></i><span class="visually-hidden">Uyruk</span></dt>
+                                <dd>@(string.IsNullOrWhiteSpace(actor.ActorNationality) ? "Uyruk belirtilmedi" : actor.ActorNationality)</dd>
+                            </div>
+                            <div>
+                                <dt><i class="bi bi-calendar3" aria-hidden="true"></i><span class="visually-hidden">Doğum tarihi</span></dt>
+                                <dd>@(actor.ActorBirthDate?.ToString("d MMMM yyyy", tr) ?? "Doğum tarihi belirtilmedi")</dd>
+                            </div>
+                            <div>
+                                <dt><i class="bi bi-geo-alt" aria-hidden="true"></i><span class="visually-hidden">Doğum yeri</span></dt>
+                                <dd title="@actor.ActorBirthPlace">@(string.IsNullOrWhiteSpace(actor.ActorBirthPlace) ? "Doğum yeri belirtilmedi" : actor.ActorBirthPlace)</dd>
+                            </div>
+                        </dl>
+
+                        <p class="actor-card__bio">@(string.IsNullOrEmpty(biography) ? "Henüz biyografi eklenmemiş." : biography)</p>
+
+                        <div class="actor-card__footer">
+                            <span class="actor-card__films">
+                                <i class="bi bi-film" aria-hidden="true"></i>
+                                <strong>@filmCount</strong> film
+                            </span>
+                            <a class="ad-btn ad-btn--sm" asp-area="Admin" asp-controller="Actor" asp-action="UpdateActor" asp-route-id="@actor.ActorId"
+                               aria-label="@fullName profilini düzenle">
+                                <i class="bi bi-pencil" aria-hidden="true"></i> Düzenle
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+
+        <div class="ad-card empty-state" id="actorNoResults" hidden>
+            <div class="empty-state__icon"><i class="bi bi-search" aria-hidden="true"></i></div>
+            <h3>Oyuncu bulunamadı</h3>
+            <p>Arama veya filtrelerle eşleşen bir oyuncu yok.</p>
+            <button type="reset" form="actorFilters" class="ad-btn">Filtreleri Temizle</button>
+        </div>
+
+        <div class="ad-card table-footer actor-footer">
+            <p class="table-info" id="actorInfo" aria-live="polite">Toplam <strong>@totalCount</strong> oyuncu</p>
+            <div class="actor-footer__controls">
+                <div class="toolbar-field">
+                    <label for="actorPageSize">Sayfa başına</label>
+                    <select class="ad-select ad-select--sm" id="actorPageSize">
+                        <option value="12">12</option>
+                        <option value="24">24</option>
+                        <option value="48">48</option>
+                    </select>
+                </div>
+                <nav aria-label="Oyuncu sayfaları">
+                    <ul class="ad-pagination" id="actorPagination"></ul>
+                </nav>
+            </div>
+        </div>
+    }
+</main>
+
+<div class="modal fade ad-modal" id="deleteActorModal" tabindex="-1" aria-labelledby="deleteActorTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" method="post" asp-area="Admin" asp-controller="Actor" asp-action="DeleteActor" data-single-submit>
+            <input type="hidden" name="id" id="deleteActorId" />
+
+            <div class="modal-body">
+                <div class="confirm-body">
+                    <div class="confirm-icon confirm-icon--danger" id="deleteActorIcon">
+                        <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                    </div>
+                    <h2 id="deleteActorTitle">Oyuncu silinsin mi?</h2>
+                    <p id="deleteActorMessage">Bu işlem geri alınamaz.</p>
+                </div>
+
+                <div class="confirm-entity">
+                    <i class="bi bi-person-circle actor-confirm__icon" aria-hidden="true"></i>
+                    <strong id="deleteActorName"></strong>
+                    <span class="confirm-entity__meta"><strong id="deleteActorFilms">0</strong> film</span>
+                </div>
+
+                <div class="confirm-alert confirm-alert--warning" id="deleteActorBlocked" hidden>
+                    <i class="bi bi-link-45deg" aria-hidden="true"></i>
+                    <span>Filmlerde rol alan oyuncular silinemez. Önce film ilişkilerini kaldırın ya da oyuncuyu pasife alın.</span>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="ad-btn ad-btn--ghost" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="submit" class="ad-btn ad-btn--warning" id="deleteActorDeactivate" hidden
+                        formaction="@Url.Action("ChangeActorStatus", "Actor", new { area = "Admin" })">
+                    <i class="bi bi-pause-circle" aria-hidden="true"></i> Pasife Al
+                </button>
+                <button type="submit" class="ad-btn ad-btn--danger" id="deleteActorConfirm">
+                    <i class="bi bi-trash3" aria-hidden="true"></i> Kalıcı Olarak Sil
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="~/js/actor-management.js" asp-append-version="true" defer></script>

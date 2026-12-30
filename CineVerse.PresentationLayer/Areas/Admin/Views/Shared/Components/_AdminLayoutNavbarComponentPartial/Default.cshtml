@@ -1,0 +1,270 @@
+﻿@model CineVerse.PresentationLayer.Areas.Admin.Models.AdminNavbarViewModel
+
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var current = controller switch
+    {
+        "Movie" => (Key: "Navigation_Movies", Action: "MovieList"),
+        "Genre" => (Key: "Navigation_Genres", Action: "GenreList"),
+        "Actor" => (Key: "Navigation_Actors", Action: "ActorList"),
+        "User" => (Key: "Navigation_Users", Action: "UserList"),
+        "Review" => (Key: "Navigation_Reviews", Action: "ReviewList"),
+        _ => (Key: "Navigation_Dashboard", Action: "Index")
+    };
+}
+
+<style>
+    .admin-navbar .culture-switcher-form {
+        margin: 0;
+    }
+
+    .admin-navbar .cv-language-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        height: 32px;
+        padding: 0 .6rem;
+        border: 1px solid var(--ad-border);
+        border-radius: var(--ad-radius-sm);
+        background: transparent;
+        color: var(--ad-text-2);
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        transition: background .2s, color .2s, border-color .2s;
+    }
+
+        .admin-navbar .cv-language-btn:hover {
+            border-color: var(--ad-accent);
+            background: var(--ad-accent-soft);
+            color: var(--ad-text);
+        }
+
+    @@media (max-width: 575.98px) {
+        .admin-navbar__left nav {
+            display: none;
+        }
+    }
+</style>
+
+<header class="admin-navbar" id="adminNavbar">
+
+    <div class="admin-navbar__left">
+        <button class="icon-btn" type="button" id="sidebarToggle"
+                aria-label="@Localizer["Admin_SidebarToggle"]"
+                aria-controls="adminSidebar"
+                data-bs-tooltip="tooltip"
+                data-bs-title="@Localizer["Admin_SidebarToggleTitle"]">
+            <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+
+        <!-- AdminBreadcrumbComponent START -->
+        <nav aria-label="@Localizer["Admin_Breadcrumb"]">
+            <ol class="admin-breadcrumb">
+                @if (current.Key != "Navigation_Dashboard")
+                {
+                    <li>
+                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                            @Localizer["Navigation_Dashboard"]
+                        </a>
+                    </li>
+                }
+                <li>
+                    <a asp-area="Admin" asp-controller="@(controller ?? "Dashboard")" asp-action="@current.Action">
+                        <span aria-current="page">@Localizer[current.Key]</span>
+                    </a>
+                </li>
+            </ol>
+        </nav>
+        <!-- AdminBreadcrumbComponent END -->
+    </div>
+
+    <!-- Yönetim Paneli Arama Alanı -->
+    <div class="admin-search" id="adminSearch" role="search">
+        <div class="admin-search__field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+
+            <label class="visually-hidden" for="adminSearchInput">
+                @Localizer["Admin_Search"]
+            </label>
+
+            <input class="admin-search__input"
+                   id="adminSearchInput"
+                   type="search"
+                   placeholder="@Localizer["Admin_SearchPlaceholder"]"
+                   autocomplete="off"
+                   role="combobox"
+                   aria-expanded="false"
+                   aria-controls="adminSearchResults"
+                   aria-autocomplete="list">
+
+            <kbd>Ctrl</kbd><kbd>K</kbd>
+        </div>
+
+        <div class="admin-search__results"
+             id="adminSearchResults"
+             role="listbox"
+             aria-label="@Localizer["Admin_SearchResults"]"
+             hidden>
+        </div>
+    </div>
+
+    <div class="admin-navbar__right">
+
+        <!-- Mobil Arama Butonu -->
+        <button class="icon-btn search-toggle-mobile"
+                type="button"
+                id="mobileSearchToggle"
+                aria-label="@Localizer["Admin_Search"]">
+            <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Siteye Git Butonu -->
+        <a class="ad-btn ad-btn--ghost ad-btn--sm nav-website-btn"
+           href="~/"
+           target="_blank"
+           rel="noopener"
+           data-bs-tooltip="tooltip"
+           data-bs-title="@Localizer["Admin_OpenWebsite"]">
+
+            <i class="bi bi-box-arrow-up-right"></i>
+            <span>@Localizer["Admin_GoToWebsite"]</span>
+        </a>
+
+        <!-- Tam Ekran Butonu -->
+        <button class="icon-btn nav-fullscreen"
+                type="button"
+                id="fullscreenToggle"
+                aria-label="@Localizer["Admin_FullscreenAria"]"
+                data-bs-tooltip="tooltip"
+                data-bs-title="@Localizer["Admin_Fullscreen"]">
+
+            <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+
+        <!-- Bildirimler -->
+        <div class="dropdown">
+
+            <button class="icon-btn"
+                    type="button"
+                    id="notifToggle"
+                    data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside"
+                    aria-expanded="false"
+                    aria-label="@Localizer["Admin_UnreadNotifications", Model.PendingReviewCount]">
+
+                <i class="bi bi-bell"></i>
+                <span class="unread-dot" id="notifDot" hidden="@(Model.PendingReviewCount == 0)"></span>
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-end ad-dropdown notif-menu"
+                 aria-labelledby="notifToggle">
+
+                <div class="notif-menu__head">
+                    <h2>@Localizer["Admin_Notifications"]</h2>
+
+                    <!-- Script bu butonu arıyor, o yüzden gizli olarak duruyor -->
+                    <button type="button" id="markAllRead" hidden>
+                        @Localizer["Admin_MarkAllRead"]
+                    </button>
+                </div>
+
+                <ul class="notif-list">
+                    <li class="notif-item @(Model.PendingReviewCount > 0 ? "is-unread" : "")">
+                        <span class="notif-item__icon tone-accent">
+                            <i class="bi bi-chat-square-quote"></i>
+                        </span>
+
+                        <div>
+                            <p>@Localizer["Notification_PendingReviews", Model.PendingReviewCount]</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <a class="notif-menu__foot" asp-area="Admin" asp-controller="Review" asp-action="ReviewList">
+                    @Localizer["Navigation_Reviews"]
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Dil Değiştirme -->
+        <div class="d-flex align-items-center mx-1">
+            @await Html.PartialAsync("_CultureSwitcher")
+        </div>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <!-- Yönetici Profil Menüsü -->
+        <div class="dropdown">
+
+            <button class="profile-btn"
+                    type="button"
+                    id="profileToggle"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    aria-label="@Localizer["Admin_ProfileMenu"]">
+
+                <span class="avatar" aria-hidden="true">@Model.Initials</span>
+
+                <span class="profile-btn__text">
+                    <strong>@Model.DisplayName</strong>
+                    <small>@Localizer["Admin_SystemAdministrator"]</small>
+                </span>
+
+                <i class="bi bi-chevron-down"></i>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end ad-dropdown"
+                aria-labelledby="profileToggle">
+
+                <li class="dropdown-profile">
+
+                    <span class="avatar">@Model.Initials</span>
+
+                    <span>
+                        <strong>@Model.DisplayName</strong>
+                        <small>@Model.Email</small>
+                    </span>
+
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+
+                <li>
+                    <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="UpdateUser" asp-route-id="@Model.UserId">
+                        <i class="bi bi-person"></i>
+                        @Localizer["Admin_MyProfile"]
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item" href="~/" target="_blank" rel="noopener">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        @Localizer["Admin_GoToWebsite"]
+                    </a>
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+
+                <li>
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                        <button class="dropdown-item text-danger-soft w-100" type="submit">
+                            <i class="bi bi-box-arrow-right"></i>
+                            @Localizer["Common_Logout"]
+                        </button>
+                    </form>
+                </li>
+
+            </ul>
+        </div>
+
+    </div>
+
+</header>

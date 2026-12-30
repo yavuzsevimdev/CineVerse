@@ -1,0 +1,164 @@
+﻿/* CineVerse Admin – Kullanıcı Yönetimi */
+
+.stats-grid.user-stats {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.user-btn-admin {
+    border: 1px solid var(--ad-warning);
+    color: var(--ad-warning);
+}
+
+.user-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    padding: .9rem;
+    margin-bottom: 1.5rem;
+}
+
+    .user-toolbar .ad-input, .user-toolbar .ad-select {
+        width: auto;
+    }
+
+    .user-toolbar .user-toolbar__search {
+        flex: 1 1 260px;
+    }
+
+    .user-toolbar .ad-select {
+        flex: 0 1 210px;
+    }
+
+.user-title {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: 1.15rem;
+    margin: 0 0 1rem;
+    font-family: var(--ad-font-display);
+}
+
+    .user-title span {
+        font-size: .8rem;
+        padding: .1rem .6rem;
+        border-radius: 99px;
+        background: var(--ad-card-2);
+        border: 1px solid var(--ad-border);
+    }
+
+    .user-title i {
+        color: var(--ad-accent);
+    }
+
+/* Admin kartları */
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.admin-card {
+    padding: 1.2rem;
+    min-width: 0;
+    border: 1px solid var(--ad-warning);
+    border-top-width: 3px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--ad-warning) 14%, var(--ad-card)), var(--ad-card) 60%);
+}
+
+.admin-card__top {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.admin-card__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+    .admin-card__info span {
+        font-size: .82rem;
+        opacity: .65;
+    }
+
+.admin-badge {
+    align-self: flex-start;
+    white-space: nowrap;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .2rem .65rem;
+    border-radius: 99px;
+    color: #111;
+    background: var(--ad-warning);
+}
+
+.admin-card__mail {
+    margin: .9rem 0;
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+}
+
+.admin-card__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+
+/* Avatar ve işlemler */
+.user-cell-box {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.user-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: .85rem;
+    background: var(--ad-card-2);
+    border: 1px solid var(--ad-border);
+}
+
+.user-avatar--admin {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    font-size: 1.05rem;
+    color: var(--ad-warning);
+    border: 2px solid var(--ad-warning);
+}
+
+.user-actions {
+    display: flex;
+    gap: .5rem;
+}
+
+    .user-actions form {
+        margin: 0;
+    }
+
+.user-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .4rem;
+    margin-top: 1.25rem;
+}
+
+    .user-pagination .page-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }

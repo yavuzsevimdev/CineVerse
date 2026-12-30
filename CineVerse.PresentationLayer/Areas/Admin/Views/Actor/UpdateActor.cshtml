@@ -1,0 +1,562 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model CineVerse.EntityLayer.Entities.Actor
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Oyuncu Düzenle";
+    var filmCount = ViewBag.FilmCount as int? ?? 0;
+}
+
+<style>
+    .actor-create {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    .form-stack {
+        display: grid;
+        gap: 1.25rem;
+    }
+
+    .create-card {
+        padding: 1.4rem;
+    }
+
+    .create-card__head {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .create-card__icon {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+    }
+
+    .create-card__title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .create-card__desc {
+        margin: .1rem 0 0;
+        font-size: .8rem;
+        color: var(--ad-text-2);
+    }
+
+    .ad-textarea {
+        width: 100%;
+        min-height: 170px;
+        padding: .7rem .8rem;
+        border-radius: var(--ad-radius);
+        border: 1px solid var(--ad-border);
+        background: var(--ad-content);
+        color: var(--ad-text);
+        font-size: .86rem;
+        line-height: 1.6;
+        resize: vertical;
+    }
+
+        .ad-textarea:focus {
+            outline: 0;
+            border-color: rgba(229, 9, 70, .6);
+            box-shadow: 0 0 0 3px rgba(229, 9, 70, .12);
+        }
+
+    .ad-input[type="date"] {
+        color-scheme: dark;
+    }
+
+    .validation-text {
+        display: block;
+        margin-top: .35rem;
+        font-size: .76rem;
+        color: #fca5a5;
+    }
+
+        .validation-text:empty {
+            display: none;
+        }
+
+    .validation-summary-errors ul {
+        margin: 0 0 1rem;
+        padding: .75rem 1rem .75rem 2rem;
+        border-radius: var(--ad-radius);
+        background: rgba(239, 68, 68, .08);
+        border: 1px solid rgba(239, 68, 68, .3);
+        color: #fecaca;
+        font-size: .84rem;
+    }
+
+    .create-aside {
+        position: sticky;
+        top: calc(var(--navbar-h) + 1rem);
+        display: grid;
+        gap: 1rem;
+    }
+
+    .create-actions {
+        display: grid;
+        gap: .5rem;
+    }
+
+        .create-actions .ad-btn {
+            width: 100%;
+            height: 42px;
+        }
+
+    /* Canlı önizleme: ActorList kartının aynısı */
+    .preview-label {
+        display: flex;
+        align-items: center;
+        gap: .45rem;
+        font-size: .66rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ad-text-3);
+    }
+
+        .preview-label i {
+            color: var(--ad-accent);
+        }
+
+    .actor-preview {
+        overflow: hidden;
+        border: 1px solid var(--ad-border);
+        border-radius: var(--ad-radius-lg);
+        background: var(--ad-card);
+        box-shadow: var(--ad-shadow);
+        transition: border-color .3s;
+    }
+
+        .actor-preview:hover {
+            border-color: rgba(229, 9, 70, .55);
+        }
+
+    .actor-preview__media {
+        position: relative;
+        height: clamp(250px, calc(100vh - 610px), 420px);
+        overflow: hidden;
+        isolation: isolate;
+        background: radial-gradient(90% 70% at 50% 25%, rgba(229, 9, 70, .28), transparent 70%), linear-gradient(160deg, var(--ad-card-2), var(--ad-bg));
+    }
+
+        .actor-preview__media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(to top, var(--ad-card), rgba(23, 28, 40, .8) 18%, transparent 52%);
+        }
+
+    .actor-preview__initials {
+        position: absolute;
+        top: 24%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: grid;
+        place-items: center;
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        border: 1px solid rgba(229, 9, 70, .6);
+        box-shadow: 0 0 0 10px rgba(229, 9, 70, .1);
+        font-family: var(--ad-font-display);
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+
+    .actor-preview__photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+    }
+
+    .actor-preview__status {
+        position: absolute;
+        z-index: 2;
+        top: .75rem;
+        left: .75rem;
+        background: rgba(8, 11, 18, .78);
+    }
+
+    .actor-preview__name {
+        position: absolute;
+        z-index: 2;
+        left: 1rem;
+        right: 1rem;
+        bottom: .65rem;
+        margin: 0;
+        line-height: 1.05;
+        overflow-wrap: anywhere;
+        text-shadow: 0 2px 16px rgba(0, 0, 0, .7);
+    }
+
+        .actor-preview__name::after {
+            content: "";
+            display: block;
+            width: 28px;
+            height: 3px;
+            margin-top: .55rem;
+            border-radius: 3px;
+            background: var(--ad-accent);
+        }
+
+    .actor-preview__first {
+        display: block;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #cbd5e1;
+    }
+
+    .actor-preview__last {
+        display: block;
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -.03em;
+    }
+
+    .actor-preview.is-passive .actor-preview__photo,
+    .actor-preview.is-passive .actor-preview__initials {
+        filter: grayscale(1) brightness(.7);
+    }
+
+    .actor-preview__body {
+        padding: .9rem 1rem 1rem;
+    }
+
+    .actor-preview__facts {
+        display: grid;
+        gap: .3rem;
+        margin: 0 0 .75rem;
+        padding: 0;
+        list-style: none;
+        font-size: .8rem;
+    }
+
+        .actor-preview__facts li {
+            display: flex;
+            gap: .55rem;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .actor-preview__facts i {
+            color: var(--ad-text-3);
+        }
+
+    .actor-preview__bio {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+        margin: 0;
+        font-size: .8rem;
+        color: var(--ad-text-2);
+        overflow-wrap: anywhere;
+    }
+
+    .actor-preview__films {
+        margin-top: .8rem;
+        padding-top: .7rem;
+        border-top: 1px solid var(--ad-border-soft);
+        font-size: .8rem;
+        color: var(--ad-text-2);
+    }
+
+        .actor-preview__films i {
+            margin-right: .3rem;
+            color: var(--ad-accent);
+        }
+
+    .change-note {
+        font-size: .78rem;
+        text-align: center;
+        color: var(--ad-text-3);
+    }
+
+        .change-note.is-dirty {
+            color: var(--ad-warning);
+        }
+
+    @@media (max-width: 1199.98px) {
+        .actor-create {
+            grid-template-columns: minmax(0, 1fr) 300px;
+        }
+    }
+
+    @@media (max-width: 991.98px) {
+        .actor-create {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .create-aside {
+            position: static;
+            width: 100%;
+            max-width: 380px;
+            margin-inline: auto;
+        }
+    }
+</style>
+
+<main class="admin-content" id="adminContent">
+    <header class="page-header">
+        <div>
+            <span class="page-header__eyebrow"><i class="bi bi-person-video2"></i> İçerik Yönetimi / Oyuncular</span>
+            <h1>Oyuncuyu Düzenle</h1>
+            <p><strong>@Model.ActorName @Model.ActorSurname</strong> profilini güncelleyin. Yıldızlı alanlar zorunludur.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="ad-btn" asp-area="Admin" asp-controller="Actor" asp-action="ActorList">
+                <i class="bi bi-arrow-left"></i> Oyunculara Dön
+            </a>
+        </div>
+    </header>
+
+    <form asp-area="Admin" asp-controller="Actor" asp-action="UpdateActor" method="post"
+          id="updateActorForm" data-root="@Url.Content("~/")">
+        <div asp-validation-summary="ModelOnly"></div>
+        <input type="hidden" asp-for="ActorId" />
+
+        <div class="actor-create">
+            <div class="form-stack">
+                <section class="ad-card create-card">
+                    <div class="create-card__head">
+                        <span class="create-card__icon tone-accent"><i class="bi bi-person-badge"></i></span>
+                        <div>
+                            <h2 class="create-card__title">Kimlik Bilgileri</h2>
+                            <p class="create-card__desc">Ad, uyruk ve doğum bilgileri</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div>
+                            <label class="form-label-ad" asp-for="ActorName"><span>Ad <span class="req">*</span></span></label>
+                            <input class="ad-input" asp-for="ActorName" maxlength="100" placeholder="ör. Amy" required autocomplete="off" />
+                            <span asp-validation-for="ActorName" class="validation-text"></span>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="ActorSurname"><span>Soyad</span><small>Tek isimliler için boş</small></label>
+                            <input class="ad-input" asp-for="ActorSurname" maxlength="100" placeholder="ör. Adams" autocomplete="off" />
+                            <span asp-validation-for="ActorSurname" class="validation-text"></span>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="ActorNationality"><span>Uyruk</span></label>
+                            <input class="ad-input" asp-for="ActorNationality" list="nationalityOptions" maxlength="60" placeholder="ör. Amerikalı" autocomplete="off" />
+                            <datalist id="nationalityOptions">
+                                <option value="Amerikalı"></option>
+                                <option value="İngiliz"></option>
+                                <option value="Türk"></option>
+                                <option value="Kanadalı"></option>
+                                <option value="Avustralyalı"></option>
+                                <option value="Fransız"></option>
+                                <option value="Alman"></option>
+                                <option value="İspanyol"></option>
+                                <option value="Güney Koreli"></option>
+                                <option value="Japon"></option>
+                            </datalist>
+                            <span asp-validation-for="ActorNationality" class="validation-text"></span>
+                        </div>
+                        <div>
+                            <label class="form-label-ad" asp-for="ActorBirthDate"><span>Doğum Tarihi</span></label>
+                            <input class="ad-input" asp-for="ActorBirthDate" type="date" asp-format="{0:yyyy-MM-dd}"
+                                   min="1850-01-01" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="ActorBirthDate" class="validation-text"></span>
+                        </div>
+                        <div class="span-2">
+                            <label class="form-label-ad" asp-for="ActorBirthPlace"><span>Doğum Yeri</span></label>
+                            <input class="ad-input" asp-for="ActorBirthPlace" maxlength="150" placeholder="ör. Vicenza, İtalya" autocomplete="off" />
+                            <span asp-validation-for="ActorBirthPlace" class="validation-text"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="ad-card create-card">
+                    <div class="create-card__head">
+                        <span class="create-card__icon tone-info"><i class="bi bi-image"></i></span>
+                        <div>
+                            <h2 class="create-card__title">Profil Fotoğrafı</h2>
+                            <p class="create-card__desc">Dikey portre fotoğraf en iyi sonucu verir</p>
+                        </div>
+                    </div>
+                    <label class="form-label-ad" asp-for="ActorImageUrl"><span>Fotoğraf URL</span></label>
+                    <input class="ad-input" asp-for="ActorImageUrl" type="text" inputmode="url" placeholder="https://…/portre.jpg" autocomplete="off" spellcheck="false" />
+                    <span asp-validation-for="ActorImageUrl" class="validation-text"></span>
+                    <span class="validation-text" id="imageError" role="alert" hidden>Fotoğraf yüklenemedi. Bağlantının doğrudan bir görsele gittiğini kontrol edin.</span>
+                </section>
+
+                <section class="ad-card create-card">
+                    <div class="create-card__head">
+                        <span class="create-card__icon tone-success"><i class="bi bi-card-text"></i></span>
+                        <div>
+                            <h2 class="create-card__title">Biyografi</h2>
+                            <p class="create-card__desc">Oyuncunun kısa yaşam ve kariyer özeti</p>
+                        </div>
+                    </div>
+                    <label class="form-label-ad" asp-for="ActorBiography">
+                        <span>Biyografi</span><small><span id="bioCount">0</span> / 2000</small>
+                    </label>
+                    <textarea class="ad-textarea" asp-for="ActorBiography" maxlength="2000" placeholder="Oyuncu hakkında…"></textarea>
+                    <span asp-validation-for="ActorBiography" class="validation-text"></span>
+                </section>
+            </div>
+
+            <aside class="create-aside">
+                <span class="preview-label"><i class="bi bi-eye"></i> Canlı Önizleme</span>
+
+                <article class="actor-preview" id="actorPreview" aria-live="polite">
+                    <div class="actor-preview__media">
+                        <span class="actor-preview__initials" id="previewInitials">?</span>
+                        <img class="actor-preview__photo" id="previewPhoto" alt="" hidden />
+                        <span class="status-badge actor-preview__status" id="previewStatus"></span>
+                        <h3 class="actor-preview__name">
+                            <span class="actor-preview__first" id="previewFirst"></span>
+                            <span class="actor-preview__last" id="previewLast"></span>
+                        </h3>
+                    </div>
+                    <div class="actor-preview__body">
+                        <ul class="actor-preview__facts">
+                            <li><i class="bi bi-globe2"></i><span id="previewNationality"></span></li>
+                            <li><i class="bi bi-calendar3"></i><span id="previewBirthDate"></span></li>
+                            <li><i class="bi bi-geo-alt"></i><span id="previewBirthPlace"></span></li>
+                        </ul>
+                        <p class="actor-preview__bio" id="previewBio"></p>
+                        <div class="actor-preview__films"><i class="bi bi-film"></i> <strong>@filmCount</strong> film</div>
+                    </div>
+                </article>
+
+                <label class="ad-switch" for="ActorStatus">
+                    <span class="ad-switch__text"><strong>Aktif</strong><small>Kapalıysa oyuncu sitede görünmez</small></span>
+                    <span class="form-check form-switch m-0 p-0"><input class="form-check-input" asp-for="ActorStatus" role="switch" /></span>
+                </label>
+
+                <div class="change-note" id="changeNote" role="status">Henüz değişiklik yok.</div>
+
+                <div class="create-actions">
+                    <button type="submit" class="ad-btn ad-btn--primary" id="saveButton"><i class="bi bi-check-lg"></i> Değişiklikleri Kaydet</button>
+                    <button type="reset" class="ad-btn" id="resetButton" disabled><i class="bi bi-arrow-counterclockwise"></i> Değişiklikleri Geri Al</button>
+                    <a class="ad-btn" asp-area="Admin" asp-controller="Actor" asp-action="ActorList">Vazgeç</a>
+                </div>
+            </aside>
+        </div>
+    </form>
+</main>
+
+<script>
+    (() => {
+        'use strict';
+        const form = document.getElementById('updateActorForm');
+        if (!form) return;
+
+        const byId = (id) => document.getElementById(id);
+        const value = (id) => byId(id).value.trim();
+        const setText = (id, text) => { byId(id).textContent = text; };
+
+        const photo = byId('previewPhoto');
+        const initials = byId('previewInitials');
+        const imageError = byId('imageError');
+        let currentUrl = '';
+
+        const showPhoto = (visible) => {
+            photo.hidden = !visible;
+            initials.hidden = visible;
+        };
+
+        /* Yalnızca adres değiştiğinde yeniden yüklenir */
+        function updatePhoto() {
+            const url = value('ActorImageUrl').replace(/^~\//, form.dataset.root);
+            if (url === currentUrl) return;
+            currentUrl = url;
+            imageError.hidden = true;
+            showPhoto(false);
+            if (url) photo.src = url;
+            else photo.removeAttribute('src');
+        }
+
+        photo.addEventListener('load', () => { if (currentUrl) showPhoto(true); });
+        photo.addEventListener('error', () => {
+            if (!currentUrl) return;
+            showPhoto(false);
+            imageError.hidden = false;
+        });
+
+        function formatBirthDate(iso) {
+            const [year, month, day] = iso.split('-').map(Number);
+            if (!year || year < 1850) return 'Doğum tarihi';
+            const birth = new Date(year, month - 1, day);
+            const today = new Date();
+            let age = today.getFullYear() - year;
+            if (today < new Date(today.getFullYear(), month - 1, day)) age--;
+            const text = birth.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+            return age >= 0 ? `${text} (${age} yaş)` : text;
+        }
+
+        function update() {
+            const name = value('ActorName');
+            const surname = value('ActorSurname');
+            setText('previewFirst', name || 'Oyuncu');
+            setText('previewLast', surname || (name ? '' : 'Adı'));
+            setText('previewInitials', [name, surname].filter(Boolean).map((p) => p[0].toLocaleUpperCase('tr-TR')).join('') || '?');
+            photo.alt = `${name} ${surname}`.trim();
+
+            setText('previewNationality', value('ActorNationality') || 'Uyruk');
+            setText('previewBirthDate', formatBirthDate(value('ActorBirthDate')));
+            setText('previewBirthPlace', value('ActorBirthPlace') || 'Doğum yeri');
+            setText('previewBio', value('ActorBiography') || 'Biyografi burada görünecek.');
+            setText('bioCount', byId('ActorBiography').value.length);
+
+            const active = byId('ActorStatus').checked;
+            const badge = byId('previewStatus');
+            badge.textContent = active ? 'Aktif' : 'Pasif';
+            badge.classList.toggle('status-badge--active', active);
+            badge.classList.toggle('status-badge--inactive', !active);
+            byId('actorPreview').classList.toggle('is-passive', !active);
+
+            updatePhoto();
+            updateChangeState();
+        }
+
+        /* Sayfa açılışındaki değerlerle karşılaştırır */
+        const snapshot = () => JSON.stringify(Array.from(form.elements)
+            .filter((el) => el.id && el.type !== 'submit' && el.type !== 'reset')
+            .map((el) => (el.type === 'checkbox' ? el.checked : el.value)));
+        const initial = snapshot();
+        let dirty = false;
+
+        function updateChangeState() {
+            dirty = snapshot() !== initial;
+            const note = byId('changeNote');
+            note.textContent = dirty ? 'Kaydedilmemiş değişiklikler var.' : 'Henüz değişiklik yok.';
+            note.classList.toggle('is-dirty', dirty);
+            byId('resetButton').disabled = !dirty;
+        }
+
+        /* reset olayı alanlar eski haline dönmeden önce tetiklenir */
+        form.addEventListener('reset', () => setTimeout(update));
+
+        form.addEventListener('input', update);
+        form.addEventListener('change', update);
+
+        /* Çift tıklamayla aynı oyuncunun iki kez kaydedilmesini engeller */
+        let saving = false;
+        form.addEventListener('submit', () => { saving = true; byId('saveButton').disabled = true; });
+        window.addEventListener('beforeunload', (e) => {
+            if (dirty && !saving) e.preventDefault();
+        });
+        window.addEventListener('pageshow', () => { saving = false; byId('saveButton').disabled = false; });
+
+        update();
+    })();
+</script>
