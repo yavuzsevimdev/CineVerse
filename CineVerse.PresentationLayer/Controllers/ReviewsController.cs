@@ -18,12 +18,7 @@ namespace CineVerse.PresentationLayer.Controllers
         private readonly SignInManager<AppUser> _signInManager;
         private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public ReviewsController(
-            IReviewService reviewService,
-            IMovieService movieService,
-            UserManager<AppUser> userManager,
-            SignInManager<AppUser> signInManager,
-            IStringLocalizer<SharedResource> localizer)
+        public ReviewsController(IReviewService reviewService, IMovieService movieService, UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IStringLocalizer<SharedResource> localizer)
         {
             _localizer = localizer;
             _reviewService = reviewService;
@@ -35,14 +30,13 @@ namespace CineVerse.PresentationLayer.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(
-            CreateReviewViewModel model)
+        public async Task<IActionResult> Create(CreateReviewViewModel model)
         {
             if (!ModelState.IsValid)
             {
                 TempData["ReviewError"] =
                     string.Join(" ",
-                        ModelState.Values
+                    ModelState.Values
                             .SelectMany(x => x.Errors)
                             .Select(x => x.ErrorMessage)
                             .Where(x => !string.IsNullOrWhiteSpace(x)));
@@ -70,8 +64,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            var movie = _movieService.TGetMovieWithDetails(
-                model.MovieSlug);
+            var movie = _movieService.TGetMovieWithDetails(model.MovieSlug);
 
             if (movie == null)
             {
@@ -110,12 +103,9 @@ namespace CineVerse.PresentationLayer.Controllers
             return RedirectToMovie(model.ReturnUrl, model.MovieSlug);
         }
 
-        private IActionResult RedirectToMovie(
-            string? returnUrl,
-            string? movieSlug)
+        private IActionResult RedirectToMovie(string? returnUrl, string? movieSlug)
         {
-            if (!string.IsNullOrWhiteSpace(returnUrl) &&
-                Url.IsLocalUrl(returnUrl))
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
             {
                 var target = returnUrl;
 
@@ -127,10 +117,7 @@ namespace CineVerse.PresentationLayer.Controllers
 
             if (!string.IsNullOrWhiteSpace(movieSlug))
             {
-                return RedirectToAction(
-                    "Detail",
-                    "Movies",
-                    new { slug = movieSlug });
+                return RedirectToAction("Detail", "Movies", new { slug = movieSlug });
             }
 
             return RedirectToAction("Index", "Home");

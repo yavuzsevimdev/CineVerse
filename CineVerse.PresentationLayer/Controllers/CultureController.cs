@@ -20,8 +20,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 return BadRequest();
             }
 
-            Response.Cookies.Append(
-                CookieRequestCultureProvider.DefaultCookieName,
+            Response.Cookies.Append(CookieRequestCultureProvider.DefaultCookieName,
                 CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
                 new CookieOptions
                 {

@@ -16,11 +16,7 @@ namespace CineVerse.PresentationLayer.Controllers
         private readonly ILogger<MovieAIInsightsController> _logger;
         private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public MovieAIInsightsController(
-            IMovieService movieService,
-            IMovieAIInsightsService aiService,
-            ILogger<MovieAIInsightsController> logger,
-            IStringLocalizer<SharedResource> localizer)
+        public MovieAIInsightsController(IMovieService movieService, IMovieAIInsightsService aiService, ILogger<MovieAIInsightsController> logger, IStringLocalizer<SharedResource> localizer)
         {
             _localizer = localizer;
             _movieService = movieService;
@@ -31,9 +27,7 @@ namespace CineVerse.PresentationLayer.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [EnableRateLimiting("ai-insights")]
-        public async Task<IActionResult> Generate(
-            MovieAIInsightRequestModel model,
-            CancellationToken cancellationToken)
+        public async Task<IActionResult> Generate(MovieAIInsightRequestModel model, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {
@@ -68,12 +62,7 @@ namespace CineVerse.PresentationLayer.Controllers
 
             try
             {
-                var result = await _aiService.GenerateAsync(
-                    movie,
-                    model.InsightType,
-                    model.Question,
-                    CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-                    cancellationToken);
+                var result = await _aiService.GenerateAsync(movie, model.InsightType, model.Question, CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, cancellationToken);
 
                 var recommendations = result.Recommendations.Select(x => new
                 {
@@ -97,17 +86,13 @@ namespace CineVerse.PresentationLayer.Controllers
                     recommendations
                 });
             }
-            catch (OperationCanceledException)
-                when (cancellationToken.IsCancellationRequested)
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
                 throw;
             }
             catch (Exception ex)
             {
-                _logger.LogError(
-                    ex,
-                    "Movie AI Insights failed for {MovieSlug}",
-                    model.MovieSlug);
+                _logger.LogError(ex, "Movie AI Insights failed for {MovieSlug}", model.MovieSlug);
 
                 return StatusCode(502, new
                 {
