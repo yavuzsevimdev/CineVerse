@@ -106,7 +106,7 @@ namespace CineVerse.BusinessLayer.Concrete
 
             if (incomingCast.GroupBy(x => x.ActorId).Any(x => x.Count() > 1))
             {
-                throw new ValidationException("Aynı oyuncu kadroya birden fazla eklenemez.");
+                throw new ValidationException(_localizer["Movie_DuplicateCastActor"].Value);
             }
 
             var existingActorIds = existingMovie.MovieActors.Select(x => x.ActorId).ToHashSet();
@@ -117,17 +117,17 @@ namespace CineVerse.BusinessLayer.Concrete
 
                 if (actor == null)
                 {
-                    throw new ValidationException("Seçilen oyunculardan biri bulunamadı.");
+                    throw new ValidationException(_localizer["Movie_SelectedActorNotFound"].Value);
                 }
 
                 if (!actor.ActorStatus && !existingActorIds.Contains(cast.ActorId))
                 {
-                    throw new ValidationException("Yeni eklenen oyuncular aktif durumda olmalıdır.");
+                    throw new ValidationException(_localizer["Movie_NewActorsMustBeActive"].Value);
                 }
 
                 if (cast.CastOrder < 0)
                 {
-                    throw new ValidationException("Oyuncu kadro sırası negatif olamaz.");
+                    throw new ValidationException(_localizer["Movie_CastOrderNegative"].Value);
                 }
 
                 cast.CharacterName = cast.CharacterName?.Trim() ?? string.Empty;
@@ -315,7 +315,7 @@ namespace CineVerse.BusinessLayer.Concrete
                 filters.MinYear > filters.MaxYear)
             {
                 throw new ValidationException(
-                    "Minimum release year cannot exceed maximum release year.");
+                    _localizer["Movie_SearchYearRangeInvalid"].Value);
             }
 
             if (filters.MinRating.HasValue &&

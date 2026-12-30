@@ -35,8 +35,6 @@
         new { slug = movie.MovieSlug });
 }
 
-<!-- MovieDetailHeroViewComponent START -->
-
 <section class="detail-hero"
          id="detail-hero"
          aria-labelledby="movieTitle">
@@ -58,7 +56,6 @@
 
         <div class="detail-hero__inner">
 
-            <!-- POSTER -->
             <figure class="detail-poster"
                     id="heroPosterFigure"
                     data-fallback-title="@movie.MovieTitle">
@@ -79,10 +76,8 @@
 
             </figure>
 
-            <!-- MOVIE INFORMATION -->
             <div class="detail-hero__info">
 
-                <!-- BREADCRUMB -->
                 <nav aria-label="@Localizer["Breadcrumb"]">
 
                     <ol class="cv-breadcrumb" id="breadcrumb">
@@ -134,7 +129,6 @@
 
                 </nav>
 
-                <!-- BADGES -->
                 <div class="detail-hero__badges">
 
                     @if (movie.MovieIsFeatured)
@@ -172,7 +166,6 @@
 
                 </div>
 
-                <!-- TITLE -->
                 <h1 class="detail-title" id="movieTitle">
                     @movie.MovieTitle
                 </h1>
@@ -194,7 +187,6 @@
                     </p>
                 }
 
-                <!-- META -->
                 <div class="meta-list detail-meta" id="heroMeta">
 
                     <span data-field="releaseYear">
@@ -224,7 +216,6 @@
 
                 </div>
 
-                <!-- GENRES -->
                 @if (movie.Genre != null)
                 {
                     <div class="genre-badges" id="heroGenres">
@@ -241,7 +232,6 @@
                     </div>
                 }
 
-                <!-- DESCRIPTION -->
                 @if (!string.IsNullOrWhiteSpace(movie.MovieDescription))
                 {
                     <p class="detail-description" id="heroDescription">
@@ -265,7 +255,6 @@
                     </p>
                 }
 
-                <!-- ACTIONS -->
                 <div class="detail-actions">
 
                     <button class="btn-cv btn-cv--primary btn-cv--xl"
@@ -337,4 +326,3 @@
 
 </section>
 
-<!-- MovieDetailHeroViewComponent END -->

@@ -6,8 +6,6 @@
     var hasMovies = Model != null && Model.Any();
 }
 
-<!-- RelatedMoviesViewComponent START -->
-
 <section class="detail-section"
          id="more-like-this"
          data-tab-section="more-like-this"
@@ -19,11 +17,11 @@
 
             <div>
                 <span class="section-kicker">
-                    More Like This
+                    @Localizer["MoreLikeThis"]
                 </span>
 
                 <h2 class="section-title" id="related-title">
-                    Similar Movies
+                    @Localizer["Related_Title"]
                 </h2>
             </div>
 
@@ -34,7 +32,7 @@
                     <button class="row-nav__btn"
                             type="button"
                             data-row-prev="relatedTrack"
-                            aria-label="Scroll recommendations left"
+                            aria-label="@Localizer["Related_Left"]"
                             disabled>
 
                         <i class="bi bi-chevron-left"></i>
@@ -44,7 +42,7 @@
                     <button class="row-nav__btn"
                             type="button"
                             data-row-next="relatedTrack"
-                            aria-label="Scroll recommendations right">
+                            aria-label="@Localizer["Related_Right"]">
 
                         <i class="bi bi-chevron-right"></i>
 
@@ -93,7 +91,6 @@
                                  data-movie-id="@movie.MovieId"
                                  data-genre="@movie.GenreId">
 
-                            <!-- POSTER -->
                             <div class="poster-card__media @(hasPoster ? "" : "img-fallback")"
                                  data-fallback-title="@movie.MovieTitle">
 
@@ -102,7 +99,7 @@
                                     <img loading="lazy"
                                          decoding="async"
                                          src="@movie.MovieCoverImageUrl"
-                                         alt="@($"{movie.MovieTitle} ({releaseYear}) movie poster")" />
+                                         alt="@Localizer["MoviePosterAlt", movie.MovieTitle, releaseYear]" />
                                 }
 
                                 <a class="poster-card__link"
@@ -112,7 +109,6 @@
                                    aria-label="@detailLabel">
                                 </a>
 
-                                <!-- BADGES -->
                                 <div class="poster-card__badges">
 
                                     @if (hasQuality)
@@ -126,24 +122,22 @@
                                     {
                                         <span class="cv-badge cv-badge--trend">
                                             <i class="bi bi-fire"></i>
-                                            Trending
+                                            @Localizer["Trending"]
                                         </span>
                                     }
 
                                 </div>
 
-                                <!-- FAVORITE -->
                                 <button class="poster-card__fav js-favorite"
                                         type="button"
                                         data-movie-id="@movie.MovieId"
-                                        aria-label="@($"Add {movie.MovieTitle} to favorites")"
+                                        aria-label="@Localizer["AddMovieToFavorites", movie.MovieTitle]"
                                         aria-pressed="false">
 
                                     <i class="bi bi-heart"></i>
 
                                 </button>
 
-                                <!-- OVERLAY -->
                                 <div class="movie-card__overlay">
 
                                     <a class="movie-card__play"
@@ -164,7 +158,7 @@
                                            asp-route-slug="@movie.MovieSlug">
 
                                             <i class="bi bi-play-fill"></i>
-                                            Watch
+                                            @Localizer["Related_Watch"]
 
                                         </a>
 
@@ -172,18 +166,18 @@
                                            asp-controller="Movies"
                                            asp-action="Detail"
                                            asp-route-slug="@movie.MovieSlug"
-                                           aria-label="@($"More information about {movie.MovieTitle}")">
+                                           aria-label="@Localizer["MoreInfoAboutMovie", movie.MovieTitle]">
 
-                                            More Info
+                                            @Localizer["MoreInfo"]
 
                                         </a>
 
                                         <button class="icon-btn js-watchlist"
                                                 type="button"
                                                 data-movie-id="@movie.MovieId"
-                                                aria-label="@($"Add {movie.MovieTitle} to My List")"
+                                                aria-label="@Localizer["AddMovieToMyList", movie.MovieTitle]"
                                                 aria-pressed="false"
-                                                title="Add to My List">
+                                                title="@Localizer["AddToMyList"]">
 
                                             <i class="bi bi-plus-lg"></i>
 
@@ -195,7 +189,6 @@
 
                             </div>
 
-                            <!-- MOVIE INFORMATION -->
                             <div class="poster-card__body movie-card__body">
 
                                 <h3 class="poster-card__title">
@@ -220,7 +213,7 @@
                                     @if (movie.Genre != null)
                                     {
                                         <span class="meta-dot">
-                                            @movie.Genre.GenreTitle
+                                            @Localizer[movie.Genre.GenreTitle]
                                         </span>
                                     }
 
@@ -229,7 +222,7 @@
                                 <div class="movie-card__stats">
 
                                     <span class="imdb-score"
-                                          aria-label="@($"IMDb rating {rating} out of 10")">
+                                          aria-label="@Localizer["ImdbRatingAria", rating]">
 
                                         <i class="bi bi-star-fill"></i>
 
@@ -265,7 +258,7 @@
                 <i class="bi bi-film fs-2 text-secondary"></i>
 
                 <p class="text-secondary mt-3 mb-0">
-                    No similar movies are available at the moment.
+                    @Localizer["Related_None"]
                 </p>
             </div>
         }
@@ -274,4 +267,3 @@
 
 </section>
 
-<!-- RelatedMoviesViewComponent END -->

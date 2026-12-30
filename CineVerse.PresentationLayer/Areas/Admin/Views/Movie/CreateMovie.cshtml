@@ -151,7 +151,6 @@
             height: 42px;
         }
 
-    /* Önizleme */
     .movie-preview {
         position: relative;
         border-radius: var(--ad-radius-lg);
@@ -315,19 +314,16 @@
 
 <main class="admin-content" id="adminContent" tabindex="-1">
 
-    <!-- AdminPageHeaderComponent START -->
     <section class="page-header" aria-labelledby="pageTitle">
         <div>
-            <span class="page-header__eyebrow"><i class="bi bi-film"></i>İçerik Yönetimi / Filmler</span>
-            <h1 id="pageTitle">Yeni Film Ekle</h1>
-            <p>Kataloğa yeni bir film ekleyin. Yıldızlı alanlar zorunludur.</p>
+            <span class="page-header__eyebrow"><i class="bi bi-film"></i>@Localizer["Admin_Movie_Breadcrumb"]</span>
+            <h1 id="pageTitle">@Localizer["Admin_Movie_AddNew"]</h1>
+            <p>@Localizer["Admin_Movie_CreateDescription"]</p>
         </div>
         <div class="page-header__actions">
-            <a class="ad-btn" href="/Admin/Movie/Index/"><i class="bi bi-arrow-left"></i>Filmlere Dön</a>
+            <a class="ad-btn" href="/Admin/Movie/Index/"><i class="bi bi-arrow-left"></i>@Localizer["Admin_Movie_Back"]</a>
         </div>
     </section>
-    <!-- AdminPageHeaderComponent END -->
-    <!-- CreateMovieFormComponent START -->
     <form asp-area="Admin"
           asp-controller="Movie"
           asp-action="CreateMovie"
@@ -339,71 +335,69 @@
         <div class="create-layout">
             <div class="form-stack">
 
-                <!-- Temel Bilgiler -->
                 <section class="ad-card create-card" aria-labelledby="basicTitle">
                     <div class="create-card__head">
                         <span class="create-card__icon tone-accent"><i class="bi bi-card-text"></i></span>
-                        <div><h2 class="create-card__title" id="basicTitle">Temel Bilgiler</h2><p class="create-card__desc">Başlık, kategori ve açıklama</p></div>
+                        <div><h2 class="create-card__title" id="basicTitle">@Localizer["Admin_Movie_BasicInfo"]</h2><p class="create-card__desc">@Localizer["Admin_Movie_BasicHint"]</p></div>
                     </div>
                     <div class="form-grid">
                         <div>
-                            <label class="form-label-ad" asp-for="MovieTitle"><span>Film Başlığı <span class="req">*</span></span></label>
-                            <input class="ad-input" asp-for="MovieTitle" maxlength="150" placeholder="ör. Yıldızlararası" required autocomplete="off">
+                            <label class="form-label-ad" asp-for="MovieTitle"><span>@Localizer["Admin_Movie_Title"] <span class="req">*</span></span></label>
+                            <input class="ad-input" asp-for="MovieTitle" maxlength="150" placeholder="@Localizer["Admin_Movie_TitlePlaceholder"]" required autocomplete="off">
                             <span asp-validation-for="MovieTitle" class="validation-text"></span>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieOriginalTitle"><span>Orijinal Başlık</span><small>Boşsa başlık kullanılır</small></label>
-                            <input class="ad-input" asp-for="MovieOriginalTitle" maxlength="150" placeholder="ör. Interstellar" autocomplete="off">
+                            <label class="form-label-ad" asp-for="MovieOriginalTitle"><span>@Localizer["OriginalTitleLabel"]</span><small>@Localizer["Admin_Movie_OriginalHint"]</small></label>
+                            <input class="ad-input" asp-for="MovieOriginalTitle" maxlength="150" placeholder="@Localizer["Admin_Movie_OriginalTitlePlaceholder"]" autocomplete="off">
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="GenreId"><span>Kategori <span class="req">*</span></span></label>
+                            <label class="form-label-ad" asp-for="GenreId"><span>@Localizer["Admin_Genre_Column"] <span class="req">*</span></span></label>
                             <select class="ad-select w-100" asp-for="GenreId" asp-items="genreItems" required>
-                                <option value="">Kategori seçin…</option>
+                                <option value="">@Localizer["Admin_Movie_SelectGenre"]</option>
                             </select>
                             <span asp-validation-for="GenreId" class="validation-text"></span>
                             @if (!genreItems.Any())
                             {
-                                <span class="validation-text">Aktif kategori bulunamadı. Önce bir kategori ekleyin.</span>
+                                <span class="validation-text">@Localizer["Admin_Movie_NoGenre"]</span>
                             }
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieSlug"><span>Slug (URL)</span><small>Otomatik oluşur</small></label>
+                            <label class="form-label-ad" asp-for="MovieSlug"><span>Slug (URL)</span><small>@Localizer["Admin_Movie_SlugHint"]</small></label>
                             <input class="ad-input" asp-for="MovieSlug" maxlength="160" placeholder="yildizlararasi" autocomplete="off" spellcheck="false" style="font-family: var(--ad-font-mono); font-size: .82rem">
                         </div>
                         <div class="span-2">
-                            <label class="form-label-ad" asp-for="MovieTagline"><span>Slogan</span></label>
-                            <input class="ad-input" asp-for="MovieTagline" maxlength="200" placeholder="ör. İnsanlık Dünya'da doğdu. Burada ölmek için değil." autocomplete="off">
+                            <label class="form-label-ad" asp-for="MovieTagline"><span>@Localizer["Admin_Movie_Slogan"]</span></label>
+                            <input class="ad-input" asp-for="MovieTagline" maxlength="200" placeholder="@Localizer["Admin_Movie_TaglinePlaceholder"]" autocomplete="off">
                         </div>
                         <div class="span-2">
-                            <label class="form-label-ad" asp-for="MovieDescription"><span>Açıklama <span class="req">*</span></span><small><span id="descCount">0</span> karakter</small></label>
-                            <textarea class="ad-textarea" asp-for="MovieDescription" maxlength="2000" placeholder="Filmin kısa özeti…" required></textarea>
+                            <label class="form-label-ad" asp-for="MovieDescription"><span>@Localizer["Admin_Movie_DescriptionField"] <span class="req">*</span></span><small><span id="descCount">0</span> @Localizer["Admin_Characters"]</small></label>
+                            <textarea class="ad-textarea" asp-for="MovieDescription" maxlength="2000" placeholder="@Localizer["Admin_Movie_DescriptionPlaceholder"]" required></textarea>
                             <span asp-validation-for="MovieDescription" class="validation-text"></span>
                         </div>
                     </div>
                 </section>
 
-                <!-- Yayın Bilgileri -->
                 <section class="ad-card create-card" aria-labelledby="releaseTitle">
                     <div class="create-card__head">
                         <span class="create-card__icon tone-info"><i class="bi bi-calendar-event"></i></span>
-                        <div><h2 class="create-card__title" id="releaseTitle">Yayın Bilgileri</h2><p class="create-card__desc">Tarih, süre, puan ve teknik bilgiler</p></div>
+                        <div><h2 class="create-card__title" id="releaseTitle">@Localizer["Admin_Movie_ReleaseInfo"]</h2><p class="create-card__desc">@Localizer["Admin_Movie_ReleaseHint"]</p></div>
                     </div>
                     <div class="form-grid-3">
                         <div>
-                            <label class="form-label-ad" asp-for="MovieReleaseDate"><span>Çıkış Tarihi <span class="req">*</span></span></label>
+                            <label class="form-label-ad" asp-for="MovieReleaseDate"><span>@Localizer["Admin_Movie_ReleaseDate"] <span class="req">*</span></span></label>
                             <input class="ad-input" asp-for="MovieReleaseDate" type="date" asp-format="{0:yyyy-MM-dd}" required>
                             <span asp-validation-for="MovieReleaseDate" class="validation-text"></span>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieDuration"><span>Süre <span class="req">*</span></span></label>
+                            <label class="form-label-ad" asp-for="MovieDuration"><span>@Localizer["Duration"] <span class="req">*</span></span></label>
                             <div class="input-suffix">
                                 <input class="ad-input" asp-for="MovieDuration" type="number" min="1" max="600" step="1" placeholder="169" required>
-                                <span>dakika</span>
+                                <span>@Localizer["Minutes"]</span>
                             </div>
                             <span asp-validation-for="MovieDuration" class="validation-text"></span>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieImdbRating"><span>IMDb Puanı</span></label>
+                            <label class="form-label-ad" asp-for="MovieImdbRating"><span>@Localizer["ImdbRating"]</span></label>
                             <div class="input-suffix">
                                 <input class="ad-input" asp-for="MovieImdbRating" type="number" min="0" max="10" step="0.1" placeholder="8.7">
                                 <span>/ 10</span>
@@ -411,17 +405,17 @@
                             <span asp-validation-for="MovieImdbRating" class="validation-text"></span>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieAgeRating"><span>Yaş Sınırı</span></label>
+                            <label class="form-label-ad" asp-for="MovieAgeRating"><span>@Localizer["AgeRating"]</span></label>
                             <select class="ad-select w-100" asp-for="MovieAgeRating">
-                                <option value="G">G – Genel izleyici</option>
-                                <option value="PG">PG – Aile rehberliği</option>
-                                <option value="PG-13">PG-13 – 13 yaş üstü</option>
-                                <option value="R">R – 17 yaş üstü</option>
-                                <option value="NC-17">NC-17 – Yalnızca yetişkin</option>
+                                <option value="G">@Localizer["Admin_Movie_AgeG"]</option>
+                                <option value="PG">@Localizer["Admin_Movie_AgePG"]</option>
+                                <option value="PG-13">@Localizer["Admin_Movie_AgePG13"]</option>
+                                <option value="R">@Localizer["Admin_Movie_AgeR"]</option>
+                                <option value="NC-17">@Localizer["Admin_Movie_AgeNC17"]</option>
                             </select>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieQuality"><span>Görüntü Kalitesi</span></label>
+                            <label class="form-label-ad" asp-for="MovieQuality"><span>@Localizer["VideoQuality"]</span></label>
                             <select class="ad-select w-100" asp-for="MovieQuality">
                                 <option value="HD">HD</option>
                                 <option value="Full HD">Full HD</option>
@@ -429,7 +423,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieLanguage"><span>Orijinal Dil</span></label>
+                            <label class="form-label-ad" asp-for="MovieLanguage"><span>@Localizer["OriginalLanguage"]</span></label>
                             <input class="ad-input" asp-for="MovieLanguage" list="languageOptions" maxlength="50" placeholder="English" autocomplete="off">
                             <datalist id="languageOptions">
                                 <option value="English"></option>
@@ -442,7 +436,7 @@
                             </datalist>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieCountry"><span>Ülke</span></label>
+                            <label class="form-label-ad" asp-for="MovieCountry"><span>@Localizer["Country"]</span></label>
                             <input class="ad-input" asp-for="MovieCountry" list="countryOptions" maxlength="60" placeholder="United States" autocomplete="off">
                             <datalist id="countryOptions">
                                 <option value="United States"></option>
@@ -455,14 +449,14 @@
                             </datalist>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieBudget"><span>Bütçe</span></label>
+                            <label class="form-label-ad" asp-for="MovieBudget"><span>@Localizer["Admin_Movie_Budget"]</span></label>
                             <div class="input-suffix">
                                 <input class="ad-input" asp-for="MovieBudget" type="number" min="0" step="1" placeholder="165000000">
                                 <span>USD</span>
                             </div>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieBoxOffice"><span>Gişe Hasılatı</span></label>
+                            <label class="form-label-ad" asp-for="MovieBoxOffice"><span>@Localizer["Admin_Movie_BoxOffice"]</span></label>
                             <div class="input-suffix">
                                 <input class="ad-input" asp-for="MovieBoxOffice" type="number" min="0" step="1" placeholder="730000000">
                                 <span>USD</span>
@@ -471,35 +465,32 @@
                     </div>
                 </section>
 
-                <!-- Medya -->
                 <section class="ad-card create-card" aria-labelledby="mediaTitle">
                     <div class="create-card__head">
                         <span class="create-card__icon tone-success"><i class="bi bi-images"></i></span>
-                        <div><h2 class="create-card__title" id="mediaTitle">Medya</h2><p class="create-card__desc">Görsel ve video bağlantıları</p></div>
+                        <div><h2 class="create-card__title" id="mediaTitle">@Localizer["Admin_Movie_Media"]</h2><p class="create-card__desc">@Localizer["Admin_Movie_MediaHint"]</p></div>
                     </div>
                     <div class="form-grid">
                         <div>
-                            <label class="form-label-ad" asp-for="MoviePosterUrl"><span>Afiş URL <span class="req">*</span></span><small>Dikey (2:3)</small></label>
+                            <label class="form-label-ad" asp-for="MoviePosterUrl"><span>@Localizer["Admin_Movie_PosterUrl"] <span class="req">*</span></span><small>@Localizer["Admin_Movie_Vertical"]</small></label>
                             <input class="ad-input" asp-for="MoviePosterUrl" type="url" placeholder="https://image.tmdb.org/t/p/w500/…jpg" required spellcheck="false">
                             <span asp-validation-for="MoviePosterUrl" class="validation-text"></span>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieCoverImageUrl"><span>Kapak Görseli URL</span><small>Yatay (16:9)</small></label>
+                            <label class="form-label-ad" asp-for="MovieCoverImageUrl"><span>@Localizer["Admin_Movie_CoverUrl"]</span><small>@Localizer["Admin_Movie_Horizontal"]</small></label>
                             <input class="ad-input" asp-for="MovieCoverImageUrl" type="url" placeholder="https://image.tmdb.org/t/p/original/…jpg" spellcheck="false">
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieTrailerUrl"><span>Fragman URL</span></label>
+                            <label class="form-label-ad" asp-for="MovieTrailerUrl"><span>@Localizer["Admin_Movie_TrailerUrl"]</span></label>
                             <input class="ad-input" asp-for="MovieTrailerUrl" type="url" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false">
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="MovieVideoUrl"><span>Video URL</span></label>
+                            <label class="form-label-ad" asp-for="MovieVideoUrl"><span>@Localizer["Admin_Movie_VideoUrl"]</span></label>
                             <input class="ad-input" asp-for="MovieVideoUrl" type="url" placeholder="https://…/film.mp4" spellcheck="false">
                         </div>
                     </div>
                 </section>
 
-                
-                <!-- Oyuncu Kadrosu -->
                 <section class="ad-card create-card" aria-labelledby="castTitle">
 
                     <div class="create-card__head">
@@ -509,10 +500,10 @@
 
                         <div>
                             <h2 class="create-card__title" id="castTitle">
-                                Oyuncu Kadrosu
+                                @Localizer["Admin_Movie_Cast"]
                             </h2>
                             <p class="create-card__desc">
-                                Filmde yer alan oyuncuları seçin ve karakter bilgilerini düzenleyin.
+                                @Localizer["Admin_Movie_CastHint"]
                             </p>
                         </div>
                     </div>
@@ -521,11 +512,11 @@
 
                         <div>
                             <label class="form-label-ad">
-                                Oyuncu Seç
+                                @Localizer["Admin_Movie_SelectActor"]
                             </label>
 
                             <select id="actorPicker" class="ad-select w-100">
-                                <option value="">Oyuncu seçin...</option>
+                                <option value="">@Localizer["Admin_Movie_SelectActorOption"]</option>
 
                                 @foreach (var actor in actorItems)
                                 {
@@ -538,7 +529,7 @@
                             @if (!actorItems.Any())
                             {
                                 <span class="validation-text">
-                                    Aktif oyuncu bulunamadı. Önce oyuncu ekleyin.
+                                    @Localizer["Admin_Movie_NoActor"]
                                 </span>
                             }
                         </div>
@@ -549,7 +540,7 @@
                                     class="ad-btn ad-btn--primary"
                                     disabled="@(!actorItems.Any())">
                                 <i class="bi bi-plus-lg"></i>
-                                Kadroya Ekle
+                                @Localizer["Admin_Movie_AddToCast"]
                             </button>
                         </div>
 
@@ -560,7 +551,7 @@
                         <div class="create-card__head">
                             <div>
                                 <h3 class="create-card__title">
-                                    Seçilen Oyuncular
+                                    @Localizer["Admin_Movie_SelectedActors"]
                                     <span id="castCount">(0)</span>
                                 </h3>
                             </div>
@@ -570,7 +561,7 @@
                              style="padding:1.5rem; text-align:center; color:var(--ad-text-3); border:1px dashed var(--ad-border); border-radius:var(--ad-radius);">
                             <i class="bi bi-people" style="font-size:1.5rem;"></i>
                             <p style="margin:.5rem 0 0;">
-                                Henüz oyuncu eklenmedi.
+                                @Localizer["Admin_Movie_NoActorsAdded"]
                             </p>
                         </div>
 
@@ -582,7 +573,7 @@
 
                                 var actorName = actorItems
                                     .FirstOrDefault(x => x.Value == cast.ActorId.ToString())
-                                    ?.Text ?? $"Oyuncu #{cast.ActorId}";
+                                    ?.Text ?? Localizer["Admin_Movie_ActorFallback", cast.ActorId].Value;
 
                                 <article class="cast-member" data-cast-member data-actor-id="@cast.ActorId">
 
@@ -597,7 +588,7 @@
                                         <button type="button"
                                                 class="ad-btn cast-remove-button">
                                             <i class="bi bi-trash"></i>
-                                            Kaldır
+                                            @Localizer["Common_Remove"]
                                         </button>
                                     </div>
 
@@ -605,19 +596,19 @@
 
                                         <div>
                                             <label class="form-label-ad">
-                                                Karakter Adı
+                                                @Localizer["Admin_Movie_CharacterName"]
                                             </label>
                                             <input type="text"
                                                    class="ad-input"
                                                    data-field="CharacterName"
                                                    name="CastMembers[@i].CharacterName"
                                                    value="@cast.CharacterName"
-                                                   placeholder="Örn. Cooper" />
+                                                   placeholder="@Localizer["Admin_Movie_CharacterPlaceholder"]" />
                                         </div>
 
                                         <div>
                                             <label class="form-label-ad">
-                                                Kadro Sırası
+                                                @Localizer["Admin_Movie_CastOrder"]
                                             </label>
                                             <input type="number"
                                                    class="ad-input"
@@ -634,7 +625,7 @@
                                                    name="CastMembers[@i].IsLeadingRole"
                                                    value="true"
                                                    checked="@cast.IsLeadingRole" />
-                                            Başrol
+                                            @Localizer["Admin_Movie_LeadRole"]
                                         </label>
 
                                     </div>
@@ -650,23 +641,22 @@
 
             </div>
 
-            <!-- Sağ sütun: önizleme, yayın ayarları, kaydet -->
             <aside class="create-aside">
                 <section class="ad-card create-card" aria-labelledby="previewTitle">
                     <div class="create-card__head">
                         <span class="create-card__icon tone-neutral"><i class="bi bi-eye"></i></span>
-                        <div><h2 class="create-card__title" id="previewTitle">Önizleme</h2><p class="create-card__desc">Sitede böyle görünecek</p></div>
+                        <div><h2 class="create-card__title" id="previewTitle">@Localizer["Admin_Movie_Preview"]</h2><p class="create-card__desc">@Localizer["Admin_Movie_PreviewHint"]</p></div>
                     </div>
                     <div class="movie-preview" aria-live="polite">
                         <div class="movie-preview__cover" id="previewCover"></div>
                         <div class="movie-preview__body">
                             <div class="movie-preview__poster"><span id="previewInitial">?</span><img id="previewPoster" src="" alt="" hidden></div>
                             <div style="min-width: 0">
-                                <h3 class="movie-preview__title" id="previewTitleText">@(string.IsNullOrWhiteSpace(Model?.MovieTitle) ? "Film başlığı" : Model.MovieTitle)</h3>
+                                <h3 class="movie-preview__title" id="previewTitleText">@(string.IsNullOrWhiteSpace(Model?.MovieTitle) ? Localizer["Admin_Movie_PreviewTitle"].Value : Model.MovieTitle)</h3>
                                 <div class="movie-preview__meta">
                                     <span><i class="bi bi-star-fill"></i> <span id="previewImdb">–</span></span>
                                     <span id="previewYear">@releaseYear</span>
-                                    <span id="previewGenre">Kategori</span>
+                                    <span id="previewGenre">@Localizer["Admin_Genre_Column"]</span>
                                     <span id="previewQuality">@Model?.MovieQuality</span>
                                 </div>
                             </div>
@@ -678,19 +668,19 @@
                 <section class="ad-card create-card" aria-labelledby="publishTitle">
                     <div class="create-card__head">
                         <span class="create-card__icon tone-warning"><i class="bi bi-toggles"></i></span>
-                        <div><h2 class="create-card__title" id="publishTitle">Yayın Ayarları</h2></div>
+                        <div><h2 class="create-card__title" id="publishTitle">@Localizer["Admin_Movie_PublishSettings"]</h2></div>
                     </div>
                     <div class="switch-list">
                         <label class="ad-switch" for="MovieStatus">
-                            <span class="ad-switch__text"><strong>Yayında</strong><small>Kapalıysa film sitede görünmez</small></span>
+                            <span class="ad-switch__text"><strong>@Localizer["Admin_Dashboard_Published"]</strong><small>@Localizer["Admin_Movie_HiddenHint"]</small></span>
                             <span class="form-check form-switch m-0 p-0"><input class="form-check-input" asp-for="MovieStatus" role="switch"></span>
                         </label>
                         <label class="ad-switch" for="MovieIsFeatured">
-                            <span class="ad-switch__text"><strong>Öne Çıkan</strong><small>Ana sayfa vitrininde gösterilir</small></span>
+                            <span class="ad-switch__text"><strong>@Localizer["Admin_Movie_Featured"]</strong><small>@Localizer["Admin_Movie_FeaturedHint"]</small></span>
                             <span class="form-check form-switch m-0 p-0"><input class="form-check-input" asp-for="MovieIsFeatured" role="switch"></span>
                         </label>
                         <label class="ad-switch" for="MovieIsTrending">
-                            <span class="ad-switch__text"><strong>Trend</strong><small>"Trend Olanlar" listesinde gösterilir</small></span>
+                            <span class="ad-switch__text"><strong>@Localizer["Trending"]</strong><small>@Localizer["Admin_Movie_TrendingHint"]</small></span>
                             <span class="form-check form-switch m-0 p-0"><input class="form-check-input" asp-for="MovieIsTrending" role="switch"></span>
                         </label>
                     </div>
@@ -698,18 +688,16 @@
 
                 <section class="ad-card create-card">
                     <div class="create-actions">
-                        <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-plus-lg"></i>Filmi Kaydet</button>
-                        <a class="ad-btn" href="/Admin/Movie/Index/">Vazgeç</a>
+                        <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-plus-lg"></i>@Localizer["Admin_Movie_Save"]</button>
+                        <a class="ad-btn" href="/Admin/Movie/Index/">@Localizer["Common_Cancel"]</a>
                     </div>
                 </section>
             </aside>
         </div>
     </form>
-    <!-- CreateMovieFormComponent END -->
 </main>
 
 <script>
-    // Slug üretimi ve canlı önizleme (form script olmadan da kaydeder)
     (function() {
         const form = document.getElementById('createMovieForm');
         if (!form) return;
@@ -733,11 +721,11 @@
 
         function updatePreview() {
             const t = title.value.trim();
-            $('previewTitleText').textContent = t || 'Film başlığı';
+            $('previewTitleText').textContent = t || @Json.Serialize(Localizer["Admin_Movie_PreviewTitle"].Value);
             $('previewInitial').textContent = t ? t.charAt(0).toLocaleUpperCase('tr-TR') : '?';
             $('previewImdb').textContent = $('MovieImdbRating').value || '–';
             $('previewYear').textContent = (('MovieReleaseDate').value || '').slice(0, 4);
-            $('previewGenre').textContent = genre.value ? genre.options[genre.selectedIndex].text : 'Kategori';
+            $('previewGenre').textContent = genre.value ? genre.options[genre.selectedIndex].text : @Json.Serialize(Localizer["Admin_Genre_Column"].Value);
             $('previewQuality').textContent = $('MovieQuality').value;
             $('previewTagline').textContent = $('MovieTagline').value.trim();
             $('descCount').textContent = $('MovieDescription').value.length;
@@ -754,7 +742,6 @@
         updatePreview();
     })();
 
-    
     (function() {
         const actorPicker = document.getElementById("actorPicker");
         const addActorButton = document.getElementById("addActorButton");
@@ -780,7 +767,6 @@
                 });
             });
 
-            // Eklenmiş oyuncuları seçim listesinden devre dışı bırak.
             Array.from(actorPicker.options).forEach(option => {
                 option.disabled = rows.some(
                     row => row.dataset.actorId === option.value
@@ -836,13 +822,11 @@
             row.dataset.castMember = "";
             row.dataset.actorId = actorId;
 
-            // Actor ID
             const actorIdInput = document.createElement("input");
             actorIdInput.type = "hidden";
             actorIdInput.dataset.field = "ActorId";
             actorIdInput.value = actorId;
 
-            // Üst alan
             const header = document.createElement("div");
             header.className = "cast-member__head";
 
@@ -853,7 +837,7 @@
             removeButton.type = "button";
             removeButton.className = "ad-btn cast-remove-button";
             removeButton.innerHTML =
-                '<i class="bi bi-trash"></i> Kaldır';
+                '<i class="bi bi-trash"></i> ' + @Json.Serialize(Localizer["Common_Remove"].Value);
 
             removeButton.addEventListener("click", () => {
                 row.remove();
@@ -862,26 +846,24 @@
 
             header.append(actorName, removeButton);
 
-            // Karakter adı ve sıra
             const fields = document.createElement("div");
             fields.className = "cast-member__fields";
 
             const characterField = createField(
-                "Karakter Adı",
+                @Json.Serialize(Localizer["Admin_Movie_CharacterName"].Value),
                 "CharacterName",
                 "text",
                 "",
-                "Örn. Cooper"
+                @Json.Serialize(Localizer["Admin_Movie_CharacterPlaceholder"].Value)
             );
 
             const orderField = createField(
-                "Kadro Sırası",
+                @Json.Serialize(Localizer["Admin_Movie_CastOrder"].Value),
                 "CastOrder",
                 "number",
                 getRows().length + 1
             );
 
-            // Başrol checkbox
             const leadingLabel = document.createElement("label");
             leadingLabel.className = "cast-leading-role";
 
@@ -892,7 +874,7 @@
             leadingCheckbox.checked = getRows().length === 0;
 
             const leadingText = document.createElement("span");
-            leadingText.textContent = "Başrol";
+            leadingText.textContent = @Json.Serialize(Localizer["Admin_Movie_LeadRole"].Value);
 
             leadingLabel.append(leadingCheckbox, leadingText);
 
@@ -911,8 +893,6 @@
 
         actorPicker.addEventListener("change", updateCast);
 
-        // İlk açılışta ve POST doğrulama hatasından dönüşte
-        // mevcut oyuncu satırlarının isimlerini yeniden düzenle.
         castList.querySelectorAll(".cast-remove-button").forEach(button => {
             button.addEventListener("click", () => {
                 button.closest("[data-cast-member]")?.remove();

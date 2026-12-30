@@ -20,27 +20,21 @@ namespace CineVerse.BusinessLayer.Containers
 
             services.AddScoped(typeof(IGenericDal<>), typeof(GenericRepository<>));
 
-            // Actor
             services.AddScoped<IActorDal, EfActorDal>();
             services.AddScoped<IActorService, ActorManager>();
 
-            // AppUser
             services.AddScoped<IAppUserDal, EfAppUserDal>();
             services.AddScoped<IAppUserService, AppUserManager>();
 
-            // Genre
             services.AddScoped<IGenreDal, EfGenreDal>();
             services.AddScoped<IGenreService, GenreManager>();
 
-            // Movie
             services.AddScoped<IMovieDal, EfMovieDal>();
             services.AddScoped<IMovieService, MovieManager>();
 
-            // MovieActor
             services.AddScoped<IMovieActorDal, EfMovieActorDal>();
             services.AddScoped<IMovieActorService, MovieActorManager>();
 
-            // Review
             services.AddScoped<IReviewDal, EfReviewDal>();
             services.AddScoped<IReviewService, ReviewManager>();
 
@@ -51,8 +45,6 @@ namespace CineVerse.BusinessLayer.Containers
             services.AddScoped<IValidator<Genre>, GenreValidator>();
             services.AddScoped<IValidator<Movie>, MovieValidator>();
 
-
-            // AI Movie Insights
             services.AddScoped<IMovieAIInsightsService, MovieAIInsightsManager>();
         }
     }

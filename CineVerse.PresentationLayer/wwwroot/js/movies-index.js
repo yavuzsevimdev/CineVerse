@@ -1,21 +1,10 @@
 ﻿
 'use strict';
 
-/* =========================================================
-   01. SAMPLE DATA – replace with a DTO list from the API/DB.
-   Each record follows the MovieDto shape documented below.
-   ========================================================= */
+const T = window.cvText;
+
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p';
 
-/**
- * MovieDto factory. Raw records use short image/trailer keys; this
- * function returns the full DTO shape the UI consumes:
- * { id, title, originalTitle, slug, posterUrl, backdropUrl, description,
- *   releaseYear, releaseDate, imdbRating, duration, genres, director,
- *   country, language, ageRating, quality, popularity, isTrending,
- *   isAwardWinning, isFeatured, trailerUrl, tags }
- * backdropUrl / trailerUrl may be null (UI degrades gracefully).
- */
 function createMovie(raw) {
     return {
         id: raw.id,
@@ -107,7 +96,6 @@ const MOVIES = [
     { id: 'the-grand-budapest-hotel', title: 'The Grand Budapest Hotel', releaseDate: '2014-03-28', imdbRating: 8.1, duration: 100, genres: ['Comedy', 'Drama', 'Adventure'], director: 'Wes Anderson', country: 'United States', language: 'English', ageRating: 'R', quality: 'Full HD', popularity: 75, isTrending: false, isAwardWinning: true, isFeatured: false, poster: 'eWdyYQreja6JGCzqHWXpWHDrrPo', backdrop: null, trailer: null, tags: ['feel-good', 'hidden-gem'], description: 'A legendary concierge and his lobby boy are swept into a caper involving a priceless painting and a family fortune.' }
 ].map(createMovie);
 
-/** Non-movie titles saved from index.html (TV series) – used only by the My List panel. */
 const LIBRARY_EXTRAS = {
     'breaking-bad': { title: 'Breaking Bad', releaseYear: 2008, label: 'Series · 5 Seasons', imdbRating: 9.5, poster: 'ggFHVNu6YYI5L9pCfOacjizRGt', type: 'series' },
     'game-of-thrones': { title: 'Game of Thrones', releaseYear: 2011, label: 'Series · 8 Seasons', imdbRating: 9.2, poster: '1XS1oqL89opfnbLl8WnZY1O1uJx', type: 'series' },
@@ -122,11 +110,6 @@ const LIBRARY_EXTRAS = {
     'wednesday': { title: 'Wednesday', releaseYear: 2022, label: 'Series · 2 Seasons', imdbRating: 8.1, poster: '9PFonBhy4cQy7Jz20NpMygczOkv', type: 'series' }
 };
 
-/* =========================================================
-   02. STORAGE & MOVIE LOOKUP
-   Catalog filtering, sorting and pagination are handled by MVC.
-   This local movie lookup is retained only for existing preview / My List UI.
-   ========================================================= */
 const STORAGE_KEYS = {
     favorites: 'cineverse.favorites',
     watchlist: 'cineverse.watchlist'
@@ -134,36 +117,23 @@ const STORAGE_KEYS = {
 
 const movieIndex = new Map(MOVIES.map((movie) => [movie.id, movie]));
 
-/* =========================================================
-   04. UTILITIES
-   ========================================================= */
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 function formatDuration(minutes) {
     const h = Math.floor(minutes / 60), m = minutes % 60;
-    return h ? `${h}h ${m}m` : `${m}m`;
-}
-
-function formatDate(iso) {
-    return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return h ? T.hoursMinutes.replace('{0}', h).replace('{1}', m) : T.minutes.replace('{0}', m);
 }
 
 function getDetailUrl(id) { return `movie-detail.html?id=${encodeURIComponent(id)}`; }
-function getTrailerSearchUrl(movie) { return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${movie.title} ${movie.releaseYear} official trailer`)}`; }
 
-/* =========================================================
-   05. STORAGE – same keys & shape as index.html (string id arrays)
-   ========================================================= */
 const Store = {
     read(key) {
         try { const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; }
         catch (e) { return []; }
     },
     write(key, list) {
-        try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* storage unavailable */ }
+        try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {  }
     },
     has(key, id) { return this.read(key).includes(id); },
     toggle(key, id) {
@@ -172,14 +142,9 @@ const Store = {
         if (idx > -1) list.splice(idx, 1); else list.unshift(id);
         this.write(key, list);
         return idx === -1;
-    },
-    getRaw(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } },
-    setRaw(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* ignore */ } }
+    }
 };
 
-/* =========================================================
-   06. TOASTS (Bootstrap Toast, CineVerse styling)
-   ========================================================= */
 function showToast(message, { title = '', variant = 'accent', icon = 'bi-check2' } = {}) {
     const stack = $('#toastStack');
     const el = document.createElement('div');
@@ -190,7 +155,7 @@ function showToast(message, { title = '', variant = 'accent', icon = 'bi-check2'
     el.innerHTML = `
         <span class="cv-toast__icon"><i class="bi ${icon}"></i></span>
         <div class="cv-toast__msg">${title ? `<strong>${escapeHtml(title)}</strong>` : ''}<span>${escapeHtml(message)}</span></div>
-        <button class="cv-toast__close" type="button" data-bs-dismiss="toast" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>`;
+        <button class="cv-toast__close" type="button" data-bs-dismiss="toast" aria-label="${T.dismiss}"><i class="bi bi-x-lg"></i></button>`;
     stack.appendChild(el);
     document.body.classList.add('has-toast');
     el.addEventListener('hidden.bs.toast', () => {
@@ -201,10 +166,6 @@ function showToast(message, { title = '', variant = 'accent', icon = 'bi-check2'
     while (stack.children.length > 3) stack.firstElementChild.remove();
 }
 
-/* =========================================================
-   FILTER FORM UI HELPERS (visual/input assistance only)
-   No client-side filtering, sorting, result rendering or URL mutation.
-   ========================================================= */
 function initFilterUiHelpers() {
     const form = $('#filterForm');
     if (!form) return;
@@ -243,7 +204,7 @@ function initFilterUiHelpers() {
     const ratingOutputContainer = $('#minRatingOutput');
 
     if (ratingRange) {
-        const anyLabel = ratingOutputContainer?.dataset.anyLabel || 'Any';
+        const anyLabel = ratingOutputContainer?.dataset.anyLabel || T.ratingAny;
 
         const updateRatingDisplay = () => {
             const value = Number(ratingRange.value || 0);
@@ -255,7 +216,7 @@ function initFilterUiHelpers() {
             ratingRange.style.setProperty('--fill', `${(value / max) * 100}%`);
             ratingRange.setAttribute(
                 'aria-valuetext',
-                value > 0 ? `${value.toFixed(1)} and above` : anyLabel
+                value > 0 ? T.ratingAndAbove.replace('{0}', value.toFixed(1)) : anyLabel
             );
 
             $$('[data-rating-preset]', form).forEach((button) => {
@@ -280,15 +241,12 @@ function initFilterUiHelpers() {
     }
 }
 
-/* =========================================================
-   13. FAVORITES & WATCHLIST (shared with index.html)
-   ========================================================= */
 function getLibraryItem(id) {
     const movie = movieIndex.get(id);
-    if (movie) return { title: movie.title, posterUrl: movie.posterUrl, meta: `${movie.releaseYear} · Movie · ${formatDuration(movie.duration)} · ★ ${movie.imdbRating}`, url: getDetailUrl(id) };
+    if (movie) return { title: movie.title, posterUrl: movie.posterUrl, meta: `${movie.releaseYear} · ${T.movie} · ${formatDuration(movie.duration)} · ★ ${movie.imdbRating}`, url: getDetailUrl(id) };
     const extra = LIBRARY_EXTRAS[id];
     if (extra) return { title: extra.title, posterUrl: `${TMDB_IMAGE_BASE}/w185/${extra.poster}.jpg`, meta: `${extra.releaseYear} · ${extra.label} · ★ ${extra.imdbRating}`, url: `${getDetailUrl(id)}&type=series` };
-    return { title: id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), posterUrl: '', meta: 'Saved title', url: getDetailUrl(id) };
+    return { title: id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), posterUrl: '', meta: T.savedTitle, url: getDetailUrl(id) };
 }
 
 function syncLibraryButtons() {
@@ -300,7 +258,7 @@ function syncLibraryButtons() {
         const title = getLibraryItem(btn.dataset.movieId).title;
         btn.classList.toggle('is-active', on);
         btn.setAttribute('aria-pressed', String(on));
-        btn.setAttribute('aria-label', on ? `Remove ${title} from favorites` : `Add ${title} to favorites`);
+        btn.setAttribute('aria-label', (on ? T.removeFromFavoritesLabel : T.addToFavoritesLabel).replace('{0}', title));
         const icon = btn.querySelector('i');
         if (icon) icon.className = `bi ${on ? 'bi-heart-fill' : 'bi-heart'}`;
     });
@@ -311,7 +269,7 @@ function syncLibraryButtons() {
         btn.setAttribute('aria-pressed', String(on));
         const icon = btn.querySelector('i');
         if (icon) icon.className = `bi ${on ? 'bi-check-lg' : 'bi-plus-lg'}`;
-        btn.title = on ? 'Remove from My List' : 'Add to My List';
+        btn.title = on ? T.removeFromMyList : T.addToMyList;
     });
 
     const countEl = $('[data-watchlist-count]');
@@ -324,7 +282,7 @@ function toggleFavorite(id, button) {
     syncLibraryButtons();
     renderMyList();
     if (button) { button.classList.remove('pop'); void button.offsetWidth; button.classList.add('pop'); }
-    showToast(added ? `${title} added to favorites.` : `${title} removed from favorites.`, { variant: added ? 'accent' : 'info', icon: added ? 'bi-heart-fill' : 'bi-heart' });
+    showToast((added ? T.titleAddedToFavorites : T.titleRemovedFromFavorites).replace('{0}', title), { variant: added ? 'accent' : 'info', icon: added ? 'bi-heart-fill' : 'bi-heart' });
 }
 
 function toggleWatchlist(id) {
@@ -332,7 +290,7 @@ function toggleWatchlist(id) {
     const { title } = getLibraryItem(id);
     syncLibraryButtons();
     renderMyList();
-    showToast(added ? `${title} added to My List.` : `${title} removed from My List.`, { title: 'Your watchlist has been updated', variant: added ? 'success' : 'info', icon: added ? 'bi-bookmark-check-fill' : 'bi-bookmark-dash' });
+    showToast((added ? T.titleAddedToMyList : T.titleRemovedFromMyList).replace('{0}', title), { title: T.watchlistUpdatedTitle, variant: added ? 'success' : 'info', icon: added ? 'bi-bookmark-check-fill' : 'bi-bookmark-dash' });
 }
 
 function initLibraryActions() {
@@ -346,17 +304,15 @@ function initLibraryActions() {
             Store.toggle(remove.dataset.removeFrom === 'favorites' ? STORAGE_KEYS.favorites : STORAGE_KEYS.watchlist, remove.dataset.removeId);
             syncLibraryButtons();
             renderMyList();
-            showToast('Your watchlist has been updated.', { variant: 'info', icon: 'bi-bookmark-dash' });
+            showToast(T.watchlistUpdated, { variant: 'info', icon: 'bi-bookmark-dash' });
         }
     });
-    // Keep state in sync if index.html is open in another tab
     window.addEventListener('storage', (e) => {
         if (e.key === STORAGE_KEYS.favorites || e.key === STORAGE_KEYS.watchlist) { syncLibraryButtons(); renderMyList(); }
     });
     syncLibraryButtons();
 }
 
-/* My List offcanvas (identical behavior to index.html) */
 let activeListTab = 'watchlist';
 
 function renderMyList() {
@@ -367,8 +323,8 @@ function renderMyList() {
         container.innerHTML = `
           <div class="list-empty">
             <i class="bi ${activeListTab === 'favorites' ? 'bi-heart' : 'bi-bookmark-plus'}"></i>
-            <p class="mb-1 text-white fw-semibold">${activeListTab === 'favorites' ? 'No favorites yet' : 'Your list is empty'}</p>
-            <small>Tap the ${activeListTab === 'favorites' ? 'heart' : '+'} icon on any title to save it here.</small>
+            <p class="mb-1 text-white fw-semibold">${activeListTab === 'favorites' ? T.noFavorites : T.listEmpty}</p>
+            <small>${activeListTab === 'favorites' ? T.listHintHeart : T.listHintPlus}</small>
           </div>`;
         return;
     }
@@ -381,7 +337,7 @@ function renderMyList() {
               <a href="${item.url}">${escapeHtml(item.title)}</a>
               <small>${escapeHtml(item.meta)}</small>
             </div>
-            <button class="list-item__remove" type="button" data-remove-id="${escapeHtml(id)}" data-remove-from="${activeListTab}" aria-label="Remove ${escapeHtml(item.title)}"><i class="bi bi-x-circle"></i></button>
+            <button class="list-item__remove" type="button" data-remove-id="${escapeHtml(id)}" data-remove-from="${activeListTab}" aria-label="${T.removeItem.replace('{0}', escapeHtml(item.title))}"><i class="bi bi-x-circle"></i></button>
           </div>`;
     }).join('');
 }
@@ -399,93 +355,6 @@ function initMyListPanel() {
     renderMyList();
 }
 
-/* =========================================================
-   14. MOVIE PREVIEW MODAL (trailer + graceful fallback)
-   ========================================================= */
-let previewModal = null;
-let previewMovie = null;
-
-function showMoviePreview(id, { autoplay = false } = {}) {
-    const movie = movieIndex.get(id);
-    if (!movie) return;
-    previewMovie = movie;
-    stopTrailer();
-
-    const stage = $('#previewStage');
-    stage.classList.toggle('is-poster', !movie.backdropUrl);
-    $('#previewBackdrop').src = movie.backdropUrl || movie.posterUrl;
-    $('#previewBackdrop').alt = '';
-    $('#previewPoster').src = movie.posterUrl;
-    $('#previewPoster').alt = `${movie.title} poster`;
-    $('#previewTitle').textContent = movie.title;
-    $('#previewBadge').innerHTML = movie.isTrending ? '<i class="bi bi-fire"></i>Trending' : movie.isAwardWinning ? '<i class="bi bi-award-fill"></i>Award Winner' : 'Movie';
-    $('#previewQuality').textContent = movie.quality;
-    $('#previewMeta').innerHTML = `
-        <span class="imdb"><span class="imdb__logo">IMDb</span>${movie.imdbRating.toFixed(1)}</span>
-        <span class="meta-dot">${movie.releaseYear}</span>
-        <span class="meta-dot">${escapeHtml(movie.genres.slice(0, 2).join(' · '))}</span>
-        <span class="meta-dot">${formatDuration(movie.duration)}</span>
-        <span class="age-rating">${escapeHtml(movie.ageRating)}</span>`;
-    $('#previewDesc').textContent = movie.description;
-    $('#previewDirector').textContent = movie.director;
-    $('#previewGenres').textContent = movie.genres.join(', ');
-    $('#previewOrigin').textContent = `${movie.country} · ${movie.language}`;
-    $('#previewReleased').textContent = formatDate(movie.releaseDate);
-    $('#previewWatch').href = `${getDetailUrl(movie.id)}&play=true`;
-    $('#previewDetails').href = getDetailUrl(movie.id);
-    $('#previewList').dataset.movieId = movie.id;
-    $('#previewFav').dataset.movieId = movie.id;
-    $('#previewExternalTrailer').href = getTrailerSearchUrl(movie);
-    $('#previewFallbackLink').href = getTrailerSearchUrl(movie);
-    $('#previewPlay').setAttribute('aria-label', `Play ${movie.title} trailer`);
-    syncLibraryButtons();
-
-    previewModal.show();
-    if (autoplay) setTimeout(playTrailer, 320);
-}
-
-function playTrailer() {
-    if (!previewMovie) return;
-    const stage = $('#previewStage');
-    stage.classList.add('is-playing');
-    if (previewMovie.trailerUrl) {
-        const holder = $('#previewTrailer');
-        const iframe = document.createElement('iframe');
-        iframe.src = `${previewMovie.trailerUrl}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-        iframe.title = `${previewMovie.title} – official trailer`;
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-        holder.replaceChildren(iframe);
-        holder.hidden = false;
-    } else {
-        $('#previewFallback').hidden = false;
-    }
-}
-
-function stopTrailer() {
-    const holder = $('#previewTrailer');
-    holder.replaceChildren();          // removing the iframe stops playback
-    holder.hidden = true;
-    $('#previewFallback').hidden = true;
-    $('#previewStage').classList.remove('is-playing');
-}
-
-function initPreviewModal() {
-    previewModal = new bootstrap.Modal('#moviePreviewModal');
-    $('#previewPlay').addEventListener('click', playTrailer);
-    $('#moviePreviewModal').addEventListener('hidden.bs.modal', stopTrailer);
-    document.addEventListener('click', (e) => {
-        const play = e.target.closest('.js-play');
-        if (play && play.dataset.movieId) { e.preventDefault(); showMoviePreview(play.dataset.movieId, { autoplay: true }); return; }
-        const preview = e.target.closest('.js-preview');
-        if (preview && preview.dataset.movieId) { e.preventDefault(); showMoviePreview(preview.dataset.movieId); }
-    });
-}
-
-/* =========================================================
-   16. NAVBAR, NAV SEARCH & SHARED PAGE BEHAVIOR (from index.html)
-   ========================================================= */
 function initNavbar() {
     const navbar = $('#site-navbar');
     const collapseEl = $('#primaryNav');
@@ -552,51 +421,6 @@ function initNavSearch() {
     });
 }
 
-function initBackToTop() {
-    const btn = $('#backToTop');
-    const update = () => btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.9);
-    window.addEventListener('scroll', update, { passive: true });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }));
-    update();
-}
-
-function initSmoothScroll() {
-    $$('a[href^="#"]').forEach((link) => link.addEventListener('click', (e) => {
-        if (link.hasAttribute('data-bs-toggle')) return;
-        const id = link.getAttribute('href');
-        const target = id.length > 1 && document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-    }));
-}
-
-function initRevealOnScroll() {
-    const items = $$('.reveal');
-    if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-visible')); return; }
-    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
-    }), { threshold: 0.08 });
-    items.forEach((el) => io.observe(el));
-}
-
-function initHeroStats() {
-    const stats = $$('[data-count-to]');
-    if (prefersReducedMotion()) return;
-    stats.forEach((el) => {
-        const target = Number(el.dataset.countTo);
-        const suffix = el.dataset.suffix || '';
-        const start = performance.now();
-        const step = (now) => {
-            const p = Math.min(1, (now - start) / 1400);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = `${Math.round(target * eased).toLocaleString('en-US')}${suffix}`;
-            if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-    });
-}
-
 function initImageFallbacks() {
     const handle = (img) => {
         const holder = img.closest('.poster-card__media, .movie-list-card__poster, .collection-card, .discovery-hero__media, .preview-stage');
@@ -607,20 +431,6 @@ function initImageFallbacks() {
     document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG' && e.target.getAttribute('src')) handle(e.target); }, true);
 }
 
-function initFooter() {
-    $('#copyrightYear').textContent = new Date().getFullYear();
-    $('#languageSelect').addEventListener('change', (e) => {
-        showToast(`Display language set to ${e.target.options[e.target.selectedIndex].text}.`, { title: 'Language updated', variant: 'info', icon: 'bi-globe2' });
-    });
-    $$('.app-badge').forEach((badge) => badge.addEventListener('click', (e) => {
-        e.preventDefault();
-        showToast('The CineVerse app launches in 2027.', { title: 'Coming soon', variant: 'info', icon: 'bi-phone' });
-    }));
-}
-
-/* =========================================================
-   17. INIT
-   ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
     initImageFallbacks();
     initFilterUiHelpers();
@@ -628,10 +438,4 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavSearch();
     initLibraryActions();
     initMyListPanel();
-    initPreviewModal();
-    initSmoothScroll();
-    initBackToTop();
-    initRevealOnScroll();
-    initHeroStats();
-    initFooter();
 });

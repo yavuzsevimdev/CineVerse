@@ -1,12 +1,10 @@
-﻿/* CineVerse Admin – Oyuncu Yönetimi (arama, filtre, sıralama, sayfalama, silme onayı)
-   Layout script'indeki global isimlerle ($, $$) çakışmaması için IIFE içindedir. */
-(() => {
+﻿(() => {
     'use strict';
 
+    const T = window.cvText;
     const STORAGE_KEY = 'cineverse_admin_actor_filters';
     const byId = (id) => document.getElementById(id);
 
-    /* Türkçe karakter ve aksanlardan bağımsız arama: "cagatay" → "Çağatay" */
     const normalize = (value) => String(value ?? '')
         .toLocaleLowerCase('tr-TR')
         .replace(/ı/g, 'i')
@@ -21,7 +19,6 @@
         });
     }
 
-    /* Yüklenemeyen fotoğraf kaldırılır, arkadaki baş harfler görünür. */
     function initPhotos() {
         document.querySelectorAll('.actor-card__photo').forEach((img) => {
             if (img.complete && img.naturalWidth === 0) img.remove();
@@ -63,7 +60,6 @@
 
         let page = 1;
 
-        /* Durum değiştirme/silme sonrası sayfa yenilense de filtreler korunur. */
         const save = () => {
             try {
                 sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -74,7 +70,7 @@
                     pageSize: pageSize.value,
                     page
                 }));
-            } catch { /* depolama kapalıysa yok say */ }
+            } catch {  }
         };
 
         const restore = () => {
@@ -90,7 +86,7 @@
                 setSelect(sort, state.sort);
                 setSelect(pageSize, state.pageSize);
                 page = Number(state.page) || 1;
-            } catch { /* bozuk kayıt: varsayılanlar kullanılır */ }
+            } catch {  }
         };
 
         const pageButton = (target, html, { disabled = false, current = false, label }) => {
@@ -116,7 +112,7 @@
                 .filter((n) => n >= 1 && n <= pages)
                 .sort((a, b) => a - b);
 
-            const items = [pageButton(page - 1, '<i class="bi bi-chevron-left"></i>', { disabled: page === 1, label: 'Önceki sayfa' })];
+            const items = [pageButton(page - 1, '<i class="bi bi-chevron-left"></i>', { disabled: page === 1, label: T.actor_PrevPage })];
             numbers.forEach((n, i) => {
                 if (i && n - numbers[i - 1] > 1) {
                     const gap = document.createElement('li');
@@ -124,9 +120,9 @@
                     gap.textContent = '…';
                     items.push(gap);
                 }
-                items.push(pageButton(n, String(n), { current: n === page, label: `${n}. sayfa` }));
+                items.push(pageButton(n, String(n), { current: n === page, label: T.actor_PageNumber.replace('{0}', n) }));
             });
-            items.push(pageButton(page + 1, '<i class="bi bi-chevron-right"></i>', { disabled: page === pages, label: 'Sonraki sayfa' }));
+            items.push(pageButton(page + 1, '<i class="bi bi-chevron-right"></i>', { disabled: page === pages, label: T.actor_NextPage }));
             pagination.replaceChildren(...items);
         };
 
@@ -149,8 +145,8 @@
 
             noResults.hidden = visible.length > 0;
             info.textContent = visible.length
-                ? `${visible.length} oyuncudan ${start + 1}–${start + shown.size} arası gösteriliyor`
-                : 'Gösterilecek oyuncu yok';
+                ? T.actor_ListInfo.replace('{0}', visible.length).replace('{1}', start + 1).replace('{2}', start + shown.size)
+                : T.actor_ListEmpty;
 
             renderPagination(pages);
             save();
@@ -161,7 +157,6 @@
         search.addEventListener('input', resetToFirstPage);
         [status, nationality, sort, pageSize].forEach((el) => el?.addEventListener('change', resetToFirstPage));
         form.addEventListener('submit', (e) => e.preventDefault());
-        /* reset olayı alanlar temizlenmeden önce tetiklenir */
         form.addEventListener('reset', () => setTimeout(resetToFirstPage));
 
         pagination.addEventListener('click', (e) => {
@@ -187,14 +182,13 @@
             byId('deleteActorId').value = actorId;
             byId('deleteActorName').textContent = actorName;
             byId('deleteActorFilms').textContent = actorFilms;
-            byId('deleteActorTitle').textContent = blocked ? 'Bu oyuncu silinemez' : 'Oyuncu silinsin mi?';
+            byId('deleteActorTitle').textContent = blocked ? T.actor_DeleteBlockedTitle : T.actor_DeleteTitle;
             byId('deleteActorMessage').textContent = blocked
-                ? 'Oyuncunun film ilişkileri bulunuyor.'
-                : 'Bu işlem geri alınamaz.';
+                ? T.actor_DeleteBlockedMessage
+                : T.actor_DeleteMessage;
             byId('deleteActorIcon').className = `confirm-icon ${blocked ? 'confirm-icon--warning' : 'confirm-icon--danger'}`;
             byId('deleteActorBlocked').hidden = !blocked;
             byId('deleteActorConfirm').hidden = blocked;
-            /* Enter tuşu gizli silme butonunu tetiklemesin */
             byId('deleteActorConfirm').disabled = blocked;
             const deactivate = byId('deleteActorDeactivate');
             deactivate.hidden = !(blocked && actorActive === 'true');
@@ -202,7 +196,6 @@
         });
     }
 
-    /* Çift tıklamayla aynı POST'un iki kez gitmesini (durumun geri dönmesini) engeller. */
     function initSingleSubmit() {
         document.querySelectorAll('form[data-single-submit]').forEach((form) => {
             form.addEventListener('submit', (e) => {

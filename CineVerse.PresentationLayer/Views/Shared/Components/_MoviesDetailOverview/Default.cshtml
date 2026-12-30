@@ -48,7 +48,6 @@
     var hasLongDescription = hasDescription && description!.Length > 350;
 }
 
-<!-- MovieOverviewViewComponent START -->
 <section class="detail-section"
          id="overview"
          data-tab-section="overview"
@@ -58,7 +57,6 @@
 
         <div class="overview-grid">
 
-            <!-- Overview Content -->
             <div>
 
                 <span class="section-kicker">
@@ -100,7 +98,6 @@
 
                 </div>
 
-                <!-- Genres -->
                 @if (movie.Genre != null)
                 {
                     <div class="overview-block">
@@ -114,7 +111,7 @@
                                asp-action="Index"
                                asp-route-genreId="@movie.GenreId">
 
-                                @movie.Genre.GenreTitle
+                                @Localizer[movie.Genre.GenreTitle]
 
                             </a>
 
@@ -125,7 +122,6 @@
 
             </div>
 
-            <!-- Movie Facts -->
             <aside class="facts-panel" aria-labelledby="facts-title">
 
                 <h2 class="visually-hidden" id="facts-title">
@@ -134,7 +130,6 @@
 
                 <dl class="facts-list" id="movieFacts">
 
-                    <!-- Release Date -->
                     <div class="fact" data-fact="releaseDate">
 
                         <dt>@Localizer["ReleaseDate"]</dt>
@@ -143,7 +138,6 @@
 
                     </div>
 
-                    <!-- Countries -->
                     @if (!string.IsNullOrWhiteSpace(movie.MovieCountry))
                     {
                         <div class="fact" data-fact="countries">
@@ -155,7 +149,6 @@
                         </div>
                     }
 
-                    <!-- Original Language -->
                     @if (!string.IsNullOrWhiteSpace(movie.MovieLanguage))
                     {
                         <div class="fact" data-fact="language">
@@ -167,7 +160,6 @@
                         </div>
                     }
 
-                    <!-- Runtime -->
                     <div class="fact" data-fact="runtime">
 
                         <dt>@Localizer["Runtime"]</dt>
@@ -176,7 +168,6 @@
 
                     </div>
 
-                    <!-- Budget -->
                     @if (budget != null)
                     {
                         <div class="fact" data-fact="budget">
@@ -188,7 +179,6 @@
                         </div>
                     }
 
-                    <!-- Worldwide Box Office -->
                     @if (boxOffice != null)
                     {
                         <div class="fact" data-fact="boxOffice">
@@ -209,4 +199,3 @@
     </div>
 
 </section>
-<!-- MovieOverviewViewComponent END -->

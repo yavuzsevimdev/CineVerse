@@ -31,7 +31,6 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             var genres = _genreService.TGetAll();
             var reviews = _reviewService.TGetAll();
 
-            // Sayılar
             ViewBag.MovieCount = movies.Count;
             ViewBag.GenreCount = genres.Count;
             ViewBag.ActorCount = _actorService.TGetAll().Count;
@@ -42,10 +41,8 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             ViewBag.RemovedCount = reviews.Count(x => x.ReviewIsApproved && !x.ReviewStatus);
             ViewBag.AverageImdb = movies.Any() ? movies.Average(x => x.MovieImdbRating) : 0;
 
-            // En yüksek puanlı film
             ViewBag.TopMovie = movies.OrderByDescending(x => x.MovieImdbRating).FirstOrDefault();
 
-            // En çok yorum alan film
             var mostReviewed = reviews.GroupBy(x => x.MovieId)
                 .OrderByDescending(x => x.Count())
                 .FirstOrDefault();
@@ -53,7 +50,6 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             ViewBag.MostReviewedMovie = movies.FirstOrDefault(x => x.MovieId == mostReviewed?.Key);
             ViewBag.MostReviewedCount = mostReviewed?.Count() ?? 0;
 
-            // Grafik 1: Kategorilere göre film sayısı
             var genreCounts = new Dictionary<string, int>();
 
             foreach (var genre in genres)
@@ -63,9 +59,6 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
             ViewBag.GenreCounts = genreCounts.OrderByDescending(x => x.Value).ToList();
 
-            // Grafik 2 yorum durumlarını kullanır (yukarıdaki sayılar).
-
-            // Grafik 3: Yorum puanlarının dağılımı
             var ratingCounts = new Dictionary<int, int>();
 
             for (var i = 1; i <= 10; i++)
@@ -75,7 +68,6 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
             ViewBag.RatingCounts = ratingCounts;
 
-            // Son eklenen filmler
             var values = movies.OrderByDescending(x => x.MovieCreatedDate).Take(5).ToList();
 
             return View(values);

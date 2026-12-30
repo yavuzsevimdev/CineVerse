@@ -1,15 +1,12 @@
-﻿<!-- FloatingMovieActionBarPartial START -->
-<div class="floating-bar" id="floatingBar" aria-hidden="true">
+﻿<div class="floating-bar" id="floatingBar" aria-hidden="true">
     <img class="floating-bar__poster" id="floatingPoster" src="https://image.tmdb.org/t/p/w185/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="">
     <div class="floating-bar__info">
         <p class="floating-bar__title" id="floatingTitle">Interstellar</p>
         <div class="floating-bar__meta"><span><i class="bi bi-star-fill"></i> <span id="floatingRating">8.7</span></span><span id="floatingYear">2014 · 2h 49m</span><span class="floating-bar__progress" id="floatingProgress" hidden=""><span></span></span></div>
     </div>
-    <button class="icon-btn js-watchlist" type="button" id="floatingListBtn" data-movie-id="interstellar" aria-label="Add to My List" tabindex="-1" aria-pressed="false" title="Add to My List"><i class="bi bi-plus-lg"></i></button>
-    <button class="btn-cv btn-cv--primary" type="button" data-action="watch" tabindex="-1"><i class="bi bi-play-fill"></i><span data-watch-label="">Watch Now</span></button>
+    <button class="icon-btn js-watchlist" type="button" id="floatingListBtn" data-movie-id="interstellar" aria-label="@Localizer["AddToMyList"]" tabindex="-1" aria-pressed="false" title="@Localizer["AddToMyList"]"><i class="bi bi-plus-lg"></i></button>
+    <button class="btn-cv btn-cv--primary" type="button" data-action="watch" tabindex="-1"><i class="bi bi-play-fill"></i><span data-watch-label="">@Localizer["WatchNow"]</span></button>
 </div>
-<!-- FloatingMovieActionBarPartial END -->
-<!-- MoviePlayerPartial START -->
 <div class="player-overlay" id="moviePlayer" role="dialog" aria-modal="true" aria-labelledby="playerTitle" hidden="">
     <div class="player" id="playerRoot">
         <video class="player__video" id="playerVideo" playsinline="" preload="none"></video>
@@ -17,42 +14,41 @@
         <div class="player__stage" id="playerStage" aria-hidden="true"></div>
 
         <div class="player__spinner" aria-hidden="true"></div>
-        <div class="player__buffer-label" id="playerBufferLabel">Loading</div>
-        <button class="player__center" type="button" id="playerCenterBtn" aria-label="Play"><i class="bi bi-play-fill"></i></button>
-        <p class="player__autoplay-hint" id="playerAutoplayHint" hidden="">Press play to start the demo video</p>
+        <div class="player__buffer-label" id="playerBufferLabel">@Localizer["Player_Loading"]</div>
+        <button class="player__center" type="button" id="playerCenterBtn" aria-label="@Localizer["Player_Play"]"><i class="bi bi-play-fill"></i></button>
+        <p class="player__autoplay-hint" id="playerAutoplayHint" hidden="">@Localizer["Player_AutoplayHint"]</p>
         <div class="player__feedback" id="playerFeedback" aria-hidden="true"><i class="bi bi-play-fill"></i><span></span></div>
 
         <div class="player__error" id="playerError" hidden="" role="alert">
             <div>
                 <i class="bi bi-exclamation-octagon"></i>
-                <h2>Playback unavailable</h2>
-                <p id="playerErrorText">The demo video couldn't be loaded. Check your connection and try again.</p>
+                <h2>@Localizer["Player_Unavailable"]</h2>
+                <p id="playerErrorText">@Localizer["Player_ErrorText"]</p>
                 <div class="d-flex flex-wrap gap-2 justify-content-center">
-                    <button class="btn-cv btn-cv--primary btn-cv--sm" type="button" id="playerRetry"><i class="bi bi-arrow-clockwise"></i>Try Again</button>
-                    <button class="btn-cv btn-cv--glass btn-cv--sm" type="button" data-player-close=""><i class="bi bi-x-lg"></i>Close Player</button>
+                    <button class="btn-cv btn-cv--primary btn-cv--sm" type="button" id="playerRetry"><i class="bi bi-arrow-clockwise"></i>@Localizer["Player_Retry"]</button>
+                    <button class="btn-cv btn-cv--glass btn-cv--sm" type="button" data-player-close=""><i class="bi bi-x-lg"></i>@Localizer["Player_Close"]</button>
                 </div>
             </div>
         </div>
 
         <div class="player__native-bar" id="playerNativeBar">
-            <span><i class="bi bi-info-circle me-1"></i>Using standard browser controls · Demo playback</span>
-            <button class="p-btn" type="button" data-player-close="" aria-label="Close player"><i class="bi bi-x-lg"></i></button>
+            <span><i class="bi bi-info-circle me-1"></i>@Localizer["Player_NativeBar"]</span>
+            <button class="p-btn" type="button" data-player-close="" aria-label="@Localizer["Player_CloseAria"]"><i class="bi bi-x-lg"></i></button>
         </div>
 
         <div class="player__top">
-            <button class="p-btn" type="button" data-player-close="" aria-label="Back to movie details"><i class="bi bi-arrow-left"></i></button>
+            <button class="p-btn" type="button" data-player-close="" aria-label="@Localizer["Player_Back"]"><i class="bi bi-arrow-left"></i></button>
             <span class="player__brand" aria-hidden="true"><span class="cv-logo__mark"><svg viewBox="0 0 14 16" fill="#fff"><path d="M1 1.6v12.8c0 .9 1 1.5 1.8 1L13 9c.7-.5.7-1.5 0-2L2.8.6C2 .1 1 .7 1 1.6Z"></path></svg></span><span>Cine<span>Verse</span></span></span>
             <div class="player__titles">
-                <h2 class="player__title" id="playerTitle">Movie</h2>
+                <h2 class="player__title" id="playerTitle">@Localizer["Movie"]</h2>
                 <p class="player__subtitle" id="playerSubtitle"></p>
             </div>
-            <span class="player__demo-badge" title="This is a royalty-free demonstration video, not the actual movie"><i class="bi bi-info-circle"></i>Demo<span class="demo-badge__more"> Playback</span><span class="demo-badge__extra"> · Not the actual movie</span></span>
-            <button class="p-btn" type="button" data-player-close="" aria-label="Close player"><i class="bi bi-x-lg"></i></button>
+            <span class="player__demo-badge" title="@Localizer["Player_DemoTitle"]"><i class="bi bi-info-circle"></i>@Localizer["Player_DemoLabel"]<span class="demo-badge__more"> @Localizer["Player_Playback"]</span><span class="demo-badge__extra"> @Localizer["Player_NotMovie"]</span></span>
+            <button class="p-btn" type="button" data-player-close="" aria-label="@Localizer["Player_CloseAria"]"><i class="bi bi-x-lg"></i></button>
         </div>
 
-        <!-- MoviePlayerControlsPartial START -->
         <div class="player__controls" id="playerControls">
-            <div class="seek" id="playerSeek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 of 0:00">
+            <div class="seek" id="playerSeek" role="slider" tabindex="0" aria-label="@Localizer["Player_Seek"]" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 of 0:00">
                 <div class="seek__track">
                     <div class="seek__buffered" id="seekBuffered"></div>
                     <div class="seek__hover" id="seekHover"></div>
@@ -64,191 +60,185 @@
 
             <div class="player__bar">
                 <div class="player__group">
-                    <button class="p-btn" type="button" id="playerPlayBtn" aria-label="Play (K)"><i class="bi bi-play-fill"></i></button>
-                    <button class="p-btn p-btn--skip p-btn--skip-back" type="button" id="playerRewindBtn" aria-label="Rewind 10 seconds (Left arrow)"><i class="bi bi-arrow-counterclockwise"></i><span class="p-btn__tag">10</span></button>
-                    <button class="p-btn p-btn--skip" type="button" id="playerForwardBtn" aria-label="Forward 10 seconds (Right arrow)"><i class="bi bi-arrow-clockwise"></i><span class="p-btn__tag">10</span></button>
+                    <button class="p-btn" type="button" id="playerPlayBtn" aria-label="@Localizer["Player_PlayK"]"><i class="bi bi-play-fill"></i></button>
+                    <button class="p-btn p-btn--skip p-btn--skip-back" type="button" id="playerRewindBtn" aria-label="@Localizer["Player_Rewind"]"><i class="bi bi-arrow-counterclockwise"></i><span class="p-btn__tag">10</span></button>
+                    <button class="p-btn p-btn--skip" type="button" id="playerForwardBtn" aria-label="@Localizer["Player_Forward"]"><i class="bi bi-arrow-clockwise"></i><span class="p-btn__tag">10</span></button>
                     <div class="volume">
-                        <button class="p-btn" type="button" id="playerMuteBtn" aria-label="Mute (M)"><i class="bi bi-volume-up-fill"></i></button>
-                        <label class="visually-hidden" for="playerVolume">Volume</label>
+                        <button class="p-btn" type="button" id="playerMuteBtn" aria-label="@Localizer["Player_Mute"]"><i class="bi bi-volume-up-fill"></i></button>
+                        <label class="visually-hidden" for="playerVolume">@Localizer["Player_Volume"]</label>
                         <input class="volume__slider" type="range" id="playerVolume" min="0" max="1" step="0.05" value="1" aria-valuetext="100%" style="--fill: 100%;">
                     </div>
                     <span class="player__time" aria-live="off"><span id="playerCurrent">0:00</span> <span>/</span> <span id="playerDuration">0:00</span></span>
                 </div>
                 <div class="player__group">
-                    <button class="p-btn" type="button" id="playerCcBtn" aria-label="Subtitles" aria-pressed="false"><i class="bi bi-badge-cc"></i></button>
-                    <button class="p-btn" type="button" id="playerSettingsBtn" aria-label="Settings: speed, subtitles and quality" aria-expanded="false" aria-controls="playerMenu"><i class="bi bi-gear"></i></button>
-                    <button class="p-btn p-btn--pip" type="button" id="playerPipBtn" aria-label="Picture-in-Picture"><i class="bi bi-pip"></i></button>
-                    <button class="p-btn" type="button" id="playerFullscreenBtn" aria-label="Fullscreen (F)"><i class="bi bi-arrows-fullscreen"></i></button>
+                    <button class="p-btn" type="button" id="playerCcBtn" aria-label="@Localizer["Player_Subtitles"]" aria-pressed="false"><i class="bi bi-badge-cc"></i></button>
+                    <button class="p-btn" type="button" id="playerSettingsBtn" aria-label="@Localizer["Player_SettingsAria"]" aria-expanded="false" aria-controls="playerMenu"><i class="bi bi-gear"></i></button>
+                    <button class="p-btn p-btn--pip" type="button" id="playerPipBtn" aria-label="@Localizer["Player_Pip"]"><i class="bi bi-pip"></i></button>
+                    <button class="p-btn" type="button" id="playerFullscreenBtn" aria-label="@Localizer["Player_Fullscreen"]"><i class="bi bi-arrows-fullscreen"></i></button>
                 </div>
             </div>
         </div>
 
-        <div class="player-menu" id="playerMenu" hidden="" role="menu" aria-label="Player settings">
+        <div class="player-menu" id="playerMenu" hidden="" role="menu" aria-label="@Localizer["Player_Settings"]">
             <div class="player-menu__group" role="group" aria-labelledby="menuSpeedTitle">
-                <p class="player-menu__title" id="menuSpeedTitle"><i class="bi bi-speedometer2"></i>Playback Speed</p>
-                <div id="menuSpeed"><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="0.5"><span>0.5x</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="0.75"><span>0.75x</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="true" data-speed="1"><span>Normal (1x)</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="1.25"><span>1.25x</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="1.5"><span>1.5x</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="2"><span>2x</span></button></div>
+                <p class="player-menu__title" id="menuSpeedTitle"><i class="bi bi-speedometer2"></i>@Localizer["Player_Speed"]</p>
+                <div id="menuSpeed"><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="0.5"><span>0.5x</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="0.75"><span>0.75x</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="true" data-speed="1"><span>@Localizer["Player_Normal"]</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="1.25"><span>1.25x</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="1.5"><span>1.5x</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-speed="2"><span>2x</span></button></div>
             </div>
             <div class="player-menu__group" role="group" aria-labelledby="menuSubsTitle">
-                <p class="player-menu__title" id="menuSubsTitle"><i class="bi bi-badge-cc"></i>Subtitles</p>
-                <div id="menuSubtitles"><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="true" data-subtitle="off"><span>Off</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-subtitle="en"><span>English <small>Demo</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-subtitle="tr"><span>Turkish <small>Demo</small></span></button></div>
-                <p class="player-menu__note">Demo subtitles generated for this prototype.</p>
+                <p class="player-menu__title" id="menuSubsTitle"><i class="bi bi-badge-cc"></i>@Localizer["Player_Subtitles"]</p>
+                <div id="menuSubtitles"><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="true" data-subtitle="off"><span>@Localizer["Player_Off"]</span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-subtitle="en"><span>@Localizer["LanguageEnglish"] <small>@Localizer["Player_DemoLabel"]</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" data-subtitle="tr"><span>@Localizer["LanguageTurkish"] <small>@Localizer["Player_DemoLabel"]</small></span></button></div>
+                <p class="player-menu__note">@Localizer["Player_DemoSubs"]</p>
             </div>
             <div class="player-menu__group" role="group" aria-labelledby="menuQualityTitle">
-                <p class="player-menu__title" id="menuQualityTitle"><i class="bi bi-badge-hd"></i>Quality</p>
-                <div id="menuQuality"><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="2160"><span>2160p (4K) <small>Not in demo</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="1080"><span>1080p <small>Not in demo</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="720"><span>720p <small>Not in demo</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="480"><span>480p <small>Not in demo</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="360"><span>360p <small>Not in demo</small></span></button></div>
-                <p class="player-menu__note" id="menuQualityNote">Only the demo source's resolution is available.</p>
+                <p class="player-menu__title" id="menuQualityTitle"><i class="bi bi-badge-hd"></i>@Localizer["Player_Quality"]</p>
+                <div id="menuQuality"><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="2160"><span>2160p (4K) <small>@Localizer["Player_NotInDemo"]</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="1080"><span>1080p <small>@Localizer["Player_NotInDemo"]</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="720"><span>720p <small>@Localizer["Player_NotInDemo"]</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="480"><span>480p <small>@Localizer["Player_NotInDemo"]</small></span></button><button class="player-menu__option" type="button" role="menuitemradio" aria-checked="false" disabled="" data-quality-unavailable="360"><span>360p <small>@Localizer["Player_NotInDemo"]</small></span></button></div>
+                <p class="player-menu__note" id="menuQualityNote">@Localizer["Player_QualityNote"]</p>
             </div>
         </div>
-        <!-- MoviePlayerControlsPartial END -->
     </div>
 </div>
-<!-- MoviePlayerPartial END -->
-<!-- MovieTrailerModalPartial START -->
 <div class="modal fade cv-modal" id="trailerModal" tabindex="-1" aria-labelledby="trailerTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content">
             <div class="trailer-head">
                 <div>
-                    <h2 id="trailerTitle">Trailer</h2>
+                    <h2 id="trailerTitle">@Localizer["Trailer_Title"]</h2>
                     <small id="trailerSubtitle"></small>
                 </div>
-                <button type="button" class="round-btn" data-bs-dismiss="modal" aria-label="Close trailer"><i class="bi bi-x-lg"></i></button>
+                <button type="button" class="round-btn" data-bs-dismiss="modal" aria-label="@Localizer["Trailer_Close"]"><i class="bi bi-x-lg"></i></button>
             </div>
             <div class="trailer-stage">
                 <div class="trailer-frame" id="trailerFrame"></div>
                 <div class="preview-fallback" id="trailerFallback" hidden="">
                     <div>
                         <i class="bi bi-film"></i>
-                        <h3>Watch on YouTube</h3>
-                        <p id="trailerFallbackText">This video can't be embedded here. Open it on YouTube instead.</p>
-                        <a class="btn-cv btn-cv--primary btn-cv--sm" id="trailerFallbackLink" href="#" target="_blank" rel="noopener"><i class="bi bi-youtube"></i>Watch Official Trailer</a>
+                        <h3>@Localizer["Trailer_YouTube"]</h3>
+                        <p id="trailerFallbackText">@Localizer["Trailer_Fallback"]</p>
+                        <a class="btn-cv btn-cv--primary btn-cv--sm" id="trailerFallbackLink" href="#" target="_blank" rel="noopener"><i class="bi bi-youtube"></i>@Localizer["Trailer_Official"]</a>
                     </div>
                 </div>
             </div>
             <div class="trailer-foot">
-                <span><i class="bi bi-shield-check me-1"></i>Official studio trailer embed · Does not affect your watch history</span>
-                <a id="trailerExternal" href="#" target="_blank" rel="noopener">Trailer won't play? Open on YouTube <i class="bi bi-box-arrow-up-right"></i></a>
+                <span><i class="bi bi-shield-check me-1"></i>@Localizer["Trailer_Note"]</span>
+                <a id="trailerExternal" href="#" target="_blank" rel="noopener">@Localizer["Trailer_WontPlay"] <i class="bi bi-box-arrow-up-right"></i></a>
             </div>
         </div>
     </div>
 </div>
 
-<!-- MovieTrailerModalPartial END -->
-<!-- Full cast modal -->
 <div class="modal fade cv-modal form-modal" id="fullCastModal" tabindex="-1" aria-labelledby="fullCastTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title fs-5" id="fullCastTitle">Full Cast · Interstellar</h2>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h2 class="modal-title fs-5" id="fullCastTitle">@Localizer["Cast_FullTitle", "Interstellar"]</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="@Localizer["Common_Close"]"></button>
             </div>
             <div class="modal-body">
                 <div class="full-cast-grid" id="fullCastGrid">
                     <article class="cast-card" data-cast-id="matthew-mcconaughey">
                         <div class="cast-card__portrait" style="--hue: 76;">
                             <span class="cast-card__initials" aria-hidden="true">MM</span>
-                            <img loading="lazy" src="https://image.tmdb.org/t/p/w342/lCySuYjhXix3FzQdS4oceDDrXKI.jpg" alt="Matthew McConaughey portrait">
+                            <img loading="lazy" src="https://image.tmdb.org/t/p/w342/lCySuYjhXix3FzQdS4oceDDrXKI.jpg" alt="@Localizer["Cast_Portrait", "Matthew McConaughey"]">
                         </div>
                         <h3 class="cast-card__name">Matthew McConaughey</h3>
                         <p class="cast-card__role">Cooper</p>
                     </article><article class="cast-card" data-cast-id="anne-hathaway">
                     <div class="cast-card__portrait" style="--hue: 288;">
                         <span class="cast-card__initials" aria-hidden="true">AH</span>
-                        <img loading="lazy" src="https://image.tmdb.org/t/p/w342/s6tflSD20MGz04ZR2R1lZvhmC4Y.jpg" alt="Anne Hathaway portrait">
+                        <img loading="lazy" src="https://image.tmdb.org/t/p/w342/s6tflSD20MGz04ZR2R1lZvhmC4Y.jpg" alt="@Localizer["Cast_Portrait", "Anne Hathaway"]">
                     </div>
                     <h3 class="cast-card__name">Anne Hathaway</h3>
                     <p class="cast-card__role">Amelia Brand</p>
                 </article><article class="cast-card" data-cast-id="jessica-chastain">
                 <div class="cast-card__portrait" style="--hue: 236;">
                     <span class="cast-card__initials" aria-hidden="true">JC</span>
-                    <img loading="lazy" src="https://image.tmdb.org/t/p/w342/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg" alt="Jessica Chastain portrait">
+                    <img loading="lazy" src="https://image.tmdb.org/t/p/w342/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg" alt="@Localizer["Cast_Portrait", "Jessica Chastain"]">
                 </div>
                 <h3 class="cast-card__name">Jessica Chastain</h3>
                 <p class="cast-card__role">Murph</p>
             </article><article class="cast-card" data-cast-id="michael-caine">
             <div class="cast-card__portrait" style="--hue: 130;">
                 <span class="cast-card__initials" aria-hidden="true">MC</span>
-                <img loading="lazy" src="https://image.tmdb.org/t/p/w342/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg" alt="Michael Caine portrait">
+                <img loading="lazy" src="https://image.tmdb.org/t/p/w342/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg" alt="@Localizer["Cast_Portrait", "Michael Caine"]">
             </div>
             <h3 class="cast-card__name">Michael Caine</h3>
             <p class="cast-card__role">Professor Brand</p>
         </article><article class="cast-card" data-cast-id="mackenzie-foy">
         <div class="cast-card__portrait" style="--hue: 210;">
             <span class="cast-card__initials" aria-hidden="true">MF</span>
-            <img loading="lazy" src="https://image.tmdb.org/t/p/w342/5NAoZq1aBA9ZwrGkkmjYaXmCN7S.jpg" alt="Mackenzie Foy portrait">
+            <img loading="lazy" src="https://image.tmdb.org/t/p/w342/5NAoZq1aBA9ZwrGkkmjYaXmCN7S.jpg" alt="@Localizer["Cast_Portrait", "Mackenzie Foy"]">
         </div>
         <h3 class="cast-card__name">Mackenzie Foy</h3>
         <p class="cast-card__role">Young Murph</p>
     </article><article class="cast-card" data-cast-id="casey-affleck">
     <div class="cast-card__portrait" style="--hue: 324;">
         <span class="cast-card__initials" aria-hidden="true">CA</span>
-        <img loading="lazy" src="https://image.tmdb.org/t/p/w342/k5UXdPwFvMs1n0Usxq7JeXUQbTG.jpg" alt="Casey Affleck portrait">
+        <img loading="lazy" src="https://image.tmdb.org/t/p/w342/k5UXdPwFvMs1n0Usxq7JeXUQbTG.jpg" alt="@Localizer["Cast_Portrait", "Casey Affleck"]">
     </div>
     <h3 class="cast-card__name">Casey Affleck</h3>
     <p class="cast-card__role">Tom</p>
 </article><article class="cast-card" data-cast-id="matt-damon">
 <div class="cast-card__portrait" style="--hue: 250;">
     <span class="cast-card__initials" aria-hidden="true">MD</span>
-    <img loading="lazy" src="https://image.tmdb.org/t/p/w342/At3JgvaNeEN4Z4ESKlhhes85Xo3.jpg" alt="Matt Damon portrait">
+    <img loading="lazy" src="https://image.tmdb.org/t/p/w342/At3JgvaNeEN4Z4ESKlhhes85Xo3.jpg" alt="@Localizer["Cast_Portrait", "Matt Damon"]">
 </div>
 <h3 class="cast-card__name">Matt Damon</h3>
 <p class="cast-card__role">Dr. Mann</p>
 </article><article class="cast-card" data-cast-id="john-lithgow">
 <div class="cast-card__portrait" style="--hue: 152;">
     <span class="cast-card__initials" aria-hidden="true">JL</span>
-    <img loading="lazy" src="https://image.tmdb.org/t/p/w342/fMbMRcG4oTPj7YAoG8RfuFE3YMZ.jpg" alt="John Lithgow portrait">
+    <img loading="lazy" src="https://image.tmdb.org/t/p/w342/fMbMRcG4oTPj7YAoG8RfuFE3YMZ.jpg" alt="@Localizer["Cast_Portrait", "John Lithgow"]">
 </div>
 <h3 class="cast-card__name">John Lithgow</h3>
 <p class="cast-card__role">Donald</p>
 </article><article class="cast-card" data-cast-id="wes-bentley">
 <div class="cast-card__portrait" style="--hue: 45;">
     <span class="cast-card__initials" aria-hidden="true">WB</span>
-    <img loading="lazy" alt="Wes Bentley portrait" hidden="">
+    <img loading="lazy" alt="@Localizer["Cast_Portrait", "Wes Bentley"]" hidden="">
 </div>
 <h3 class="cast-card__name">Wes Bentley</h3>
 <p class="cast-card__role">Doyle</p>
 </article><article class="cast-card" data-cast-id="david-gyasi">
 <div class="cast-card__portrait" style="--hue: 226;">
     <span class="cast-card__initials" aria-hidden="true">DG</span>
-    <img loading="lazy" alt="David Gyasi portrait" hidden="">
+    <img loading="lazy" alt="@Localizer["Cast_Portrait", "David Gyasi"]" hidden="">
 </div>
 <h3 class="cast-card__name">David Gyasi</h3>
 <p class="cast-card__role">Romilly</p>
 </article><article class="cast-card" data-cast-id="ellen-burstyn">
 <div class="cast-card__portrait" style="--hue: 124;">
     <span class="cast-card__initials" aria-hidden="true">EB</span>
-    <img loading="lazy" alt="Ellen Burstyn portrait" hidden="">
+    <img loading="lazy" alt="@Localizer["Cast_Portrait", "Ellen Burstyn"]" hidden="">
 </div>
 <h3 class="cast-card__name">Ellen Burstyn</h3>
 <p class="cast-card__role">Old Murph</p>
 </article><article class="cast-card" data-cast-id="timothee-chalamet">
 <div class="cast-card__portrait" style="--hue: 181;">
     <span class="cast-card__initials" aria-hidden="true">TC</span>
-    <img loading="lazy" alt="Timothée Chalamet portrait" hidden="">
+    <img loading="lazy" alt="@Localizer["Cast_Portrait", "Timothée Chalamet"]" hidden="">
 </div>
 <h3 class="cast-card__name">Timothée Chalamet</h3>
 <p class="cast-card__role">Young Tom</p>
 </article><article class="cast-card" data-cast-id="topher-grace">
 <div class="cast-card__portrait" style="--hue: 127;">
     <span class="cast-card__initials" aria-hidden="true">TG</span>
-    <img loading="lazy" alt="Topher Grace portrait" hidden="">
+    <img loading="lazy" alt="@Localizer["Cast_Portrait", "Topher Grace"]" hidden="">
 </div>
 <h3 class="cast-card__name">Topher Grace</h3>
 <p class="cast-card__role">Getty</p>
 </article><article class="cast-card" data-cast-id="bill-irwin">
 <div class="cast-card__portrait" style="--hue: 257;">
     <span class="cast-card__initials" aria-hidden="true">BI</span>
-    <img loading="lazy" alt="Bill Irwin portrait" hidden="">
+    <img loading="lazy" alt="@Localizer["Cast_Portrait", "Bill Irwin"]" hidden="">
 </div>
 <h3 class="cast-card__name">Bill Irwin</h3>
-<p class="cast-card__role">TARS (voice)</p>
+<p class="cast-card__role">TARS @Localizer["Cast_Voice"]</p>
 </article>
 </div>
 </div>
 </div>
 </div>
 </div>
-<!-- ReviewFormPartial START -->
 @{
     var movieSlug = ViewContext.RouteData.Values["slug"]?.ToString() ?? "";
     var reviewReturnUrl =
@@ -283,7 +273,7 @@
 
                 <div>
                     <h2 class="modal-title fs-5" id="reviewModalTitle">
-                        Write a Review
+                        @Localizer["Ratings_Write"]
                     </h2>
 
                     <small class="text-secondary" id="reviewModalMovie"></small>
@@ -292,18 +282,17 @@
                 <button type="button"
                         class="btn-close btn-close-white"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="@Localizer["Common_Close"]">
                 </button>
 
             </div>
 
             <div class="modal-body">
 
-                <!-- RATING -->
                 <div class="mb-4">
 
                     <span class="cv-label" id="reviewRatingLabel">
-                        Your rating <small>(1–10)</small>
+                        @Localizer["Review_YourRating"] <small>(1–10)</small>
                     </span>
 
                     <div class="rating-picker"
@@ -316,7 +305,7 @@
                             <button type="button"
                                     role="radio"
                                     data-value="@score"
-                                    aria-label="@score out of 10"
+                                    aria-label="@Localizer["Review_OutOfTen", score]"
                                     aria-checked="false">
 
                                 @score
@@ -333,16 +322,15 @@
 
                     <div class="field-error" id="reviewRatingError">
                         <i class="bi bi-exclamation-circle"></i>
-                        Please choose a rating between 1 and 10.
+                        @Localizer["Review_ChooseRating"]
                     </div>
 
                 </div>
 
-                <!-- REVIEW TITLE -->
                 <div class="mb-4">
 
                     <label class="cv-label" for="reviewTitle">
-                        Review title
+                        @Localizer["Review_TitleLabel"]
                     </label>
 
                     <input class="cv-input"
@@ -352,20 +340,19 @@
                            minlength="5"
                            maxlength="100"
                            required
-                           placeholder="Sum up your thoughts in one line">
+                           placeholder="@Localizer["Review_TitlePlaceholder"]">
 
                     <div class="field-error" id="reviewTitleError">
                         <i class="bi bi-exclamation-circle"></i>
-                        A review title is required (5–100 characters).
+                        @Localizer["Review_TitleError"]
                     </div>
 
                 </div>
 
-                <!-- REVIEW COMMENT -->
                 <div class="mb-4">
 
                     <label class="cv-label" for="reviewContent">
-                        Your review
+                        @Localizer["Review_YourReview"]
                     </label>
 
                     <textarea class="cv-textarea"
@@ -374,21 +361,20 @@
                               minlength="20"
                               maxlength="2000"
                               required
-                              placeholder="What worked for you? What didn't?"></textarea>
+                              placeholder="@Localizer["Review_TextPlaceholder"]"></textarea>
 
                     <div class="field-help">
-                        <span>Minimum 20 characters</span>
+                        <span>@Localizer["Review_Minimum"]</span>
                         <span id="reviewCharCount">0 / 2000</span>
                     </div>
 
                     <div class="field-error" id="reviewContentError">
                         <i class="bi bi-exclamation-circle"></i>
-                        Your review must contain at least 20 characters.
+                        @Localizer["Review_TextError"]
                     </div>
 
                 </div>
 
-                <!-- SPOILER -->
                 <label class="cv-switch">
 
                     <input type="checkbox"
@@ -396,7 +382,7 @@
                            name="ReviewContainsSpoiler"
                            value="true">
 
-                    <span>This review contains spoilers</span>
+                    <span>@Localizer["Review_HasSpoiler"]</span>
 
                 </label>
 
@@ -408,7 +394,7 @@
                         class="btn-cv btn-cv--glass btn-cv--sm"
                         data-bs-dismiss="modal">
 
-                    Cancel
+                    @Localizer["Common_Cancel"]
 
                 </button>
 
@@ -418,7 +404,7 @@
                         disabled>
 
                     <i class="bi bi-send"></i>
-                    <span>Submit Review</span>
+                    <span>@Localizer["Review_Submit"]</span>
 
                 </button>
 
@@ -428,77 +414,69 @@
 
     </div>
 </div>
-<!-- ReviewFormPartial END -->
-<!-- Share fallback modal -->
 <div class="modal fade cv-modal form-modal" id="shareModal" tabindex="-1" aria-labelledby="shareModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title fs-5" id="shareModalTitle">Share this movie</h2>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h2 class="modal-title fs-5" id="shareModalTitle">@Localizer["ShareMovie"]</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="@Localizer["Common_Close"]"></button>
             </div>
             <div class="modal-body">
-                <label class="cv-label" for="shareUrl">Movie link</label>
+                <label class="cv-label" for="shareUrl">@Localizer["Share_Link"]</label>
                 <input class="cv-input" type="text" id="shareUrl" readonly="">
-                <p class="demo-note mt-2 mb-0"><i class="bi bi-info-circle"></i>Your browser blocked automatic copying. Select the link and copy it manually.</p>
+                <p class="demo-note mt-2 mb-0"><i class="bi bi-info-circle"></i>@Localizer["Share_Blocked"]</p>
             </div>
         </div>
     </div>
 </div>
-<!-- MovieImageLightboxPartial START -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image gallery" hidden="">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="@Localizer["Lightbox_Title"]" hidden="">
     <div class="lightbox__top">
         <span class="lightbox__counter" aria-live="polite"><strong id="lightboxIndex">1</strong> / <span id="lightboxTotal">1</span></span>
-        <button class="round-btn" type="button" id="lightboxClose" aria-label="Close gallery"><i class="bi bi-x-lg"></i></button>
+        <button class="round-btn" type="button" id="lightboxClose" aria-label="@Localizer["Lightbox_Close"]"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="lightbox__stage">
-        <button class="round-btn lightbox__nav lightbox__nav--prev" type="button" id="lightboxPrev" aria-label="Previous image"><i class="bi bi-chevron-left"></i></button>
+        <button class="round-btn lightbox__nav lightbox__nav--prev" type="button" id="lightboxPrev" aria-label="@Localizer["Lightbox_Prev"]"><i class="bi bi-chevron-left"></i></button>
         <img id="lightboxImage" src="" alt="">
-        <button class="round-btn lightbox__nav lightbox__nav--next" type="button" id="lightboxNext" aria-label="Next image"><i class="bi bi-chevron-right"></i></button>
+        <button class="round-btn lightbox__nav lightbox__nav--next" type="button" id="lightboxNext" aria-label="@Localizer["Lightbox_Next"]"><i class="bi bi-chevron-right"></i></button>
     </div>
     <p class="lightbox__caption" id="lightboxCaption"></p>
 </div>
-<!-- MovieImageLightboxPartial END -->
-<!-- ===== Shared UI: My List Offcanvas (same as index.html) ===== -->
 <div class="offcanvas offcanvas-end cv-offcanvas" tabindex="-1" id="myListPanel" aria-labelledby="myListTitle">
     <div class="offcanvas-header">
-        <h2 class="offcanvas-title fs-5" id="myListTitle"><i class="bi bi-bookmark-heart me-2 text-danger"></i>My Library</h2>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <h2 class="offcanvas-title fs-5" id="myListTitle"><i class="bi bi-bookmark-heart me-2 text-danger"></i>@Localizer["Library_Title"]</h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="@Localizer["Common_Close"]"></button>
     </div>
     <div class="offcanvas-body">
         <div class="cv-tabs" role="tablist">
-            <button class="cv-tab is-active" type="button" role="tab" aria-selected="true" data-list-tab="watchlist">My List</button>
-            <button class="cv-tab" type="button" role="tab" aria-selected="false" data-list-tab="favorites">Favorites</button>
+            <button class="cv-tab is-active" type="button" role="tab" aria-selected="true" data-list-tab="watchlist">@Localizer["MyList"]</button>
+            <button class="cv-tab" type="button" role="tab" aria-selected="false" data-list-tab="favorites">@Localizer["Library_Favorites"]</button>
         </div>
         <div id="myListItems">
             <div class="list-empty">
                 <i class="bi bi-bookmark-plus"></i>
-                <p class="mb-1 text-white fw-semibold">Your list is empty</p>
-                <small>Tap the + icon on any title to save it here.</small>
+                <p class="mb-1 text-white fw-semibold">@Localizer["Library_Empty"]</p>
+                <small>@Localizer["Library_EmptyHint"]</small>
             </div>
         </div>
     </div>
 </div>
-<!-- ===== Shared UI: Toasts & Back to top ===== -->
 <div class="cv-toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
-<button class="back-to-top" type="button" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
-<!-- ===== Reusable templates (become Razor partials) ===== -->
+<button class="back-to-top" type="button" id="backToTop" aria-label="@Localizer["Common_BackToTop"]"><i class="bi bi-arrow-up"></i></button>
 <template id="movieCardTemplate">
-    <!-- MovieCardPartial START -->
     <article class="poster-card movie-card" data-content-type="movie" data-bind="movieId:id;genre:primaryGenre">
         <div class="poster-card__media" data-bind="fallbackTitle:title">
             <img loading="lazy" decoding="async" data-bind="src:posterUrl;alt:posterAlt">
             <a class="poster-card__link" data-bind="href:detailUrl;aria-label:detailLabel"></a>
             <div class="poster-card__badges">
                 <span class="cv-badge cv-badge--quality" data-bind="text:qualityShort"></span>
-                <span class="cv-badge cv-badge--trend" data-bind="hidden:hideTrending"><i class="bi bi-fire"></i>Trending</span>
+                <span class="cv-badge cv-badge--trend" data-bind="hidden:hideTrending"><i class="bi bi-fire"></i>@Localizer["Trending"]</span>
             </div>
             <button class="poster-card__fav js-favorite" type="button" data-bind="movieId:id;aria-label:favoriteLabel"><i class="bi bi-heart"></i></button>
             <div class="movie-card__overlay">
                 <a class="movie-card__play" data-bind="href:watchUrl;aria-label:playLabel"><i class="bi bi-play-fill"></i></a>
                 <div class="movie-card__actions">
-                    <a class="btn-cv btn-cv--primary btn-cv--xs" data-bind="href:watchUrl"><i class="bi bi-play-fill"></i>Watch</a>
-                    <a class="btn-cv btn-cv--glass btn-cv--xs" data-bind="href:detailUrl;aria-label:moreInfoLabel">More Info</a>
+                    <a class="btn-cv btn-cv--primary btn-cv--xs" data-bind="href:watchUrl"><i class="bi bi-play-fill"></i>@Localizer["Related_Watch"]</a>
+                    <a class="btn-cv btn-cv--glass btn-cv--xs" data-bind="href:detailUrl;aria-label:moreInfoLabel">@Localizer["MoreInfo"]</a>
                     <button class="icon-btn js-watchlist" type="button" data-bind="movieId:id;aria-label:listLabel"><i class="bi bi-plus-lg"></i></button>
                 </div>
             </div>
@@ -513,10 +491,8 @@
             </div>
         </div>
     </article>
-    <!-- MovieCardPartial END -->
 </template>
 <template id="castCardTemplate">
-    <!-- CastMemberCardPartial START -->
     <article class="cast-card" data-bind="castId:id">
         <div class="cast-card__portrait" data-bind="hue:hue">
             <span class="cast-card__initials" data-bind="text:initials" aria-hidden="true"></span>
@@ -525,31 +501,28 @@
         <h3 class="cast-card__name" data-bind="text:name"></h3>
         <p class="cast-card__role" data-bind="text:character"></p>
     </article>
-    <!-- CastMemberCardPartial END -->
 </template>
 <template id="reviewCardTemplate">
-    <!-- ReviewCardPartial START -->
     <article class="review-card" data-bind="reviewId:id">
         <header class="review-card__head">
             <span class="review-avatar" data-bind="text:initials;hue:hue" aria-hidden="true"></span>
             <div>
-                <p class="review-card__author"><span data-bind="text:author"></span><span class="own-badge" data-bind="hidden:notOwn">You</span></p>
+                <p class="review-card__author"><span data-bind="text:author"></span><span class="own-badge" data-bind="hidden:notOwn">@Localizer["Ratings_You"]</span></p>
                 <time class="review-card__date" data-bind="text:dateLabel;datetime:date"></time>
             </div>
             <span class="review-score" data-bind="aria-label:ratingAria"><i class="bi bi-star-fill"></i><span data-bind="text:rating"></span><small>/10</small></span>
         </header>
-        <h3 class="review-card__title"><span data-bind="text:title"></span><span class="spoiler-badge" data-bind="hidden:noSpoiler"><i class="bi bi-exclamation-triangle"></i> Spoiler</span></h3>
+        <h3 class="review-card__title"><span data-bind="text:title"></span><span class="spoiler-badge" data-bind="hidden:noSpoiler"><i class="bi bi-exclamation-triangle"></i> @Localizer["Ratings_Spoiler"]</span></h3>
         <div class="review-card__body" data-bind="spoiler:spoilerHidden">
             <p class="review-card__text" data-bind="text:text"></p>
-            <div class="reveal-spoiler"><button class="btn-cv btn-cv--glass btn-cv--xs" type="button" data-review-action="reveal"><i class="bi bi-eye"></i>Reveal Spoiler</button></div>
+            <div class="reveal-spoiler"><button class="btn-cv btn-cv--glass btn-cv--xs" type="button" data-review-action="reveal"><i class="bi bi-eye"></i>@Localizer["Ratings_RevealSpoiler"]</button></div>
         </div>
         <footer class="review-card__foot">
-            <button class="helpful-btn" type="button" data-review-action="helpful"><i class="bi bi-hand-thumbs-up"></i><span>Helpful</span> · <span data-bind="text:helpful"></span></button>
+            <button class="helpful-btn" type="button" data-review-action="helpful"><i class="bi bi-hand-thumbs-up"></i><span>@Localizer["Review_Helpful"]</span> · <span data-bind="text:helpful"></span></button>
             <div class="review-own-actions" data-bind="hidden:notOwn">
-                <button type="button" data-review-action="edit"><i class="bi bi-pencil"></i>Edit</button>
-                <button type="button" data-review-action="delete"><i class="bi bi-trash3"></i>Delete</button>
+                <button type="button" data-review-action="edit"><i class="bi bi-pencil"></i>@Localizer["Common_Edit"]</button>
+                <button type="button" data-review-action="delete"><i class="bi bi-trash3"></i>@Localizer["Common_Delete"]</button>
             </div>
         </footer>
     </article>
-    <!-- ReviewCardPartial END -->
 </template>

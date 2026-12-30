@@ -6,7 +6,6 @@
 @{
     var movie = Model.Movie!;
 
-    // Yalnızca güvenli URL'leri kabul et.
     string? GetSafeMediaUrl(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))
@@ -14,11 +13,9 @@
 
         value = value.Trim();
 
-        // Uygulama içindeki yerel URL
         if (Url.IsLocalUrl(value))
             return Url.Content(value);
 
-        // HTTP / HTTPS dışındaki protokolleri kabul etme.
         if (Uri.TryCreate(value, UriKind.Absolute, out var uri) &&
             (uri.Scheme == Uri.UriSchemeHttp ||
              uri.Scheme == Uri.UriSchemeHttps))
@@ -47,7 +44,6 @@
         : string.Empty;
 }
 
-<!-- MovieMediaGalleryViewComponent START -->
 <section class="detail-section"
          id="media"
          data-tab-section="media"
@@ -100,7 +96,6 @@
 
                 <div class="content-row__track" id="mediaTrack">
 
-                    @* TRAILER *@
                     @if (trailerUrl != null)
                     {
                         <a class="media-card"
@@ -145,7 +140,6 @@
                         </a>
                     }
 
-                    @* MOVIE VIDEO *@
                     @if (videoUrl != null)
                     {
                         <a class="media-card"
@@ -205,4 +199,3 @@
     </div>
 
 </section>
-<!-- MovieMediaGalleryViewComponent END -->

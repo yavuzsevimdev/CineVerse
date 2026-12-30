@@ -94,7 +94,6 @@ namespace CineVerse.BusinessLayer.Concrete
             }
             """u8.ToArray());
 
-            // 4. AI talimatları.
             const string instructions = """
                 You are CineVerse, an intelligent movie recommendation assistant.
 

@@ -2,8 +2,6 @@
 
 @inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
 
-<!-- MovieGenreNavigationViewComponent START -->
-
 <nav class="genre-nav"
      id="genre-nav"
      aria-label="@Localizer["QuickGenreNavigation"]">
@@ -12,7 +10,6 @@
 
         <ul class="genre-nav__track" id="genreNavTrack">
 
-            <!-- All Movies -->
             <li>
                 <a asp-controller="Movies"
                    asp-action="Index"
@@ -25,7 +22,6 @@
                 </a>
             </li>
 
-            <!-- Dynamic Genres -->
             @foreach (var genre in Model.Genres)
             {
                 var isActive = Model.SelectedGenreId == genre.GenreId;
@@ -51,4 +47,3 @@
     </div>
 </nav>
 
-<!-- MovieGenreNavigationViewComponent END -->

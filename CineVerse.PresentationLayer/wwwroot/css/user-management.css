@@ -1,5 +1,4 @@
-﻿/* CineVerse Admin – Kullanıcı Yönetimi */
-
+﻿
 .stats-grid.user-stats {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
@@ -51,7 +50,6 @@
         color: var(--ad-accent);
     }
 
-/* Admin kartları */
 .admin-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
@@ -110,7 +108,6 @@
     gap: .5rem;
 }
 
-/* Avatar ve işlemler */
 .user-cell-box {
     display: flex;
     align-items: center;

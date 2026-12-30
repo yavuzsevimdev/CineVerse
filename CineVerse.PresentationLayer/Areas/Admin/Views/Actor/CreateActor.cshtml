@@ -2,7 +2,7 @@
 @model CineVerse.EntityLayer.Entities.Actor
 @{
     Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
-    ViewData["Title"] = "Yeni Oyuncu Ekle";
+    ViewData["Title"] = Localizer["Admin_Actor_AddNew"].Value;
 }
 
 <style>
@@ -111,7 +111,6 @@
             height: 42px;
         }
 
-    /* Canlı önizleme: ActorList kartının aynısı */
     .preview-label {
         display: flex;
         align-items: center;
@@ -291,13 +290,13 @@
 <main class="admin-content" id="adminContent">
     <header class="page-header">
         <div>
-            <span class="page-header__eyebrow"><i class="bi bi-person-video2"></i> İçerik Yönetimi / Oyuncular</span>
-            <h1>Yeni Oyuncu Ekle</h1>
-            <p>Kadroya yeni bir oyuncu ekleyin. Yıldızlı alanlar zorunludur.</p>
+            <span class="page-header__eyebrow"><i class="bi bi-person-video2"></i> @Localizer["Admin_Actor_Breadcrumb"]</span>
+            <h1>@Localizer["Admin_Actor_AddNew"]</h1>
+            <p>@Localizer["Admin_Actor_CreateDescription"]</p>
         </div>
         <div class="page-header__actions">
             <a class="ad-btn" asp-area="Admin" asp-controller="Actor" asp-action="ActorList">
-                <i class="bi bi-arrow-left"></i> Oyunculara Dön
+                <i class="bi bi-arrow-left"></i> @Localizer["Admin_Actor_Back"]
             </a>
         </div>
     </header>
@@ -312,24 +311,24 @@
                     <div class="create-card__head">
                         <span class="create-card__icon tone-accent"><i class="bi bi-person-badge"></i></span>
                         <div>
-                            <h2 class="create-card__title">Kimlik Bilgileri</h2>
-                            <p class="create-card__desc">Ad, uyruk ve doğum bilgileri</p>
+                            <h2 class="create-card__title">@Localizer["Admin_Actor_Identity"]</h2>
+                            <p class="create-card__desc">@Localizer["Admin_Actor_IdentityHint"]</p>
                         </div>
                     </div>
                     <div class="form-grid">
                         <div>
-                            <label class="form-label-ad" asp-for="ActorName"><span>Ad <span class="req">*</span></span></label>
-                            <input class="ad-input" asp-for="ActorName" maxlength="100" placeholder="ör. Amy" required autocomplete="off" />
+                            <label class="form-label-ad" asp-for="ActorName"><span>@Localizer["Admin_Actor_FirstName"] <span class="req">*</span></span></label>
+                            <input class="ad-input" asp-for="ActorName" maxlength="100" placeholder="@Localizer["Admin_Actor_FirstNamePlaceholder"]" required autocomplete="off" />
                             <span asp-validation-for="ActorName" class="validation-text"></span>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="ActorSurname"><span>Soyad</span><small>Tek isimliler için boş</small></label>
-                            <input class="ad-input" asp-for="ActorSurname" maxlength="100" placeholder="ör. Adams" autocomplete="off" />
+                            <label class="form-label-ad" asp-for="ActorSurname"><span>@Localizer["Admin_Actor_LastName"]</span><small>@Localizer["Admin_Actor_LastNameHint"]</small></label>
+                            <input class="ad-input" asp-for="ActorSurname" maxlength="100" placeholder="@Localizer["Admin_Actor_LastNamePlaceholder"]" autocomplete="off" />
                             <span asp-validation-for="ActorSurname" class="validation-text"></span>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="ActorNationality"><span>Uyruk</span></label>
-                            <input class="ad-input" asp-for="ActorNationality" list="nationalityOptions" maxlength="60" placeholder="ör. Amerikalı" autocomplete="off" />
+                            <label class="form-label-ad" asp-for="ActorNationality"><span>@Localizer["Admin_Actor_Nationality"]</span></label>
+                            <input class="ad-input" asp-for="ActorNationality" list="nationalityOptions" maxlength="60" placeholder="@Localizer["Admin_Actor_NationalityPlaceholder"]" autocomplete="off" />
                             <datalist id="nationalityOptions">
                                 <option value="Amerikalı"></option>
                                 <option value="İngiliz"></option>
@@ -345,14 +344,14 @@
                             <span asp-validation-for="ActorNationality" class="validation-text"></span>
                         </div>
                         <div>
-                            <label class="form-label-ad" asp-for="ActorBirthDate"><span>Doğum Tarihi</span></label>
+                            <label class="form-label-ad" asp-for="ActorBirthDate"><span>@Localizer["Admin_Actor_BirthDateField"]</span></label>
                             <input class="ad-input" asp-for="ActorBirthDate" type="date" asp-format="{0:yyyy-MM-dd}"
                                    min="1850-01-01" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
                             <span asp-validation-for="ActorBirthDate" class="validation-text"></span>
                         </div>
                         <div class="span-2">
-                            <label class="form-label-ad" asp-for="ActorBirthPlace"><span>Doğum Yeri</span></label>
-                            <input class="ad-input" asp-for="ActorBirthPlace" maxlength="150" placeholder="ör. Vicenza, İtalya" autocomplete="off" />
+                            <label class="form-label-ad" asp-for="ActorBirthPlace"><span>@Localizer["Admin_Actor_BirthPlaceField"]</span></label>
+                            <input class="ad-input" asp-for="ActorBirthPlace" maxlength="150" placeholder="@Localizer["Admin_Actor_BirthPlacePlaceholder"]" autocomplete="off" />
                             <span asp-validation-for="ActorBirthPlace" class="validation-text"></span>
                         </div>
                     </div>
@@ -362,34 +361,34 @@
                     <div class="create-card__head">
                         <span class="create-card__icon tone-info"><i class="bi bi-image"></i></span>
                         <div>
-                            <h2 class="create-card__title">Profil Fotoğrafı</h2>
-                            <p class="create-card__desc">Dikey portre fotoğraf en iyi sonucu verir</p>
+                            <h2 class="create-card__title">@Localizer["Admin_Actor_Photo"]</h2>
+                            <p class="create-card__desc">@Localizer["Admin_Actor_PhotoHint"]</p>
                         </div>
                     </div>
-                    <label class="form-label-ad" asp-for="ActorImageUrl"><span>Fotoğraf URL</span></label>
-                    <input class="ad-input" asp-for="ActorImageUrl" type="text" inputmode="url" placeholder="https://…/portre.jpg" autocomplete="off" spellcheck="false" />
+                    <label class="form-label-ad" asp-for="ActorImageUrl"><span>@Localizer["Admin_Actor_PhotoUrl"]</span></label>
+                    <input class="ad-input" asp-for="ActorImageUrl" type="text" inputmode="url" placeholder="@Localizer["Admin_Actor_PhotoUrlPlaceholder"]" autocomplete="off" spellcheck="false" />
                     <span asp-validation-for="ActorImageUrl" class="validation-text"></span>
-                    <span class="validation-text" id="imageError" role="alert" hidden>Fotoğraf yüklenemedi. Bağlantının doğrudan bir görsele gittiğini kontrol edin.</span>
+                    <span class="validation-text" id="imageError" role="alert" hidden>@Localizer["Admin_Actor_PhotoError"]</span>
                 </section>
 
                 <section class="ad-card create-card">
                     <div class="create-card__head">
                         <span class="create-card__icon tone-success"><i class="bi bi-card-text"></i></span>
                         <div>
-                            <h2 class="create-card__title">Biyografi</h2>
-                            <p class="create-card__desc">Oyuncunun kısa yaşam ve kariyer özeti</p>
+                            <h2 class="create-card__title">@Localizer["Admin_Actor_Biography"]</h2>
+                            <p class="create-card__desc">@Localizer["Admin_Actor_BiographyHint"]</p>
                         </div>
                     </div>
                     <label class="form-label-ad" asp-for="ActorBiography">
-                        <span>Biyografi</span><small><span id="bioCount">0</span> / 2000</small>
+                        <span>@Localizer["Admin_Actor_Biography"]</span><small><span id="bioCount">0</span> / 2000</small>
                     </label>
-                    <textarea class="ad-textarea" asp-for="ActorBiography" maxlength="2000" placeholder="Oyuncu hakkında…"></textarea>
+                    <textarea class="ad-textarea" asp-for="ActorBiography" maxlength="2000" placeholder="@Localizer["Admin_Actor_BiographyPlaceholder"]"></textarea>
                     <span asp-validation-for="ActorBiography" class="validation-text"></span>
                 </section>
             </div>
 
             <aside class="create-aside">
-                <span class="preview-label"><i class="bi bi-eye"></i> Canlı Önizleme</span>
+                <span class="preview-label"><i class="bi bi-eye"></i> @Localizer["Admin_LivePreview"]</span>
 
                 <article class="actor-preview" id="actorPreview" aria-live="polite">
                     <div class="actor-preview__media">
@@ -412,13 +411,13 @@
                 </article>
 
                 <label class="ad-switch" for="ActorStatus">
-                    <span class="ad-switch__text"><strong>Aktif</strong><small>Kapalıysa oyuncu sitede görünmez</small></span>
+                    <span class="ad-switch__text"><strong>@Localizer["Common_Active"]</strong><small>@Localizer["Admin_Actor_StatusHint"]</small></span>
                     <span class="form-check form-switch m-0 p-0"><input class="form-check-input" asp-for="ActorStatus" role="switch" /></span>
                 </label>
 
                 <div class="create-actions">
-                    <button type="submit" class="ad-btn ad-btn--primary" id="saveButton"><i class="bi bi-plus-lg"></i> Oyuncuyu Kaydet</button>
-                    <a class="ad-btn" asp-area="Admin" asp-controller="Actor" asp-action="ActorList">Vazgeç</a>
+                    <button type="submit" class="ad-btn ad-btn--primary" id="saveButton"><i class="bi bi-plus-lg"></i> @Localizer["Admin_Actor_Save"]</button>
+                    <a class="ad-btn" asp-area="Admin" asp-controller="Actor" asp-action="ActorList">@Localizer["Common_Cancel"]</a>
                 </div>
             </aside>
         </div>
@@ -445,7 +444,6 @@
             initials.hidden = visible;
         };
 
-        /* Yalnızca adres değiştiğinde yeniden yüklenir */
         function updatePhoto() {
             const url = value('ActorImageUrl').replace(/^~\//, form.dataset.root);
             if (url === currentUrl) return;
@@ -465,32 +463,32 @@
 
         function formatBirthDate(iso) {
             const [year, month, day] = iso.split('-').map(Number);
-            if (!year || year < 1850) return 'Doğum tarihi';
+            if (!year || year < 1850) return @Json.Serialize(Localizer["Actor_PreviewBirthDate"].Value);
             const birth = new Date(year, month - 1, day);
             const today = new Date();
             let age = today.getFullYear() - year;
             if (today < new Date(today.getFullYear(), month - 1, day)) age--;
-            const text = birth.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-            return age >= 0 ? `${text} (${age} yaş)` : text;
+            const text = birth.toLocaleDateString(document.documentElement.lang, { day: 'numeric', month: 'long', year: 'numeric' });
+            return age >= 0 ? @(Json.Serialize(Localizer["Actor_PreviewAge"].Value)).replace('{0}', text).replace('{1}', age) : text;
         }
 
         function update() {
             const name = value('ActorName');
             const surname = value('ActorSurname');
-            setText('previewFirst', name || 'Oyuncu');
-            setText('previewLast', surname || (name ? '' : 'Adı'));
+            setText('previewFirst', name || @Json.Serialize(Localizer["Actor_PreviewFirstName"].Value));
+            setText('previewLast', surname || (name ? '' : @Json.Serialize(Localizer["Actor_PreviewLastName"].Value)));
             setText('previewInitials', [name, surname].filter(Boolean).map((p) => p[0].toLocaleUpperCase('tr-TR')).join('') || '?');
             photo.alt = `${name} ${surname}`.trim();
 
-            setText('previewNationality', value('ActorNationality') || 'Uyruk');
+            setText('previewNationality', value('ActorNationality') || @Json.Serialize(Localizer["Actor_PreviewNationality"].Value));
             setText('previewBirthDate', formatBirthDate(value('ActorBirthDate')));
-            setText('previewBirthPlace', value('ActorBirthPlace') || 'Doğum yeri');
-            setText('previewBio', value('ActorBiography') || 'Biyografi burada görünecek.');
+            setText('previewBirthPlace', value('ActorBirthPlace') || @Json.Serialize(Localizer["Actor_PreviewBirthPlace"].Value));
+            setText('previewBio', value('ActorBiography') || @Json.Serialize(Localizer["Actor_PreviewBio"].Value));
             setText('bioCount', byId('ActorBiography').value.length);
 
             const active = byId('ActorStatus').checked;
             const badge = byId('previewStatus');
-            badge.textContent = active ? 'Aktif' : 'Pasif';
+            badge.textContent = active ? @Json.Serialize(Localizer["Common_Active"].Value) : @Json.Serialize(Localizer["Common_Inactive"].Value);
             badge.classList.toggle('status-badge--active', active);
             badge.classList.toggle('status-badge--inactive', !active);
             byId('actorPreview').classList.toggle('is-passive', !active);
@@ -501,7 +499,6 @@
         form.addEventListener('input', update);
         form.addEventListener('change', update);
 
-        /* Çift tıklamayla aynı oyuncunun iki kez kaydedilmesini engeller */
         form.addEventListener('submit', () => { byId('saveButton').disabled = true; });
         window.addEventListener('pageshow', () => { byId('saveButton').disabled = false; });
 

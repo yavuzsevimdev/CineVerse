@@ -2,17 +2,15 @@
     Layout = null;
 }
 
-
 <!DOCTYPE html>
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name">
 
 @await Component.InvokeAsync("_AdminLayoutStyleComponentPartial")
 
 <body>
-  <a class="visually-hidden-focusable" href="#adminContent">Skip to main content</a>
+  <a class="visually-hidden-focusable" href="#adminContent">@Localizer["SkipToMainContent"]</a>
 
     @await Component.InvokeAsync("_AdminLayoutSidebarComponentPartial")
-
 
   <div class="admin-main" id="adminMain">
 
@@ -20,18 +18,15 @@
 
         @RenderBody()
 
-    <!-- AdminFooterComponent START -->
     <footer class="admin-footer">
-      <span>&copy; 2026 CineVerse. All rights reserved.</span>
-      <nav aria-label="Admin footer">
-        <span>Admin Panel</span>
-        <span class="version-pill">Version 1.0</span>
-        <a href="admin-help.html">Help Center</a>
+      <span>&copy; 2026 CineVerse. @Localizer["Footer_RightsReserved"]</span>
+      <nav aria-label="@Localizer["Admin_FooterNavigation"]">
+        <span>@Localizer["Admin_Title"]</span>
+        <span class="version-pill">@Localizer["Admin_Version"] 1.0</span>
+        <a href="admin-help.html">@Localizer["Admin_HelpCenter"]</a>
       </nav>
     </footer>
-    <!-- AdminFooterComponent END -->
   </div>
-
 
     @await Component.InvokeAsync("_AdminLayoutScriptComponentPartial")
 

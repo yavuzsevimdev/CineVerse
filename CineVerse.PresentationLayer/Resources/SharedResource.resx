@@ -124,10 +124,10 @@
     <value>Aktif filtreler</value>
   </data>
   <data name="AddMovieToFavorites" xml:space="preserve">
-    <value>0 filmini favorilere ekle</value>
+    <value>{0} filmini favorilere ekle</value>
   </data>
   <data name="AddMovieToMyList" xml:space="preserve">
-    <value>0 filmini listeme ekle</value>
+    <value>{0} filmini listeme ekle</value>
   </data>
   <data name="AddToFavorites" xml:space="preserve">
     <value>Favorilere Ekle</value>
@@ -202,7 +202,7 @@
     <value>Yönetim Paneli</value>
   </data>
   <data name="Admin_UnreadNotifications" xml:space="preserve">
-    <value>Bildirimler, okunmamış 0 bildirim</value>
+    <value>Bildirimler, okunmamış {0} bildirim</value>
   </data>
   <data name="Admin_Version" xml:space="preserve">
     <value>Sürüm</value>
@@ -239,9 +239,6 @@
   </data>
   <data name="BrowseByGenre" xml:space="preserve">
     <value>Türlere Göre Keşfet</value>
-  </data>
-  <data name="Bütçe" xml:space="preserve">
-    <value />
   </data>
   <data name="CastAndCrew" xml:space="preserve">
     <value>Oyuncular ve Ekip</value>
@@ -280,7 +277,7 @@
     <value>Ekle</value>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
-    <value>İptal</value>
+    <value>Vazgeç</value>
   </data>
   <data name="Common_Delete" xml:space="preserve">
     <value>Sil</value>
@@ -418,10 +415,10 @@
     <value>Slayt seç</value>
   </data>
   <data name="Home_DurationHoursMinutes" xml:space="preserve">
-    <value>0 sa. 1 dk.</value>
+    <value>{0} sa. {1} dk.</value>
   </data>
   <data name="Home_DurationMinutes" xml:space="preserve">
-    <value>0 dk.</value>
+    <value>{0} dk.</value>
   </data>
   <data name="Home_FeaturedMovie" xml:space="preserve">
     <value>Öne Çıkan Film</value>
@@ -448,7 +445,7 @@
     <value>Slaytı göster</value>
   </data>
   <data name="Home_SlidePosition" xml:space="preserve">
-    <value>Slayt 0 / 1</value>
+    <value>Slayt {0} / {1}</value>
   </data>
   <data name="Home_ViewDetails" xml:space="preserve">
     <value>Detayları Gör</value>
@@ -466,7 +463,7 @@
     <value>IMDb Puanı</value>
   </data>
   <data name="IMDbRatingOutOf10" xml:space="preserve">
-    <value>IMDb puanı 10 üzerinden 0</value>
+    <value>IMDb puanı 10 üzerinden {0}</value>
   </data>
   <data name="Language" xml:space="preserve">
     <value>Dil</value>
@@ -520,7 +517,7 @@
     <value>Daha Fazla Bilgi</value>
   </data>
   <data name="MoreInfoAboutMovie" xml:space="preserve">
-    <value>0 hakkında daha fazla bilgi</value>
+    <value>{0} hakkında daha fazla bilgi</value>
   </data>
   <data name="MoreLikeThis" xml:space="preserve">
     <value>Benzer Filmler</value>
@@ -610,16 +607,16 @@
     <value>Haftalık veri tabanı yedekleme işlemi tamamlandı.</value>
   </data>
   <data name="Notification_InactiveCategories" xml:space="preserve">
-    <value>0 kategori pasif durumda ve web sitesinde gösterilmiyor.</value>
+    <value>{0} kategori pasif durumda ve web sitesinde gösterilmiyor.</value>
   </data>
   <data name="Notification_NewSubscribers" xml:space="preserve">
-    <value>Bu hafta 0 yeni abone platforma katıldı.</value>
+    <value>Bu hafta {0} yeni abone platforma katıldı.</value>
   </data>
   <data name="Notification_PendingReviews" xml:space="preserve">
-    <value>0 yeni yorum onay bekliyor.</value>
+    <value>{0} yeni yorum onay bekliyor.</value>
   </data>
   <data name="Notification_ProcessingCompleted" xml:space="preserve">
-    <value>0 filminin 4K video işleme süreci tamamlandı.</value>
+    <value>{0} filminin 4K video işleme süreci tamamlandı.</value>
   </data>
   <data name="OfficialTrailer" xml:space="preserve">
     <value>Resmî Fragman</value>
@@ -643,7 +640,7 @@
     <value>Orijinal Dil</value>
   </data>
   <data name="OriginalTitle" xml:space="preserve">
-    <value>Orijinal başlık: 0</value>
+    <value>Orijinal başlık: {0}</value>
   </data>
   <data name="Over150Minutes" xml:space="preserve">
     <value>150 dakikadan uzun</value>
@@ -655,10 +652,10 @@
     <value>Sayfa</value>
   </data>
   <data name="PaginationInfo" xml:space="preserve">
-    <value>Toplam 2 filmden 0–1 arası gösteriliyor</value>
+    <value>Toplam {2} filmden {0}–{1} arası gösteriliyor</value>
   </data>
   <data name="PlayMovieTrailer" xml:space="preserve">
-    <value>0 fragmanını oynat</value>
+    <value>{0} fragmanını oynat</value>
   </data>
   <data name="Previous" xml:space="preserve">
     <value>Önceki</value>
@@ -673,10 +670,10 @@
     <value>Hızlı yıl aralıkları</value>
   </data>
   <data name="RankedMovieDetails" xml:space="preserve">
-    <value>0. sıradaki 1 filmin detayları</value>
+    <value>{0}. sıradaki {1} filmin detayları</value>
   </data>
   <data name="RankedMoviePoster" xml:space="preserve">
-    <value>0. sıradaki 1 film posteri</value>
+    <value>{0}. sıradaki {1} film posteri</value>
   </data>
   <data name="ReadMore" xml:space="preserve">
     <value>Devamını Oku</value>
@@ -700,10 +697,10 @@
     <value>Süre</value>
   </data>
   <data name="RuntimeHoursMinutes" xml:space="preserve">
-    <value>0 sa 1 dk</value>
+    <value>{0} sa {1} dk</value>
   </data>
   <data name="RuntimeMinutesOnly" xml:space="preserve">
-    <value>0 dk</value>
+    <value>{0} dk</value>
   </data>
   <data name="Science Fiction" xml:space="preserve">
     <value>Bilim Kurgu</value>
@@ -793,13 +790,13 @@
     <value>2000 yılından önceki unutulmaz filmler</value>
   </data>
   <data name="Time_DaysAgo" xml:space="preserve">
-    <value>0 gün önce</value>
+    <value>{0} gün önce</value>
   </data>
   <data name="Time_HoursAgo" xml:space="preserve">
-    <value>0 saat önce</value>
+    <value>{0} saat önce</value>
   </data>
   <data name="Time_MinutesAgo" xml:space="preserve">
-    <value>0 dakika önce</value>
+    <value>{0} dakika önce</value>
   </data>
   <data name="Time_Yesterday" xml:space="preserve">
     <value>Dün</value>
@@ -850,7 +847,7 @@
     <value>Tüm Detayları Gör</value>
   </data>
   <data name="ViewMovieDetails" xml:space="preserve">
-    <value>0 film detaylarını görüntüle</value>
+    <value>{0} film detaylarını görüntüle</value>
   </data>
   <data name="Views" xml:space="preserve">
     <value>İzlenme</value>
@@ -872,5 +869,2390 @@
   </data>
   <data name="WorldwideBoxOffice" xml:space="preserve">
     <value>Dünya Çapında Gişe</value>
+  </data>
+  <data name="Admin_SidebarNav" xml:space="preserve">
+    <value>Yönetim paneli navigasyonu</value>
+  </data>
+  <data name="Admin_PanelHome" xml:space="preserve">
+    <value>CineVerse yönetim paneli</value>
+  </data>
+  <data name="Admin_CollapseMenu" xml:space="preserve">
+    <value>Menüyü daralt</value>
+  </data>
+  <data name="Admin_CloseMenu" xml:space="preserve">
+    <value>Menüyü kapat</value>
+  </data>
+  <data name="Admin_Sections" xml:space="preserve">
+    <value>Yönetim bölümleri</value>
+  </data>
+  <data name="Admin_Overview" xml:space="preserve">
+    <value>Genel Bakış</value>
+  </data>
+  <data name="Admin_Nav_MovieList" xml:space="preserve">
+    <value>Film Listesi</value>
+  </data>
+  <data name="Admin_Nav_MovieListWithGenres" xml:space="preserve">
+    <value>Kategorili Liste</value>
+  </data>
+  <data name="Admin_Nav_NewMovie" xml:space="preserve">
+    <value>Yeni Film</value>
+  </data>
+  <data name="Admin_Nav_UpdateMovie" xml:space="preserve">
+    <value>Film Güncelle</value>
+  </data>
+  <data name="Admin_Nav_ActorList" xml:space="preserve">
+    <value>Oyuncu Listesi</value>
+  </data>
+  <data name="Admin_Nav_NewActor" xml:space="preserve">
+    <value>Yeni Oyuncu</value>
+  </data>
+  <data name="Admin_Nav_UpdateActor" xml:space="preserve">
+    <value>Oyuncu Güncelle</value>
+  </data>
+  <data name="Admin_CommunityManagement" xml:space="preserve">
+    <value>Topluluk Yönetimi</value>
+  </data>
+  <data name="Admin_Nav_UserList" xml:space="preserve">
+    <value>Kullanıcı Listesi</value>
+  </data>
+  <data name="Admin_Nav_NewUser" xml:space="preserve">
+    <value>Yeni Kullanıcı</value>
+  </data>
+  <data name="Admin_Nav_NewAdmin" xml:space="preserve">
+    <value>Yeni Admin</value>
+  </data>
+  <data name="Admin_Nav_UpdateUser" xml:space="preserve">
+    <value>Kullanıcı Güncelle</value>
+  </data>
+  <data name="Admin_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Admin_Online" xml:space="preserve">
+    <value>Çevrimiçi</value>
+  </data>
+  <data name="Admin_PendingReviewsAria" xml:space="preserve">
+    <value>Onay bekleyen {0} yorum</value>
+  </data>
+  <data name="Admin_Actor_Management" xml:space="preserve">
+    <value>Oyuncu Yönetimi</value>
+  </data>
+  <data name="Admin_Actor_ListDescription" xml:space="preserve">
+    <value>CineVerse oyuncu kadrosunu yönetin, profilleri güncel tutun ve yayın durumlarını kontrol edin.</value>
+  </data>
+  <data name="Admin_Actor_AddNew" xml:space="preserve">
+    <value>Yeni Oyuncu Ekle</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Admin_Actor_Statistics" xml:space="preserve">
+    <value>Oyuncu istatistikleri</value>
+  </data>
+  <data name="Admin_Actor_Total" xml:space="preserve">
+    <value>Toplam Oyuncu</value>
+  </data>
+  <data name="Admin_Actor_ActiveCount" xml:space="preserve">
+    <value>Aktif Oyuncu</value>
+  </data>
+  <data name="Admin_Actor_InactiveCount" xml:space="preserve">
+    <value>Pasif Oyuncu</value>
+  </data>
+  <data name="Admin_Actor_NoneYet" xml:space="preserve">
+    <value>Henüz oyuncu yok</value>
+  </data>
+  <data name="Admin_Actor_NoneYetText" xml:space="preserve">
+    <value>Kadroyu oluşturmaya ilk oyuncuyu ekleyerek başlayın.</value>
+  </data>
+  <data name="Admin_Actor_Filters" xml:space="preserve">
+    <value>Oyuncu filtreleri</value>
+  </data>
+  <data name="Admin_Actor_SearchLabel" xml:space="preserve">
+    <value>Oyuncu adına göre ara</value>
+  </data>
+  <data name="Admin_Actor_SearchPlaceholder" xml:space="preserve">
+    <value>Oyuncu adı veya soyadı ara…</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Common_AllStatuses" xml:space="preserve">
+    <value>Tüm durumlar</value>
+  </data>
+  <data name="Admin_Actor_Nationality" xml:space="preserve">
+    <value>Uyruk</value>
+  </data>
+  <data name="Admin_Actor_AllNationalities" xml:space="preserve">
+    <value>Tüm uyruklar</value>
+  </data>
+  <data name="Common_Sorting" xml:space="preserve">
+    <value>Sıralama</value>
+  </data>
+  <data name="Admin_Actor_SortNameAsc" xml:space="preserve">
+    <value>İsim (A–Z)</value>
+  </data>
+  <data name="Admin_Actor_SortNameDesc" xml:space="preserve">
+    <value>İsim (Z–A)</value>
+  </data>
+  <data name="Admin_Actor_SortFilmsDesc" xml:space="preserve">
+    <value>Film sayısı (çoktan aza)</value>
+  </data>
+  <data name="Admin_Actor_SortFilmsAsc" xml:space="preserve">
+    <value>Film sayısı (azdan çoğa)</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="Admin_Actor_BirthDate" xml:space="preserve">
+    <value>Doğum tarihi</value>
+  </data>
+  <data name="Admin_Actor_BirthPlace" xml:space="preserve">
+    <value>Doğum yeri</value>
+  </data>
+  <data name="Admin_Actor_FilmUnit" xml:space="preserve">
+    <value>film</value>
+  </data>
+  <data name="Admin_Actor_NotFoundTitle" xml:space="preserve">
+    <value>Oyuncu bulunamadı</value>
+  </data>
+  <data name="Admin_Actor_NotFoundText" xml:space="preserve">
+    <value>Arama veya filtrelerle eşleşen bir oyuncu yok.</value>
+  </data>
+  <data name="Common_ClearFilters" xml:space="preserve">
+    <value>Filtreleri Temizle</value>
+  </data>
+  <data name="Common_PerPage" xml:space="preserve">
+    <value>Sayfa başına</value>
+  </data>
+  <data name="Admin_Actor_Pages" xml:space="preserve">
+    <value>Oyuncu sayfaları</value>
+  </data>
+  <data name="Admin_Actor_DeleteTitle" xml:space="preserve">
+    <value>Oyuncu silinsin mi?</value>
+  </data>
+  <data name="Common_CannotUndo" xml:space="preserve">
+    <value>Bu işlem geri alınamaz.</value>
+  </data>
+  <data name="Admin_Actor_DeleteBlocked" xml:space="preserve">
+    <value>Filmlerde rol alan oyuncular silinemez. Önce film ilişkilerini kaldırın ya da oyuncuyu pasife alın.</value>
+  </data>
+  <data name="Common_Deactivate" xml:space="preserve">
+    <value>Pasife Al</value>
+  </data>
+  <data name="Admin_Actor_DeletePermanent" xml:space="preserve">
+    <value>Kalıcı Olarak Sil</value>
+  </data>
+  <data name="Common_Activate" xml:space="preserve">
+    <value>Aktifleştir</value>
+  </data>
+  <data name="Admin_Actor_Actions" xml:space="preserve">
+    <value>{0} işlemleri</value>
+  </data>
+  <data name="Admin_Actor_EditProfile" xml:space="preserve">
+    <value>{0} profilini düzenle</value>
+  </data>
+  <data name="Admin_Actor_NoNationality" xml:space="preserve">
+    <value>Uyruk belirtilmedi</value>
+  </data>
+  <data name="Admin_Actor_NoBirthDate" xml:space="preserve">
+    <value>Doğum tarihi belirtilmedi</value>
+  </data>
+  <data name="Admin_Actor_NoBirthPlace" xml:space="preserve">
+    <value>Doğum yeri belirtilmedi</value>
+  </data>
+  <data name="Admin_Actor_NoBiography" xml:space="preserve">
+    <value>Henüz biyografi eklenmemiş.</value>
+  </data>
+  <data name="Admin_Actor_TotalSummary" xml:space="preserve">
+    <value>Toplam &lt;strong&gt;{0}&lt;/strong&gt; oyuncu</value>
+  </data>
+  <data name="Admin_Actor_Breadcrumb" xml:space="preserve">
+    <value>İçerik Yönetimi / Oyuncular</value>
+  </data>
+  <data name="Admin_Actor_CreateDescription" xml:space="preserve">
+    <value>Kadroya yeni bir oyuncu ekleyin. Yıldızlı alanlar zorunludur.</value>
+  </data>
+  <data name="Admin_Actor_Back" xml:space="preserve">
+    <value>Oyunculara Dön</value>
+  </data>
+  <data name="Admin_Actor_Identity" xml:space="preserve">
+    <value>Kimlik Bilgileri</value>
+  </data>
+  <data name="Admin_Actor_IdentityHint" xml:space="preserve">
+    <value>Ad, uyruk ve doğum bilgileri</value>
+  </data>
+  <data name="Admin_Actor_FirstName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Admin_Actor_FirstNamePlaceholder" xml:space="preserve">
+    <value>ör. Amy</value>
+  </data>
+  <data name="Admin_Actor_LastName" xml:space="preserve">
+    <value>Soyad</value>
+  </data>
+  <data name="Admin_Actor_LastNameHint" xml:space="preserve">
+    <value>Tek isimliler için boş</value>
+  </data>
+  <data name="Admin_Actor_LastNamePlaceholder" xml:space="preserve">
+    <value>ör. Adams</value>
+  </data>
+  <data name="Admin_Actor_NationalityPlaceholder" xml:space="preserve">
+    <value>ör. Amerikalı</value>
+  </data>
+  <data name="Admin_Actor_BirthDateField" xml:space="preserve">
+    <value>Doğum Tarihi</value>
+  </data>
+  <data name="Admin_Actor_BirthPlaceField" xml:space="preserve">
+    <value>Doğum Yeri</value>
+  </data>
+  <data name="Admin_Actor_BirthPlacePlaceholder" xml:space="preserve">
+    <value>ör. Vicenza, İtalya</value>
+  </data>
+  <data name="Admin_Actor_Photo" xml:space="preserve">
+    <value>Profil Fotoğrafı</value>
+  </data>
+  <data name="Admin_Actor_PhotoHint" xml:space="preserve">
+    <value>Dikey portre fotoğraf en iyi sonucu verir</value>
+  </data>
+  <data name="Admin_Actor_PhotoUrl" xml:space="preserve">
+    <value>Fotoğraf URL</value>
+  </data>
+  <data name="Admin_Actor_PhotoUrlPlaceholder" xml:space="preserve">
+    <value>https://…/portre.jpg</value>
+  </data>
+  <data name="Admin_Actor_PhotoError" xml:space="preserve">
+    <value>Fotoğraf yüklenemedi. Bağlantının doğrudan bir görsele gittiğini kontrol edin.</value>
+  </data>
+  <data name="Admin_Actor_Biography" xml:space="preserve">
+    <value>Biyografi</value>
+  </data>
+  <data name="Admin_Actor_BiographyHint" xml:space="preserve">
+    <value>Oyuncunun kısa yaşam ve kariyer özeti</value>
+  </data>
+  <data name="Admin_Actor_BiographyPlaceholder" xml:space="preserve">
+    <value>Oyuncu hakkında…</value>
+  </data>
+  <data name="Admin_LivePreview" xml:space="preserve">
+    <value>Canlı Önizleme</value>
+  </data>
+  <data name="Admin_Actor_StatusHint" xml:space="preserve">
+    <value>Kapalıysa oyuncu sitede görünmez</value>
+  </data>
+  <data name="Admin_Actor_Save" xml:space="preserve">
+    <value>Oyuncuyu Kaydet</value>
+  </data>
+  <data name="Admin_Actor_Edit" xml:space="preserve">
+    <value>Oyuncuyu Düzenle</value>
+  </data>
+  <data name="Admin_NoChanges" xml:space="preserve">
+    <value>Henüz değişiklik yok.</value>
+  </data>
+  <data name="Common_SaveChanges" xml:space="preserve">
+    <value>Değişiklikleri Kaydet</value>
+  </data>
+  <data name="Common_RevertChanges" xml:space="preserve">
+    <value>Değişiklikleri Geri Al</value>
+  </data>
+  <data name="Admin_Actor_UpdateTitle" xml:space="preserve">
+    <value>Oyuncu Düzenle</value>
+  </data>
+  <data name="Admin_Actor_UpdateDescription" xml:space="preserve">
+    <value>{0} profilini güncelleyin. Yıldızlı alanlar zorunludur.</value>
+  </data>
+  <data name="Admin_Dashboard_Subtitle" xml:space="preserve">
+    <value>CineVerse'ün güncel durumu.</value>
+  </data>
+  <data name="Admin_Dashboard_PendingReviews" xml:space="preserve">
+    <value>Bekleyen Yorum</value>
+  </data>
+  <data name="Admin_Dashboard_ClickToReview" xml:space="preserve">
+    <value>İncelemek için tıklayın</value>
+  </data>
+  <data name="Admin_Dashboard_AverageImdb" xml:space="preserve">
+    <value>Ortalama IMDb</value>
+  </data>
+  <data name="Admin_Dashboard_MostReviewed" xml:space="preserve">
+    <value>En Çok Yorum Alan</value>
+  </data>
+  <data name="Admin_Dashboard_LargestGenre" xml:space="preserve">
+    <value>En Kalabalık Kategori</value>
+  </data>
+  <data name="Admin_Dashboard_MoviesByGenre" xml:space="preserve">
+    <value>Kategorilere Göre Film Sayısı</value>
+  </data>
+  <data name="Admin_Dashboard_ReviewStates" xml:space="preserve">
+    <value>Yorum Durumları</value>
+  </data>
+  <data name="Admin_Dashboard_ReviewStatesAria" xml:space="preserve">
+    <value>Yorum durumu dağılımı</value>
+  </data>
+  <data name="Admin_Dashboard_RatingDistribution" xml:space="preserve">
+    <value>Yorum Puanlarının Dağılımı</value>
+  </data>
+  <data name="Admin_Dashboard_RecentMovies" xml:space="preserve">
+    <value>Son Eklenen Filmler</value>
+  </data>
+  <data name="Admin_Dashboard_Published" xml:space="preserve">
+    <value>Yayında</value>
+  </data>
+  <data name="Admin_Dashboard_Pending" xml:space="preserve">
+    <value>Onay bekleyen</value>
+  </data>
+  <data name="Admin_Dashboard_Removed" xml:space="preserve">
+    <value>Kaldırılan</value>
+  </data>
+  <data name="Admin_Dashboard_TotalOf" xml:space="preserve">
+    <value>Toplam {0}</value>
+  </data>
+  <data name="Admin_Dashboard_ReviewUnit" xml:space="preserve">
+    <value>yorum</value>
+  </data>
+  <data name="Admin_Dashboard_ReviewCount" xml:space="preserve">
+    <value>{0} yorum</value>
+  </data>
+  <data name="Admin_Dashboard_FilmCount" xml:space="preserve">
+    <value>{0} film</value>
+  </data>
+  <data name="Admin_Unit_Movie" xml:space="preserve">
+    <value>Film</value>
+  </data>
+  <data name="Admin_Unit_Genre" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Admin_Unit_Actor" xml:space="preserve">
+    <value>Oyuncu</value>
+  </data>
+  <data name="Admin_Unit_User" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="Admin_Unit_Review" xml:space="preserve">
+    <value>Yorum</value>
+  </data>
+  <data name="Admin_Review_Community" xml:space="preserve">
+    <value>Topluluk</value>
+  </data>
+  <data name="Admin_Review_Management" xml:space="preserve">
+    <value>Yorum Yönetimi</value>
+  </data>
+  <data name="Admin_Review_Description" xml:space="preserve">
+    <value>Onay bekleyen yorumları inceleyin, yayındaki içerikleri yönetin.</value>
+  </data>
+  <data name="Admin_Review_Statistics" xml:space="preserve">
+    <value>Yorum istatistikleri</value>
+  </data>
+  <data name="Admin_Review_SearchPlaceholder" xml:space="preserve">
+    <value>Film, kullanıcı veya yorumda ara</value>
+  </data>
+  <data name="Admin_Review_RemovedOption" xml:space="preserve">
+    <value>Yayından kaldırılan</value>
+  </data>
+  <data name="Admin_Review_Rating" xml:space="preserve">
+    <value>Puan</value>
+  </data>
+  <data name="Admin_Review_AllRatings" xml:space="preserve">
+    <value>Tüm puanlar</value>
+  </data>
+  <data name="Admin_Review_SortNewest" xml:space="preserve">
+    <value>En yeni</value>
+  </data>
+  <data name="Admin_Review_SortOldest" xml:space="preserve">
+    <value>En eski</value>
+  </data>
+  <data name="Admin_Review_SortLiked" xml:space="preserve">
+    <value>En çok beğenilen</value>
+  </data>
+  <data name="Admin_Review_SortRating" xml:space="preserve">
+    <value>En yüksek puan</value>
+  </data>
+  <data name="Admin_Review_SpoilerOnly" xml:space="preserve">
+    <value>Sadece spoiler</value>
+  </data>
+  <data name="Common_Filter" xml:space="preserve">
+    <value>Filtrele</value>
+  </data>
+  <data name="Admin_Review_PendingTitle" xml:space="preserve">
+    <value>Onay Bekleyenler</value>
+  </data>
+  <data name="Admin_Review_NotFound" xml:space="preserve">
+    <value>Yorum bulunamadı</value>
+  </data>
+  <data name="Admin_Review_Pages" xml:space="preserve">
+    <value>Sayfalar</value>
+  </data>
+  <data name="Common_PreviousPage" xml:space="preserve">
+    <value>Önceki sayfa</value>
+  </data>
+  <data name="Common_NextPage" xml:space="preserve">
+    <value>Sonraki sayfa</value>
+  </data>
+  <data name="Admin_Review_RatingValue" xml:space="preserve">
+    <value>{0} puan</value>
+  </data>
+  <data name="Admin_Review_Total" xml:space="preserve">
+    <value>Toplam Yorum</value>
+  </data>
+  <data name="Admin_Review_Pending" xml:space="preserve">
+    <value>Onay Bekleyen</value>
+  </data>
+  <data name="Admin_Review_Removed" xml:space="preserve">
+    <value>Yayından Kaldırılan</value>
+  </data>
+  <data name="Admin_Review_RemovedTitle" xml:space="preserve">
+    <value>Yayından Kaldırılanlar</value>
+  </data>
+  <data name="Admin_Review_PublishedTitle" xml:space="preserve">
+    <value>Yayındaki Yorumlar</value>
+  </data>
+  <data name="Admin_Review_OtherTitle" xml:space="preserve">
+    <value>Diğer Yorumlar</value>
+  </data>
+  <data name="Admin_Review_NoFilterMatch" xml:space="preserve">
+    <value>Filtrelere uyan yorum yok.</value>
+  </data>
+  <data name="Admin_Review_NoneYet" xml:space="preserve">
+    <value>Henüz hiç yorum yapılmamış.</value>
+  </data>
+  <data name="Admin_Review_SpoilerWarning" xml:space="preserve">
+    <value>Spoiler içeriyor, görmek için tıklayın</value>
+  </data>
+  <data name="Admin_Review_Approve" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="Admin_Review_Unpublish" xml:space="preserve">
+    <value>Yayından Kaldır</value>
+  </data>
+  <data name="Admin_Review_Publish" xml:space="preserve">
+    <value>Yayına Al</value>
+  </data>
+  <data name="Admin_Review_ConfirmDelete" xml:space="preserve">
+    <value>Kalıcı olarak silinsin mi?</value>
+  </data>
+  <data name="Common_YesDelete" xml:space="preserve">
+    <value>Evet, sil</value>
+  </data>
+  <data name="Admin_Review_UnknownUser" xml:space="preserve">
+    <value>Bilinmeyen kullanıcı</value>
+  </data>
+  <data name="Admin_Review_PendingBadge" xml:space="preserve">
+    <value>Onay bekliyor</value>
+  </data>
+  <data name="Admin_Review_RemovedBadge" xml:space="preserve">
+    <value>Yayından kaldırıldı</value>
+  </data>
+  <data name="Admin_Review_MovieMissing" xml:space="preserve">
+    <value>Film bulunamadı</value>
+  </data>
+  <data name="Admin_User_NewAdminTitle" xml:space="preserve">
+    <value>Yeni Admin Kullanıcısı</value>
+  </data>
+  <data name="Admin_User_FullName" xml:space="preserve">
+    <value>Ad Soyad</value>
+  </data>
+  <data name="Admin_User_UserName" xml:space="preserve">
+    <value>Kullanıcı Adı</value>
+  </data>
+  <data name="Admin_User_Email" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="Admin_User_Password" xml:space="preserve">
+    <value>Şifre</value>
+  </data>
+  <data name="Admin_User_ConfirmPassword" xml:space="preserve">
+    <value>Şifre Tekrar</value>
+  </data>
+  <data name="Admin_User_ActiveUser" xml:space="preserve">
+    <value>Aktif kullanıcı</value>
+  </data>
+  <data name="Admin_User_CreateAdmin" xml:space="preserve">
+    <value>Admin Oluştur</value>
+  </data>
+  <data name="Common_Update" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Admin_User_Management" xml:space="preserve">
+    <value>Kullanıcı Yönetimi</value>
+  </data>
+  <data name="Admin_User_Description" xml:space="preserve">
+    <value>Yöneticileri ve üyeleri buradan yönetebilirsiniz.</value>
+  </data>
+  <data name="Admin_User_NewAdmin" xml:space="preserve">
+    <value>Yeni Admin Oluştur</value>
+  </data>
+  <data name="Admin_User_Total" xml:space="preserve">
+    <value>Toplam Kullanıcı</value>
+  </data>
+  <data name="Admin_User_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin_User_SearchPlaceholder" xml:space="preserve">
+    <value>Ad, kullanıcı adı veya e-posta ara</value>
+  </data>
+  <data name="Admin_User_SortNameAsc" xml:space="preserve">
+    <value>Ada göre (A-Z)</value>
+  </data>
+  <data name="Admin_User_SortNameDesc" xml:space="preserve">
+    <value>Ada göre (Z-A)</value>
+  </data>
+  <data name="Admin_User_SortUserName" xml:space="preserve">
+    <value>Kullanıcı adına göre</value>
+  </data>
+  <data name="Admin_User_SortEmail" xml:space="preserve">
+    <value>E-postaya göre</value>
+  </data>
+  <data name="Admin_User_Admins" xml:space="preserve">
+    <value>Yöneticiler</value>
+  </data>
+  <data name="Admin_User_User" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="Common_Actions" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Admin_User_NotFound" xml:space="preserve">
+    <value>Kullanıcı bulunamadı</value>
+  </data>
+  <data name="Admin_User_NotFoundText" xml:space="preserve">
+    <value>Arama veya filtreyi değiştirip tekrar deneyin.</value>
+  </data>
+  <data name="Admin_User_ConfirmDeleteAdmin" xml:space="preserve">
+    <value>Bu admin kalıcı olarak silinecek. Devam edilsin mi?</value>
+  </data>
+  <data name="Admin_User_ConfirmDelete" xml:space="preserve">
+    <value>Kullanıcı ve yorumları silinebilir. Devam edilsin mi?</value>
+  </data>
+  <data name="Admin_Genre_Management" xml:space="preserve">
+    <value>Kategori Yönetimi</value>
+  </data>
+  <data name="Admin_Genre_Description" xml:space="preserve">
+    <value>Film ve dizi kataloğunuzu kategorilerle düzenleyin.</value>
+  </data>
+  <data name="Admin_ExportCsv" xml:space="preserve">
+    <value>CSV Dışa Aktar</value>
+  </data>
+  <data name="Admin_Genre_AddNew" xml:space="preserve">
+    <value>Yeni Kategori Ekle</value>
+  </data>
+  <data name="Admin_Genre_Statistics" xml:space="preserve">
+    <value>Kategori istatistikleri</value>
+  </data>
+  <data name="Admin_Genre_Total" xml:space="preserve">
+    <value>Toplam Kategori</value>
+  </data>
+  <data name="Admin_Genre_ActiveCount" xml:space="preserve">
+    <value>Aktif Kategori</value>
+  </data>
+  <data name="Admin_Genre_InactiveCount" xml:space="preserve">
+    <value>Pasif Kategori</value>
+  </data>
+  <data name="Admin_Genre_HiddenOnSite" xml:space="preserve">
+    <value>sitede gizli</value>
+  </data>
+  <data name="Admin_Genre_LastAdded" xml:space="preserve">
+    <value>Son Eklenen Kategori</value>
+  </data>
+  <data name="Admin_Genre_All" xml:space="preserve">
+    <value>Tüm Kategoriler</value>
+  </data>
+  <data name="Admin_Genre_AllHint" xml:space="preserve">
+    <value>Kategorileri yönetin, düzenleyin ve güncelleyin.</value>
+  </data>
+  <data name="Admin_Genre_Filter" xml:space="preserve">
+    <value>Kategorileri filtrele</value>
+  </data>
+  <data name="Admin_Genre_SearchLabel" xml:space="preserve">
+    <value>Kategorileri başlık, ID veya ikon sınıfına göre ara</value>
+  </data>
+  <data name="Admin_Genre_SearchPlaceholder" xml:space="preserve">
+    <value>Başlık, ID veya ikon ile ara…</value>
+  </data>
+  <data name="Admin_Genre_AllStatuses" xml:space="preserve">
+    <value>Tüm Durumlar</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="Admin_Genre_Refresh" xml:space="preserve">
+    <value>Kategorileri yenile</value>
+  </data>
+  <data name="Admin_Genre_SelectAll" xml:space="preserve">
+    <value>Tüm kategorileri seç</value>
+  </data>
+  <data name="Admin_Genre_Column" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Admin_Genre_IconClass" xml:space="preserve">
+    <value>İkon Sınıfı</value>
+  </data>
+  <data name="Admin_MakeInactive" xml:space="preserve">
+    <value>Pasif Yap</value>
+  </data>
+  <data name="Admin_MakeActive" xml:space="preserve">
+    <value>Aktif Yap</value>
+  </data>
+  <data name="Admin_Genre_NoneTitle" xml:space="preserve">
+    <value>Henüz Kategori Yok</value>
+  </data>
+  <data name="Admin_Genre_NoneText" xml:space="preserve">
+    <value>Kataloğunuzda hiç kategori bulunmuyor. Filmleri ve dizileri düzenlemeye başlamak için ilk kategoriyi oluşturun.</value>
+  </data>
+  <data name="Admin_ShareRate" xml:space="preserve">
+    <value>Oran: %{0}</value>
+  </data>
+  <data name="Admin_Genre_Select" xml:space="preserve">
+    <value>{0} kategorisini seç</value>
+  </data>
+  <data name="Admin_Genre_EditAria" xml:space="preserve">
+    <value>{0} kategorisini düzenle</value>
+  </data>
+  <data name="Admin_Genre_DeactivateAria" xml:space="preserve">
+    <value>{0} kategorisini pasif yap</value>
+  </data>
+  <data name="Admin_Genre_ActivateAria" xml:space="preserve">
+    <value>{0} kategorisini aktif yap</value>
+  </data>
+  <data name="Admin_Genre_DeleteAria" xml:space="preserve">
+    <value>{0} kategorisini sil</value>
+  </data>
+  <data name="Admin_VisibleOnSite" xml:space="preserve">
+    <value>Sitede görünür</value>
+  </data>
+  <data name="Admin_HiddenOnSite" xml:space="preserve">
+    <value>Sitede gizli</value>
+  </data>
+  <data name="Admin_Genre_TableInfo" xml:space="preserve">
+    <value>&lt;strong&gt;{0}&lt;/strong&gt; kategoriden &lt;strong&gt;{1}&lt;/strong&gt;–&lt;strong&gt;{0}&lt;/strong&gt; arası gösteriliyor</value>
+  </data>
+  <data name="Admin_Genre_Breadcrumb" xml:space="preserve">
+    <value>İçerik Yönetimi / Kategoriler</value>
+  </data>
+  <data name="Admin_Genre_CreateDescription" xml:space="preserve">
+    <value>CineVerse kataloğuna yeni bir kategori ekleyin.</value>
+  </data>
+  <data name="Admin_Genre_Back" xml:space="preserve">
+    <value>Kategorilere Dön</value>
+  </data>
+  <data name="Admin_Genre_Details" xml:space="preserve">
+    <value>Kategori Bilgileri</value>
+  </data>
+  <data name="Admin_Genre_Title" xml:space="preserve">
+    <value>Kategori Adı</value>
+  </data>
+  <data name="Admin_Genre_TitlePlaceholder" xml:space="preserve">
+    <value>ör. Bilim Kurgu</value>
+  </data>
+  <data name="Admin_Genre_Status" xml:space="preserve">
+    <value>Kategori Durumu</value>
+  </data>
+  <data name="Admin_Genre_StatusHint" xml:space="preserve">
+    <value>Aktif kategoriler CineVerse sitesinde görünür</value>
+  </data>
+  <data name="Admin_Genre_SearchIcons" xml:space="preserve">
+    <value>İkon ara</value>
+  </data>
+  <data name="Admin_Genre_SearchIconsPlaceholder" xml:space="preserve">
+    <value>İkon arayın (ör. heart, horror, music)…</value>
+  </data>
+  <data name="Admin_Genre_Create" xml:space="preserve">
+    <value>Kategori Oluştur</value>
+  </data>
+  <data name="Admin_Genre_PreviewHint" xml:space="preserve">
+    <value>Kategorinin CineVerse sitesinde nasıl görüneceği.</value>
+  </data>
+  <data name="Admin_Genre_Website" xml:space="preserve">
+    <value>CineVerse web sitesi</value>
+  </data>
+  <data name="Admin_Genre_Tips" xml:space="preserve">
+    <value>İpuçları</value>
+  </data>
+  <data name="Admin_Genre_Tip1" xml:space="preserve">
+    <value>"Bilim Kurgu" gibi kısa ve anlaşılır bir ad kullanın.</value>
+  </data>
+  <data name="Admin_Genre_Tip2" xml:space="preserve">
+    <value>Kategoriyi ilk bakışta anlatan bir ikon seçin.</value>
+  </data>
+  <data name="Admin_Genre_Tip3" xml:space="preserve">
+    <value>Pasif kategoriler kaydedilir ancak sitede gösterilmez.</value>
+  </data>
+  <data name="Admin_Genre_NoIcon" xml:space="preserve">
+    <value>İkon seçilmedi</value>
+  </data>
+  <data name="Admin_Genre_PreviewTitle" xml:space="preserve">
+    <value>Kategori adı</value>
+  </data>
+  <data name="Admin_Genre_UpdateTitle" xml:space="preserve">
+    <value>Kategori Güncelle</value>
+  </data>
+  <data name="Admin_Genre_NotFoundTitle" xml:space="preserve">
+    <value>Kategori Bulunamadı</value>
+  </data>
+  <data name="Admin_Genre_NotFoundText" xml:space="preserve">
+    <value>Düzenlemeye çalıştığınız kategori yok ya da silinmiş olabilir.</value>
+  </data>
+  <data name="Admin_Genre_CurrentValues" xml:space="preserve">
+    <value>Mevcut Değerler</value>
+  </data>
+  <data name="Admin_Genre_CurrentValuesHint" xml:space="preserve">
+    <value>Değişikliklerinizden önce veritabanında kayıtlı değerler.</value>
+  </data>
+  <data name="Admin_Genre_TitleShort" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Admin_Genre_Icon" xml:space="preserve">
+    <value>İkon</value>
+  </data>
+  <data name="Admin_Genre_Delete" xml:space="preserve">
+    <value>Kategoriyi Sil</value>
+  </data>
+  <data name="Admin_Genre_DeleteHint" xml:space="preserve">
+    <value>Bu kategoriyi kalıcı olarak siler. Filmlere bağlı kategoriler silinmek yerine pasife alınmalıdır.</value>
+  </data>
+  <data name="Admin_Genre_UpdateDescription" xml:space="preserve">
+    <value>{0} kategorisinin bilgilerini güncelleyin.</value>
+  </data>
+  <data name="Admin_Genre_ConfirmDelete" xml:space="preserve">
+    <value>{0} kategorisi silinsin mi?</value>
+  </data>
+  <data name="Icon_Action" xml:space="preserve">
+    <value>Aksiyon</value>
+  </data>
+  <data name="Icon_Adventure" xml:space="preserve">
+    <value>Macera</value>
+  </data>
+  <data name="Icon_Animation" xml:space="preserve">
+    <value>Animasyon</value>
+  </data>
+  <data name="Icon_Comedy" xml:space="preserve">
+    <value>Komedi</value>
+  </data>
+  <data name="Icon_Crime" xml:space="preserve">
+    <value>Suç</value>
+  </data>
+  <data name="Icon_Documentary" xml:space="preserve">
+    <value>Belgesel</value>
+  </data>
+  <data name="Icon_Drama" xml:space="preserve">
+    <value>Dram</value>
+  </data>
+  <data name="Icon_Fantasy" xml:space="preserve">
+    <value>Fantastik</value>
+  </data>
+  <data name="Icon_Horror" xml:space="preserve">
+    <value>Korku</value>
+  </data>
+  <data name="Icon_Mystery" xml:space="preserve">
+    <value>Gizem</value>
+  </data>
+  <data name="Icon_Romance" xml:space="preserve">
+    <value>Romantik</value>
+  </data>
+  <data name="Icon_ScienceFiction" xml:space="preserve">
+    <value>Bilim Kurgu</value>
+  </data>
+  <data name="Icon_Thriller" xml:space="preserve">
+    <value>Gerilim</value>
+  </data>
+  <data name="Icon_History" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="Icon_Music" xml:space="preserve">
+    <value>Müzik</value>
+  </data>
+  <data name="Icon_Western" xml:space="preserve">
+    <value>Vahşi Batı</value>
+  </data>
+  <data name="Icon_War" xml:space="preserve">
+    <value>Savaş</value>
+  </data>
+  <data name="Icon_Family" xml:space="preserve">
+    <value>Aile</value>
+  </data>
+  <data name="Icon_Sports" xml:space="preserve">
+    <value>Spor</value>
+  </data>
+  <data name="Icon_SciFiAI" xml:space="preserve">
+    <value>Bilim Kurgu / Yapay Zekâ</value>
+  </data>
+  <data name="Icon_Film" xml:space="preserve">
+    <value>Film</value>
+  </data>
+  <data name="Icon_Classic" xml:space="preserve">
+    <value>Klasik</value>
+  </data>
+  <data name="Icon_TV" xml:space="preserve">
+    <value>TV</value>
+  </data>
+  <data name="Icon_Gaming" xml:space="preserve">
+    <value>Oyun</value>
+  </data>
+  <data name="Icon_SpyNoir" xml:space="preserve">
+    <value>Casus / Kara Film</value>
+  </data>
+  <data name="Icon_Kids" xml:space="preserve">
+    <value>Çocuk</value>
+  </data>
+  <data name="Icon_Monster" xml:space="preserve">
+    <value>Canavar</value>
+  </data>
+  <data name="Icon_World" xml:space="preserve">
+    <value>Dünya</value>
+  </data>
+  <data name="Icon_Nature" xml:space="preserve">
+    <value>Doğa</value>
+  </data>
+  <data name="Icon_Travel" xml:space="preserve">
+    <value>Seyahat</value>
+  </data>
+  <data name="Icon_Racing" xml:space="preserve">
+    <value>Yarış</value>
+  </data>
+  <data name="Icon_Heist" xml:space="preserve">
+    <value>Soygun</value>
+  </data>
+  <data name="Icon_Disaster" xml:space="preserve">
+    <value>Felaket</value>
+  </data>
+  <data name="Icon_Holiday" xml:space="preserve">
+    <value>Tatil</value>
+  </data>
+  <data name="Icon_Ocean" xml:space="preserve">
+    <value>Okyanus</value>
+  </data>
+  <data name="Icon_Art" xml:space="preserve">
+    <value>Sanat</value>
+  </data>
+  <data name="Icon_Biography" xml:space="preserve">
+    <value>Biyografi</value>
+  </data>
+  <data name="Icon_Period" xml:space="preserve">
+    <value>Dönem</value>
+  </data>
+  <data name="Icon_Shooter" xml:space="preserve">
+    <value>Nişancı</value>
+  </data>
+  <data name="Icon_Investigation" xml:space="preserve">
+    <value>Araştırma</value>
+  </data>
+  <data name="Admin_RequiredFields" xml:space="preserve">
+    <value>&lt;span style="color: var(--ad-accent)"&gt;*&lt;/span&gt; ile işaretli alanlar zorunludur.</value>
+  </data>
+  <data name="Admin_Characters" xml:space="preserve">
+    <value>karakter</value>
+  </data>
+  <data name="Admin_Genre_IconLabel" xml:space="preserve">
+    <value>Kategori İkonu</value>
+  </data>
+  <data name="Admin_Genre_IconCount" xml:space="preserve">
+    <value>{0} ikon</value>
+  </data>
+  <data name="Admin_Movie_Management" xml:space="preserve">
+    <value>Film Yönetimi</value>
+  </data>
+  <data name="Admin_Movie_Description" xml:space="preserve">
+    <value>Katalogdaki filmleri görüntüleyin, düzenleyin ve yönetin.</value>
+  </data>
+  <data name="Admin_Movie_AddNew" xml:space="preserve">
+    <value>Yeni Film Ekle</value>
+  </data>
+  <data name="Admin_Movie_Statistics" xml:space="preserve">
+    <value>Film istatistikleri</value>
+  </data>
+  <data name="Admin_Movie_Total" xml:space="preserve">
+    <value>Toplam Film</value>
+  </data>
+  <data name="Admin_Movie_PublishedCount" xml:space="preserve">
+    <value>Yayındaki Film</value>
+  </data>
+  <data name="Admin_Movie_FeaturedTrending" xml:space="preserve">
+    <value>Öne Çıkan / Trend</value>
+  </data>
+  <data name="Admin_Movie_All" xml:space="preserve">
+    <value>Tüm Filmler</value>
+  </data>
+  <data name="Admin_Movie_AllHint" xml:space="preserve">
+    <value>Detayları görmek için göz ikonuna tıklayın.</value>
+  </data>
+  <data name="Admin_Movie_Filter" xml:space="preserve">
+    <value>Filmleri filtrele</value>
+  </data>
+  <data name="Admin_Movie_SearchLabel" xml:space="preserve">
+    <value>Filmleri başlık, orijinal başlık veya ID ile ara</value>
+  </data>
+  <data name="Admin_Movie_SearchPlaceholder" xml:space="preserve">
+    <value>Başlık, orijinal başlık veya ID ile ara…</value>
+  </data>
+  <data name="Admin_Movie_Featured" xml:space="preserve">
+    <value>Öne Çıkan</value>
+  </data>
+  <data name="Admin_RefreshList" xml:space="preserve">
+    <value>Listeyi yenile</value>
+  </data>
+  <data name="Admin_Movie_Year" xml:space="preserve">
+    <value>Yıl</value>
+  </data>
+  <data name="Admin_Movie_QualityAge" xml:space="preserve">
+    <value>Kalite / Yaş</value>
+  </data>
+  <data name="Admin_Movie_Tags" xml:space="preserve">
+    <value>Etiketler</value>
+  </data>
+  <data name="Admin_ViewDetails" xml:space="preserve">
+    <value>Detayları Gör</value>
+  </data>
+  <data name="Admin_Movie_NoMatch" xml:space="preserve">
+    <value>Aramanızla eşleşen film bulunamadı.</value>
+  </data>
+  <data name="Admin_Movie_NoneTitle" xml:space="preserve">
+    <value>Henüz Film Yok</value>
+  </data>
+  <data name="Admin_Movie_NoneText" xml:space="preserve">
+    <value>Kataloğunuzda hiç film bulunmuyor. İlk filmi ekleyerek başlayın.</value>
+  </data>
+  <data name="Admin_Movie_DescriptionField" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Admin_Movie_Info" xml:space="preserve">
+    <value>Film Bilgileri</value>
+  </data>
+  <data name="Admin_Movie_ReleaseDate" xml:space="preserve">
+    <value>Çıkış Tarihi</value>
+  </data>
+  <data name="Admin_Movie_Budget" xml:space="preserve">
+    <value>Bütçe</value>
+  </data>
+  <data name="Admin_Movie_BoxOffice" xml:space="preserve">
+    <value>Gişe Hasılatı</value>
+  </data>
+  <data name="Admin_Movie_ViewCount" xml:space="preserve">
+    <value>İzlenme Sayısı</value>
+  </data>
+  <data name="Admin_Movie_Quality" xml:space="preserve">
+    <value>Kalite</value>
+  </data>
+  <data name="Admin_Movie_CreatedDate" xml:space="preserve">
+    <value>Eklenme Tarihi</value>
+  </data>
+  <data name="Admin_Movie_MediaLinks" xml:space="preserve">
+    <value>Medya Bağlantıları</value>
+  </data>
+  <data name="Admin_Movie_Poster" xml:space="preserve">
+    <value>Afiş</value>
+  </data>
+  <data name="Common_Open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="Admin_Movie_Cover" xml:space="preserve">
+    <value>Kapak</value>
+  </data>
+  <data name="Admin_Movie_Trailer" xml:space="preserve">
+    <value>Fragman</value>
+  </data>
+  <data name="Admin_Movie_Edit" xml:space="preserve">
+    <value>Filmi Düzenle</value>
+  </data>
+  <data name="Admin_PdfReport" xml:space="preserve">
+    <value>PDF Raporu</value>
+  </data>
+  <data name="Admin_Movie_TrendingCount" xml:space="preserve">
+    <value>{0} trend</value>
+  </data>
+  <data name="Admin_Movie_DetailsAria" xml:space="preserve">
+    <value>{0} detaylarını gör</value>
+  </data>
+  <data name="Admin_Movie_EditAria" xml:space="preserve">
+    <value>{0} filmini düzenle</value>
+  </data>
+  <data name="Admin_Movie_DeleteAria" xml:space="preserve">
+    <value>{0} filmini sil</value>
+  </data>
+  <data name="Admin_Movie_ConfirmDelete" xml:space="preserve">
+    <value>{0} filmi silinsin mi?</value>
+  </data>
+  <data name="Admin_Movie_TableInfo" xml:space="preserve">
+    <value>&lt;strong&gt;{0}&lt;/strong&gt; filmden &lt;strong id="movieVisibleCount"&gt;{0}&lt;/strong&gt; tanesi gösteriliyor</value>
+  </data>
+  <data name="Admin_Movie_NoDescription" xml:space="preserve">
+    <value>Bu film için açıklama girilmemiş.</value>
+  </data>
+  <data name="Admin_Movie_PosterAlt" xml:space="preserve">
+    <value> afişi</value>
+  </data>
+  <data name="Admin_Movie_Breadcrumb" xml:space="preserve">
+    <value>İçerik Yönetimi / Filmler</value>
+  </data>
+  <data name="Admin_Movie_Back" xml:space="preserve">
+    <value>Filmlere Dön</value>
+  </data>
+  <data name="Admin_Movie_BasicHint" xml:space="preserve">
+    <value>Başlık, kategori ve açıklama</value>
+  </data>
+  <data name="Admin_Movie_BasicInfo" xml:space="preserve">
+    <value>Temel Bilgiler</value>
+  </data>
+  <data name="Admin_Movie_Title" xml:space="preserve">
+    <value>Film Başlığı</value>
+  </data>
+  <data name="OriginalTitleLabel" xml:space="preserve">
+    <value>Orijinal Başlık</value>
+  </data>
+  <data name="Admin_Movie_SelectGenre" xml:space="preserve">
+    <value>Kategori seçin…</value>
+  </data>
+  <data name="Admin_Movie_Slogan" xml:space="preserve">
+    <value>Slogan</value>
+  </data>
+  <data name="Admin_Movie_ReleaseHint" xml:space="preserve">
+    <value>Tarih, süre, puan ve teknik bilgiler</value>
+  </data>
+  <data name="Admin_Movie_ReleaseInfo" xml:space="preserve">
+    <value>Yayın Bilgileri</value>
+  </data>
+  <data name="Admin_Movie_AgeG" xml:space="preserve">
+    <value>G – Genel izleyici</value>
+  </data>
+  <data name="Admin_Movie_AgePG" xml:space="preserve">
+    <value>PG – Aile rehberliği</value>
+  </data>
+  <data name="Admin_Movie_AgePG13" xml:space="preserve">
+    <value>PG-13 – 13 yaş üstü</value>
+  </data>
+  <data name="Admin_Movie_AgeR" xml:space="preserve">
+    <value>R – 17 yaş üstü</value>
+  </data>
+  <data name="Admin_Movie_AgeNC17" xml:space="preserve">
+    <value>NC-17 – Yalnızca yetişkin</value>
+  </data>
+  <data name="Admin_Movie_MediaHint" xml:space="preserve">
+    <value>Görsel ve video bağlantıları</value>
+  </data>
+  <data name="Admin_Movie_Media" xml:space="preserve">
+    <value>Medya</value>
+  </data>
+  <data name="Admin_Movie_PosterUrl" xml:space="preserve">
+    <value>Afiş URL</value>
+  </data>
+  <data name="Admin_Movie_Vertical" xml:space="preserve">
+    <value>Dikey (2:3)</value>
+  </data>
+  <data name="Admin_Movie_CoverUrl" xml:space="preserve">
+    <value>Kapak Görseli URL</value>
+  </data>
+  <data name="Admin_Movie_Horizontal" xml:space="preserve">
+    <value>Yatay (16:9)</value>
+  </data>
+  <data name="Admin_Movie_TrailerUrl" xml:space="preserve">
+    <value>Fragman URL</value>
+  </data>
+  <data name="Admin_Movie_VideoUrl" xml:space="preserve">
+    <value>Video URL</value>
+  </data>
+  <data name="Admin_Movie_Cast" xml:space="preserve">
+    <value>Oyuncu Kadrosu</value>
+  </data>
+  <data name="Admin_Movie_SelectActor" xml:space="preserve">
+    <value>Oyuncu Seç</value>
+  </data>
+  <data name="Admin_Movie_SelectActorOption" xml:space="preserve">
+    <value>Oyuncu seçin...</value>
+  </data>
+  <data name="Admin_Movie_AddToCast" xml:space="preserve">
+    <value>Kadroya Ekle</value>
+  </data>
+  <data name="Admin_Movie_SelectedActors" xml:space="preserve">
+    <value>Seçilen Oyuncular</value>
+  </data>
+  <data name="Admin_Movie_NoActorsAdded" xml:space="preserve">
+    <value>Henüz oyuncu eklenmedi.</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Admin_Movie_CharacterName" xml:space="preserve">
+    <value>Karakter Adı</value>
+  </data>
+  <data name="Admin_Movie_CharacterPlaceholder" xml:space="preserve">
+    <value>Örn. Cooper</value>
+  </data>
+  <data name="Admin_Movie_CastOrder" xml:space="preserve">
+    <value>Kadro Sırası</value>
+  </data>
+  <data name="Admin_Movie_LeadRole" xml:space="preserve">
+    <value>Başrol</value>
+  </data>
+  <data name="Admin_Movie_Preview" xml:space="preserve">
+    <value>Önizleme</value>
+  </data>
+  <data name="Admin_Movie_PublishSettings" xml:space="preserve">
+    <value>Yayın Ayarları</value>
+  </data>
+  <data name="Admin_Movie_HiddenHint" xml:space="preserve">
+    <value>Kapalıysa film sitede görünmez</value>
+  </data>
+  <data name="Admin_Movie_FeaturedHint" xml:space="preserve">
+    <value>Ana sayfa vitrininde gösterilir</value>
+  </data>
+  <data name="Admin_Movie_CreateDescription" xml:space="preserve">
+    <value>Kataloğa yeni bir film ekleyin. Yıldızlı alanlar zorunludur.</value>
+  </data>
+  <data name="Admin_Movie_OriginalHint" xml:space="preserve">
+    <value>Boşsa başlık kullanılır</value>
+  </data>
+  <data name="Admin_Movie_TitlePlaceholder" xml:space="preserve">
+    <value>ör. Yıldızlararası</value>
+  </data>
+  <data name="Admin_Movie_NoGenre" xml:space="preserve">
+    <value>Aktif kategori bulunamadı. Önce bir kategori ekleyin.</value>
+  </data>
+  <data name="Admin_Movie_SlugHint" xml:space="preserve">
+    <value>Otomatik oluşur</value>
+  </data>
+  <data name="Admin_Movie_TaglinePlaceholder" xml:space="preserve">
+    <value>ör. İnsanlık Dünya'da doğdu. Burada ölmek için değil.</value>
+  </data>
+  <data name="Admin_Movie_DescriptionPlaceholder" xml:space="preserve">
+    <value>Filmin kısa özeti…</value>
+  </data>
+  <data name="Admin_Movie_CastHint" xml:space="preserve">
+    <value>Filmde yer alan oyuncuları seçin ve karakter bilgilerini düzenleyin.</value>
+  </data>
+  <data name="Admin_Movie_NoActor" xml:space="preserve">
+    <value>Aktif oyuncu bulunamadı. Önce oyuncu ekleyin.</value>
+  </data>
+  <data name="Admin_Movie_PreviewHint" xml:space="preserve">
+    <value>Sitede böyle görünecek</value>
+  </data>
+  <data name="Admin_Movie_Save" xml:space="preserve">
+    <value>Filmi Kaydet</value>
+  </data>
+  <data name="Admin_Movie_CreateTitle" xml:space="preserve">
+    <value>Yeni Film Ekle</value>
+  </data>
+  <data name="Admin_Movie_TrendingHint" xml:space="preserve">
+    <value>"Trend Olanlar" listesinde gösterilir</value>
+  </data>
+  <data name="Admin_Movie_CharacterCountUnit" xml:space="preserve">
+    <value>karakter</value>
+  </data>
+  <data name="Admin_Movie_PreviewTitle" xml:space="preserve">
+    <value>Film başlığı</value>
+  </data>
+  <data name="Admin_Movie_ActorFallback" xml:space="preserve">
+    <value>Oyuncu #{0}</value>
+  </data>
+  <data name="Admin_Movie_Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Admin_Movie_UpdateHeading" xml:space="preserve">
+    <value>Filmi Güncelle</value>
+  </data>
+  <data name="Admin_Movie_NotFoundTitle" xml:space="preserve">
+    <value>Film Bulunamadı</value>
+  </data>
+  <data name="Admin_Movie_NotFoundText" xml:space="preserve">
+    <value>Düzenlemek istediğiniz film bulunamadı. Silinmiş olabilir.</value>
+  </data>
+  <data name="Admin_Movie_CastUpdateHint" xml:space="preserve">
+    <value>Mevcut oyuncuları düzenleyebilir veya yeni oyuncu ekleyebilirsiniz.</value>
+  </data>
+  <data name="Admin_Movie_LivePreviewHint" xml:space="preserve">
+    <value>Değişiklikler anında yansır</value>
+  </data>
+  <data name="Admin_Movie_RecordInfo" xml:space="preserve">
+    <value>Kayıt Bilgileri</value>
+  </data>
+  <data name="Admin_Movie_Id" xml:space="preserve">
+    <value>Film ID</value>
+  </data>
+  <data name="Admin_Movie_DeleteAction" xml:space="preserve">
+    <value>Filmi Sil</value>
+  </data>
+  <data name="Admin_Movie_DeleteHint" xml:space="preserve">
+    <value>Bu film kalıcı olarak silinir. Bu işlem geri alınamaz.</value>
+  </data>
+  <data name="Admin_Movie_UpdateDescription" xml:space="preserve">
+    <value>{0} filminin bilgilerini düzenleyin.</value>
+  </data>
+  <data name="Identity_DuplicateEmail" xml:space="preserve">
+    <value>Bu e-posta adresi zaten kullanılıyor.</value>
+  </data>
+  <data name="Identity_DuplicateUserName" xml:space="preserve">
+    <value>Bu kullanıcı adı zaten kullanılıyor.</value>
+  </data>
+  <data name="Identity_PasswordTooShort" xml:space="preserve">
+    <value>Şifre en az 8 karakter olmalıdır.</value>
+  </data>
+  <data name="Identity_PasswordRequiresDigit" xml:space="preserve">
+    <value>Şifreniz en az bir rakam içermelidir.</value>
+  </data>
+  <data name="Identity_PasswordRequiresUpper" xml:space="preserve">
+    <value>Şifreniz en az bir büyük harf içermelidir.</value>
+  </data>
+  <data name="Identity_PasswordRequiresLower" xml:space="preserve">
+    <value>Şifreniz en az bir küçük harf içermelidir.</value>
+  </data>
+  <data name="Identity_InvalidUserName" xml:space="preserve">
+    <value>Kullanıcı adı geçersiz karakterler içeriyor.</value>
+  </data>
+  <data name="Identity_InvalidEmail" xml:space="preserve">
+    <value>Geçerli bir e-posta adresi giriniz.</value>
+  </data>
+  <data name="Account_InvalidLogin" xml:space="preserve">
+    <value>E-posta adresi veya şifre hatalı.</value>
+  </data>
+  <data name="Account_LockedOut" xml:space="preserve">
+    <value>Çok fazla başarısız giriş denemesi. Lütfen daha sonra tekrar deneyiniz.</value>
+  </data>
+  <data name="ReviewMsg_UserNotFound" xml:space="preserve">
+    <value>Kullanıcı hesabı bulunamadı. Tekrar giriş yapınız.</value>
+  </data>
+  <data name="ReviewMsg_AccountInactive" xml:space="preserve">
+    <value>Hesabınız aktif olmadığı için yorum gönderemezsiniz.</value>
+  </data>
+  <data name="ReviewMsg_Submitted" xml:space="preserve">
+    <value>Yorumunuz başarıyla gönderildi. Admin onayından sonra yayınlanacaktır.</value>
+  </data>
+  <data name="ReviewMsg_SaveFailed" xml:space="preserve">
+    <value>Yorumunuz kaydedilemedi. Bu film için daha önce yorum göndermiş olabilirsiniz.</value>
+  </data>
+  <data name="AI_InvalidRequest" xml:space="preserve">
+    <value>Lütfen geçerli bir istek gönderin.</value>
+  </data>
+  <data name="AI_MovieNotFound" xml:space="preserve">
+    <value>Film bulunamadı.</value>
+  </data>
+  <data name="AI_EnterQuestion" xml:space="preserve">
+    <value>Lütfen bir soru yazın.</value>
+  </data>
+  <data name="AI_Unavailable" xml:space="preserve">
+    <value>CineVerse AI şu anda kullanılamıyor. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="AI_InvalidMovieRequest" xml:space="preserve">
+    <value>Lütfen geçerli bir film isteği yazın.</value>
+  </data>
+  <data name="AI_RecommendationsReady" xml:space="preserve">
+    <value>Öneriler hazır.</value>
+  </data>
+  <data name="AI_NoMatches" xml:space="preserve">
+    <value>Eşleşen film bulunamadı.</value>
+  </data>
+  <data name="AI_RecommendationsUnavailable" xml:space="preserve">
+    <value>Yapay zekâ önerileri şu anda kullanılamıyor. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="ActorMsg_Added" xml:space="preserve">
+    <value>Oyuncu başarıyla eklendi.</value>
+  </data>
+  <data name="ActorMsg_Updated" xml:space="preserve">
+    <value>Oyuncu başarıyla güncellendi.</value>
+  </data>
+  <data name="ActorMsg_Activated" xml:space="preserve">
+    <value>Oyuncu aktifleştirildi.</value>
+  </data>
+  <data name="ActorMsg_Deactivated" xml:space="preserve">
+    <value>Oyuncu pasife alındı.</value>
+  </data>
+  <data name="ActorMsg_DeleteBlocked" xml:space="preserve">
+    <value>Filmlerde rol alan oyuncu silinemez.</value>
+  </data>
+  <data name="ActorMsg_Deleted" xml:space="preserve">
+    <value>Oyuncu silindi.</value>
+  </data>
+  <data name="MovieMsg_DuplicateActor" xml:space="preserve">
+    <value>Aynı oyuncu kadroya birden fazla eklenemez.</value>
+  </data>
+  <data name="MovieMsg_ActorUnavailable" xml:space="preserve">
+    <value>Seçilen oyunculardan biri bulunamadı veya pasif durumda.</value>
+  </data>
+  <data name="Common_UserFallback" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="Validation_EmailAddressRequired" xml:space="preserve">
+    <value>E-posta adresi zorunludur.</value>
+  </data>
+  <data name="Validation_EmailInvalid" xml:space="preserve">
+    <value>Geçerli bir e-posta adresi giriniz.</value>
+  </data>
+  <data name="Validation_PasswordRequired" xml:space="preserve">
+    <value>Şifre zorunludur.</value>
+  </data>
+  <data name="Validation_FullNameFieldRequired" xml:space="preserve">
+    <value>Ad soyad alanı zorunludur.</value>
+  </data>
+  <data name="Validation_PasswordFieldRequired" xml:space="preserve">
+    <value>Şifre alanı zorunludur.</value>
+  </data>
+  <data name="Validation_ConfirmPasswordRequired" xml:space="preserve">
+    <value>Şifre tekrarı zorunludur.</value>
+  </data>
+  <data name="Validation_PasswordMismatch" xml:space="preserve">
+    <value>Şifreler eşleşmiyor.</value>
+  </data>
+  <data name="Validation_ReviewTitleRequired" xml:space="preserve">
+    <value>Yorum başlığı zorunludur.</value>
+  </data>
+  <data name="Validation_ReviewTitleLength" xml:space="preserve">
+    <value>Başlık 5-100 karakter arasında olmalıdır.</value>
+  </data>
+  <data name="Validation_ReviewTextRequired" xml:space="preserve">
+    <value>Yorum metni zorunludur.</value>
+  </data>
+  <data name="Validation_ReviewTextLength" xml:space="preserve">
+    <value>Yorum 20-2000 karakter arasında olmalıdır.</value>
+  </data>
+  <data name="Validation_RatingRange" xml:space="preserve">
+    <value>Puan 1 ile 10 arasında olmalıdır.</value>
+  </data>
+  <data name="Validation_FullNameRequired" xml:space="preserve">
+    <value>Ad soyad zorunludur.</value>
+  </data>
+  <data name="Validation_UserNameRequired" xml:space="preserve">
+    <value>Kullanıcı adı zorunludur.</value>
+  </data>
+  <data name="Validation_EmailRequired" xml:space="preserve">
+    <value>E-posta zorunludur.</value>
+  </data>
+  <data name="Validation_EmailInvalidShort" xml:space="preserve">
+    <value>Geçerli bir e-posta girin.</value>
+  </data>
+  <data name="Pdf_Title" xml:space="preserve">
+    <value>CineVerse Film Listesi Raporu</value>
+  </data>
+  <data name="Pdf_ReportDate" xml:space="preserve">
+    <value>Rapor tarihi: {0}</value>
+  </data>
+  <data name="Pdf_TotalMovies" xml:space="preserve">
+    <value>Toplam film: {0}</value>
+  </data>
+  <data name="Pdf_MovieName" xml:space="preserve">
+    <value>Film Adı</value>
+  </data>
+  <data name="Pdf_Genre" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Pdf_ReleaseDate" xml:space="preserve">
+    <value>Yayın Tarihi</value>
+  </data>
+  <data name="Pdf_Duration" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="Pdf_Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Pdf_Page" xml:space="preserve">
+    <value>Sayfa</value>
+  </data>
+  <data name="Account_AccessDeniedTitle" xml:space="preserve">
+    <value>Erişim Engellendi</value>
+  </data>
+  <data name="Account_AccessDeniedText" xml:space="preserve">
+    <value>Bu sayfaya erişmek için gerekli yetkiye sahip değilsiniz.</value>
+  </data>
+  <data name="Account_BackHome" xml:space="preserve">
+    <value>Ana Sayfaya Dön</value>
+  </data>
+  <data name="Account_WelcomeBack" xml:space="preserve">
+    <value>Tekrar Hoş Geldin</value>
+  </data>
+  <data name="Account_LoginSubtitle" xml:space="preserve">
+    <value>Hesabına giriş yaparak film deneyimine devam et.</value>
+  </data>
+  <data name="Account_Email" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="Account_EmailPlaceholder" xml:space="preserve">
+    <value>ornek@mail.com</value>
+  </data>
+  <data name="Account_Password" xml:space="preserve">
+    <value>Şifre</value>
+  </data>
+  <data name="Account_PasswordPlaceholder" xml:space="preserve">
+    <value>Şifrenizi giriniz</value>
+  </data>
+  <data name="Account_RememberMe" xml:space="preserve">
+    <value>Beni Hatırla</value>
+  </data>
+  <data name="Account_NoAccount" xml:space="preserve">
+    <value>Henüz hesabın yok mu?</value>
+  </data>
+  <data name="Account_EndSession" xml:space="preserve">
+    <value>Oturumu Kapat</value>
+  </data>
+  <data name="Account_CreateAccount" xml:space="preserve">
+    <value>Hesap Oluştur</value>
+  </data>
+  <data name="Account_RegisterSubtitle" xml:space="preserve">
+    <value>CineVerse dünyasına katıl ve film deneyimini keşfet.</value>
+  </data>
+  <data name="Account_FullName" xml:space="preserve">
+    <value>Ad Soyad</value>
+  </data>
+  <data name="Account_FullNamePlaceholder" xml:space="preserve">
+    <value>Adınız ve soyadınız</value>
+  </data>
+  <data name="Account_NewPasswordPlaceholder" xml:space="preserve">
+    <value>En az 8 karakter</value>
+  </data>
+  <data name="Account_ConfirmPassword" xml:space="preserve">
+    <value>Şifre Tekrarı</value>
+  </data>
+  <data name="Account_ConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>Şifrenizi tekrar giriniz</value>
+  </data>
+  <data name="Account_HaveAccount" xml:space="preserve">
+    <value>Zaten hesabın var mı?</value>
+  </data>
+  <data name="Privacy_Text" xml:space="preserve">
+    <value>Sitenizin gizlilik politikasını açıklamak için bu sayfayı kullanın.</value>
+  </data>
+  <data name="Privacy_Title" xml:space="preserve">
+    <value>Gizlilik Politikası</value>
+  </data>
+  <data name="MovieDetail_NotFoundTitle" xml:space="preserve">
+    <value>Film Bulunamadı</value>
+  </data>
+  <data name="MovieDetail_NotFoundText" xml:space="preserve">
+    <value>Aradığınız filmi bulamadık. Kaldırılmış olabilir ya da bağlantı hatalı olabilir.</value>
+  </data>
+  <data name="MovieDetail_BackToMovies" xml:space="preserve">
+    <value>Filmlere Dön</value>
+  </data>
+  <data name="MovieDetail_GoHome" xml:space="preserve">
+    <value>Ana Sayfaya Git</value>
+  </data>
+  <data name="Movies_ExitAiPicks" xml:space="preserve">
+    <value>Yapay zekâ seçimlerinden çık</value>
+  </data>
+  <data name="Error_Heading" xml:space="preserve">
+    <value>Hata.</value>
+  </data>
+  <data name="Error_Processing" xml:space="preserve">
+    <value>İsteğiniz işlenirken bir hata oluştu.</value>
+  </data>
+  <data name="Error_RequestId" xml:space="preserve">
+    <value>İstek Kimliği:</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="Home_ContinueWatching" xml:space="preserve">
+    <value>İzlemeye Devam Et</value>
+  </data>
+  <data name="Home_ContinueLeft" xml:space="preserve">
+    <value>İzlemeye devam et listesini sola kaydır</value>
+  </data>
+  <data name="Home_ContinueRight" xml:space="preserve">
+    <value>İzlemeye devam et listesini sağa kaydır</value>
+  </data>
+  <data name="Home_ThumbnailAlt" xml:space="preserve">
+    <value>{0} küçük resmi</value>
+  </data>
+  <data name="Home_Resume" xml:space="preserve">
+    <value>{0} izlemeye devam et</value>
+  </data>
+  <data name="Home_MinutesLeft" xml:space="preserve">
+    <value>{0} dk kaldı</value>
+  </data>
+  <data name="Home_HoursMinutesLeft" xml:space="preserve">
+    <value>{0} sa {1} dk kaldı</value>
+  </data>
+  <data name="Home_Watched" xml:space="preserve">
+    <value>%{0} izlendi</value>
+  </data>
+  <data name="Home_MovieYear" xml:space="preserve">
+    <value>Film · {0}</value>
+  </data>
+  <data name="Home_MoreInfoAbout" xml:space="preserve">
+    <value>{0} hakkında daha fazla bilgi</value>
+  </data>
+  <data name="Home_PlayTrailer" xml:space="preserve">
+    <value>Fragmanı oynat</value>
+  </data>
+  <data name="Home_LoadingTrailer" xml:space="preserve">
+    <value>Fragman yükleniyor…</value>
+  </data>
+  <data name="Home_PreviewTitle" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="Home_ClosePreview" xml:space="preserve">
+    <value>Önizlemeyi kapat</value>
+  </data>
+  <data name="Home_TopTen" xml:space="preserve">
+    <value>En İyi 10</value>
+  </data>
+  <data name="Site_Title" xml:space="preserve">
+    <value>CineVerse – 4K Film ve Dizi</value>
+  </data>
+  <data name="AI_Beyond" xml:space="preserve">
+    <value>Perdenin Ötesi</value>
+  </data>
+  <data name="AI_Tagline" xml:space="preserve">
+    <value>Yapay zekâ destekli film analizi ve yorumları.</value>
+  </data>
+  <data name="AI_AskPlaceholder" xml:space="preserve">
+    <value>Bu film hakkında dilediğini sor...</value>
+  </data>
+  <data name="AI_Ask" xml:space="preserve">
+    <value>Yapay Zekâya Sor</value>
+  </data>
+  <data name="AI_Suggested" xml:space="preserve">
+    <value>Önerilen sorular</value>
+  </data>
+  <data name="AI_Q1" xml:space="preserve">
+    <value>Bu film neden başyapıt sayılıyor?</value>
+  </data>
+  <data name="AI_Q2" xml:space="preserve">
+    <value>Benzer filmler hangileri?</value>
+  </data>
+  <data name="AI_Q3" xml:space="preserve">
+    <value>Bu film ailece izlemeye uygun mu?</value>
+  </data>
+  <data name="AI_Q4" xml:space="preserve">
+    <value>Filmin sonunu açıkla.</value>
+  </data>
+  <data name="AI_Insights" xml:space="preserve">
+    <value>Yapay zekâ yorumları</value>
+  </data>
+  <data name="AI_ShouldWatch" xml:space="preserve">
+    <value>Bunu İzlemeli miyim?</value>
+  </data>
+  <data name="AI_ShouldWatchText" xml:space="preserve">
+    <value>Kimlerin neden seveceğine dair spoiler içermeyen bir değerlendirme.</value>
+  </data>
+  <data name="AI_Generate" xml:space="preserve">
+    <value>Yorum oluştur</value>
+  </data>
+  <data name="AI_Similar" xml:space="preserve">
+    <value>Zevkime Uygun Benzer Filmler</value>
+  </data>
+  <data name="AI_SimilarText" xml:space="preserve">
+    <value>Ortak tür, atmosfer ve tarza göre eşleşen seçimler.</value>
+  </data>
+  <data name="AI_FindMatches" xml:space="preserve">
+    <value>Eşleşenleri bul</value>
+  </data>
+  <data name="AI_Details" xml:space="preserve">
+    <value>Gizli Detaylar ve Sürprizler</value>
+  </data>
+  <data name="AI_DetailsText" xml:space="preserve">
+    <value>Kamera arkası bilgileri ve gizli detaylar.</value>
+  </data>
+  <data name="AI_Reveal" xml:space="preserve">
+    <value>Detayları göster</value>
+  </data>
+  <data name="AI_Spoilers" xml:space="preserve">
+    <value>Spoiler içerir</value>
+  </data>
+  <data name="AI_Explain" xml:space="preserve">
+    <value>Filmi Açıkla</value>
+  </data>
+  <data name="AI_ExplainText" xml:space="preserve">
+    <value>Hikâyeye, finaline ve fikirlerine daha derin bir bakış.</value>
+  </data>
+  <data name="AI_ExplainAction" xml:space="preserve">
+    <value>Açıkla</value>
+  </data>
+  <data name="AI_Disclaimer" xml:space="preserve">
+    <value>Yorumlar yapay zekâ tarafından üretilmiştir ve öznel olabilir.</value>
+  </data>
+  <data name="AI_Discover" xml:space="preserve">
+    <value>{0} filminin gizli katmanlarını CineVerse AI ile keşfet.</value>
+  </data>
+  <data name="AI_AskAbout" xml:space="preserve">
+    <value>{0} hakkında dilediğini sor</value>
+  </data>
+  <data name="Related_Title" xml:space="preserve">
+    <value>Benzer Yapımlar</value>
+  </data>
+  <data name="Related_Left" xml:space="preserve">
+    <value>Önerileri sola kaydır</value>
+  </data>
+  <data name="Related_Right" xml:space="preserve">
+    <value>Önerileri sağa kaydır</value>
+  </data>
+  <data name="Related_Watch" xml:space="preserve">
+    <value>İzle</value>
+  </data>
+  <data name="Related_None" xml:space="preserve">
+    <value>Şu anda benzer film bulunmuyor.</value>
+  </data>
+  <data name="MoviePosterAlt" xml:space="preserve">
+    <value>{0} ({1}) film afişi</value>
+  </data>
+  <data name="ImdbRatingAria" xml:space="preserve">
+    <value>IMDb puanı 10 üzerinden {0}</value>
+  </data>
+  <data name="AIPick_Title" xml:space="preserve">
+    <value>Ne İzleyeceğine Karar Veremedin mi?</value>
+  </data>
+  <data name="AIPick_Text" xml:space="preserve">
+    <value>Canının ne çektiğini anlat, CineVerse AI sıradaki favori filmini bulsun.</value>
+  </data>
+  <data name="AIPick_Label" xml:space="preserve">
+    <value>Ne izlemek istediğini anlat</value>
+  </data>
+  <data name="AIPick_Placeholder" xml:space="preserve">
+    <value>ör. Beni ağlatacak zekice bir uzay filmi</value>
+  </data>
+  <data name="AIPick_Button" xml:space="preserve">
+    <value>Film Keşfet</value>
+  </data>
+  <data name="AIPick_Suggested" xml:space="preserve">
+    <value>Örnek istekler</value>
+  </data>
+  <data name="AIPick_P1" xml:space="preserve">
+    <value>Zihin yakan bilim kurgu filmleri</value>
+  </data>
+  <data name="AIPick_P2" xml:space="preserve">
+    <value>Bu gece izlenecek bir şey</value>
+  </data>
+  <data name="AIPick_P3" xml:space="preserve">
+    <value>En iyi psikolojik gerilimler</value>
+  </data>
+  <data name="AIPick_P4" xml:space="preserve">
+    <value>İçini ısıtan komediler</value>
+  </data>
+  <data name="AIPick_P5" xml:space="preserve">
+    <value>90 dakikadan kısa gizli cevherler</value>
+  </data>
+  <data name="Ratings_Community" xml:space="preserve">
+    <value>Topluluk</value>
+  </data>
+  <data name="Ratings_Title" xml:space="preserve">
+    <value>Puanlar ve Yorumlar</value>
+  </data>
+  <data name="Ratings_CineVerse" xml:space="preserve">
+    <value>CineVerse Topluluğu</value>
+  </data>
+  <data name="Ratings_AverageAria" xml:space="preserve">
+    <value>Topluluk ortalama puanı</value>
+  </data>
+  <data name="Ratings_Approved" xml:space="preserve">
+    <value>onaylı puan ve yorum</value>
+  </data>
+  <data name="Ratings_Imdb" xml:space="preserve">
+    <value>IMDb puanı</value>
+  </data>
+  <data name="Ratings_Distribution" xml:space="preserve">
+    <value>Puan Dağılımı</value>
+  </data>
+  <data name="Ratings_NoDistribution" xml:space="preserve">
+    <value>Puan dağılımı ilk onaylı yorumdan sonra görünecek.</value>
+  </data>
+  <data name="Ratings_UserReviews" xml:space="preserve">
+    <value>Kullanıcı Yorumları</value>
+  </data>
+  <data name="Ratings_SignInToReview" xml:space="preserve">
+    <value>Yorum Yazmak İçin Giriş Yap</value>
+  </data>
+  <data name="Ratings_Write" xml:space="preserve">
+    <value>Yorum Yaz</value>
+  </data>
+  <data name="Ratings_Unavailable" xml:space="preserve">
+    <value>Yorum Yapılamıyor</value>
+  </data>
+  <data name="Ratings_Pending" xml:space="preserve">
+    <value>Yorumunuz Onay Bekliyor</value>
+  </data>
+  <data name="Ratings_AlreadyReviewed" xml:space="preserve">
+    <value>Bu Filmi Yorumladınız</value>
+  </data>
+  <data name="Ratings_NoneTitle" xml:space="preserve">
+    <value>Henüz onaylı yorum yok</value>
+  </data>
+  <data name="Ratings_NoneText" xml:space="preserve">
+    <value>Bu film hakkındaki düşüncelerini ilk sen paylaş.</value>
+  </data>
+  <data name="Ratings_You" xml:space="preserve">
+    <value>Sen</value>
+  </data>
+  <data name="Ratings_Spoiler" xml:space="preserve">
+    <value>Spoiler</value>
+  </data>
+  <data name="Ratings_RevealSpoiler" xml:space="preserve">
+    <value>Spoiler İçeriği Göster</value>
+  </data>
+  <data name="Ratings_BarTitle" xml:space="preserve">
+    <value>{0}/10: {1} puan</value>
+  </data>
+  <data name="Ratings_StarsAria" xml:space="preserve">
+    <value>{0} yıldız: {1}</value>
+  </data>
+  <data name="Ratings_RatedAria" xml:space="preserve">
+    <value>10 üzerinden {0} puan</value>
+  </data>
+  <data name="Ratings_DefaultUser" xml:space="preserve">
+    <value>CineVerse Kullanıcısı</value>
+  </data>
+  <data name="Player_Demo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Player_Playback" xml:space="preserve">
+    <value>Oynatma</value>
+  </data>
+  <data name="Player_NotMovie" xml:space="preserve">
+    <value>· Gerçek film değil</value>
+  </data>
+  <data name="Cast_FullTitle" xml:space="preserve">
+    <value>Tüm Kadro · {0}</value>
+  </data>
+  <data name="Cast_Portrait" xml:space="preserve">
+    <value>{0} portresi</value>
+  </data>
+  <data name="Cast_Voice" xml:space="preserve">
+    <value>(ses)</value>
+  </data>
+  <data name="Review_OutOfTen" xml:space="preserve">
+    <value>10 üzerinden {0}</value>
+  </data>
+  <data name="Trailer_WontPlay" xml:space="preserve">
+    <value>Fragman açılmıyor mu? YouTube'da aç</value>
+  </data>
+  <data name="Player_Loading" xml:space="preserve">
+    <value>Yükleniyor</value>
+  </data>
+  <data name="Player_Play" xml:space="preserve">
+    <value>Oynat</value>
+  </data>
+  <data name="Player_AutoplayHint" xml:space="preserve">
+    <value>Demo videoyu başlatmak için oynat düğmesine basın</value>
+  </data>
+  <data name="Player_Unavailable" xml:space="preserve">
+    <value>Video oynatılamıyor</value>
+  </data>
+  <data name="Player_ErrorText" xml:space="preserve">
+    <value>Demo video yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="Player_Retry" xml:space="preserve">
+    <value>Tekrar Dene</value>
+  </data>
+  <data name="Player_Close" xml:space="preserve">
+    <value>Oynatıcıyı Kapat</value>
+  </data>
+  <data name="Player_NativeBar" xml:space="preserve">
+    <value>Standart tarayıcı kontrolleri kullanılıyor · Demo oynatma</value>
+  </data>
+  <data name="Player_CloseAria" xml:space="preserve">
+    <value>Oynatıcıyı kapat</value>
+  </data>
+  <data name="Player_Back" xml:space="preserve">
+    <value>Film detaylarına dön</value>
+  </data>
+  <data name="Player_DemoTitle" xml:space="preserve">
+    <value>Bu, gerçek film değil, telifsiz bir tanıtım videosudur</value>
+  </data>
+  <data name="Player_Seek" xml:space="preserve">
+    <value>Videoda ilerle</value>
+  </data>
+  <data name="Player_PlayK" xml:space="preserve">
+    <value>Oynat (K)</value>
+  </data>
+  <data name="Player_Rewind" xml:space="preserve">
+    <value>10 saniye geri (Sol ok)</value>
+  </data>
+  <data name="Player_Forward" xml:space="preserve">
+    <value>10 saniye ileri (Sağ ok)</value>
+  </data>
+  <data name="Player_Mute" xml:space="preserve">
+    <value>Sesi kapat (M)</value>
+  </data>
+  <data name="Player_Volume" xml:space="preserve">
+    <value>Ses düzeyi</value>
+  </data>
+  <data name="Player_Subtitles" xml:space="preserve">
+    <value>Altyazı</value>
+  </data>
+  <data name="Player_SettingsAria" xml:space="preserve">
+    <value>Ayarlar: hız, altyazı ve kalite</value>
+  </data>
+  <data name="Player_Pip" xml:space="preserve">
+    <value>Pencere içinde pencere</value>
+  </data>
+  <data name="Player_Fullscreen" xml:space="preserve">
+    <value>Tam ekran (F)</value>
+  </data>
+  <data name="Player_Settings" xml:space="preserve">
+    <value>Oynatıcı ayarları</value>
+  </data>
+  <data name="Player_Speed" xml:space="preserve">
+    <value>Oynatma Hızı</value>
+  </data>
+  <data name="Player_Normal" xml:space="preserve">
+    <value>Normal (1x)</value>
+  </data>
+  <data name="Player_Off" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Player_DemoLabel" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Player_DemoSubs" xml:space="preserve">
+    <value>Demo altyazılar bu prototip için oluşturulmuştur.</value>
+  </data>
+  <data name="Player_Quality" xml:space="preserve">
+    <value>Kalite</value>
+  </data>
+  <data name="Player_NotInDemo" xml:space="preserve">
+    <value>Demoda yok</value>
+  </data>
+  <data name="Player_QualityNote" xml:space="preserve">
+    <value>Yalnızca demo kaynağının çözünürlüğü kullanılabilir.</value>
+  </data>
+  <data name="Trailer_Title" xml:space="preserve">
+    <value>Fragman</value>
+  </data>
+  <data name="Trailer_Close" xml:space="preserve">
+    <value>Fragmanı kapat</value>
+  </data>
+  <data name="Trailer_YouTube" xml:space="preserve">
+    <value>YouTube'da İzle</value>
+  </data>
+  <data name="Trailer_Fallback" xml:space="preserve">
+    <value>Bu video burada gösterilemiyor. YouTube'da açabilirsiniz.</value>
+  </data>
+  <data name="Trailer_Official" xml:space="preserve">
+    <value>Resmî Fragmanı İzle</value>
+  </data>
+  <data name="Trailer_Note" xml:space="preserve">
+    <value>Resmî stüdyo fragmanı · İzleme geçmişinizi etkilemez</value>
+  </data>
+  <data name="Review_YourRating" xml:space="preserve">
+    <value>Puanın</value>
+  </data>
+  <data name="Review_ChooseRating" xml:space="preserve">
+    <value>Lütfen 1 ile 10 arasında bir puan seçin.</value>
+  </data>
+  <data name="Review_TitleLabel" xml:space="preserve">
+    <value>Yorum başlığı</value>
+  </data>
+  <data name="Review_TitlePlaceholder" xml:space="preserve">
+    <value>Düşüncelerini tek cümleyle özetle</value>
+  </data>
+  <data name="Review_TitleError" xml:space="preserve">
+    <value>Yorum başlığı zorunludur (5–100 karakter).</value>
+  </data>
+  <data name="Review_YourReview" xml:space="preserve">
+    <value>Yorumun</value>
+  </data>
+  <data name="Review_TextPlaceholder" xml:space="preserve">
+    <value>Neleri beğendin? Neleri beğenmedin?</value>
+  </data>
+  <data name="Review_Minimum" xml:space="preserve">
+    <value>En az 20 karakter</value>
+  </data>
+  <data name="Review_TextError" xml:space="preserve">
+    <value>Yorumunuz en az 20 karakter olmalıdır.</value>
+  </data>
+  <data name="Review_HasSpoiler" xml:space="preserve">
+    <value>Bu yorum spoiler içeriyor</value>
+  </data>
+  <data name="Review_Submit" xml:space="preserve">
+    <value>Yorumu Gönder</value>
+  </data>
+  <data name="Share_Link" xml:space="preserve">
+    <value>Film bağlantısı</value>
+  </data>
+  <data name="Share_Blocked" xml:space="preserve">
+    <value>Tarayıcınız otomatik kopyalamayı engelledi. Bağlantıyı seçip elle kopyalayın.</value>
+  </data>
+  <data name="Lightbox_Title" xml:space="preserve">
+    <value>Görsel galerisi</value>
+  </data>
+  <data name="Lightbox_Close" xml:space="preserve">
+    <value>Galeriyi kapat</value>
+  </data>
+  <data name="Lightbox_Prev" xml:space="preserve">
+    <value>Önceki görsel</value>
+  </data>
+  <data name="Lightbox_Next" xml:space="preserve">
+    <value>Sonraki görsel</value>
+  </data>
+  <data name="Library_Title" xml:space="preserve">
+    <value>Kitaplığım</value>
+  </data>
+  <data name="Library_Favorites" xml:space="preserve">
+    <value>Favoriler</value>
+  </data>
+  <data name="Library_Empty" xml:space="preserve">
+    <value>Listen boş</value>
+  </data>
+  <data name="Library_EmptyHint" xml:space="preserve">
+    <value>Buraya kaydetmek için bir yapımın + simgesine dokun.</value>
+  </data>
+  <data name="Common_BackToTop" xml:space="preserve">
+    <value>Yukarı dön</value>
+  </data>
+  <data name="Review_Helpful" xml:space="preserve">
+    <value>Faydalı</value>
+  </data>
+  <data name="Js_Actor_PrevPage" xml:space="preserve">
+    <value>Önceki sayfa</value>
+  </data>
+  <data name="Js_Actor_NextPage" xml:space="preserve">
+    <value>Sonraki sayfa</value>
+  </data>
+  <data name="Js_Actor_PageNumber" xml:space="preserve">
+    <value>{0}. sayfa</value>
+  </data>
+  <data name="Js_Actor_ListInfo" xml:space="preserve">
+    <value>{0} oyuncudan {1}–{2} arası gösteriliyor</value>
+  </data>
+  <data name="Js_Actor_ListEmpty" xml:space="preserve">
+    <value>Gösterilecek oyuncu yok</value>
+  </data>
+  <data name="Js_Actor_DeleteBlockedTitle" xml:space="preserve">
+    <value>Bu oyuncu silinemez</value>
+  </data>
+  <data name="Js_Actor_DeleteTitle" xml:space="preserve">
+    <value>Oyuncu silinsin mi?</value>
+  </data>
+  <data name="Js_Actor_DeleteBlockedMessage" xml:space="preserve">
+    <value>Oyuncunun film ilişkileri bulunuyor.</value>
+  </data>
+  <data name="Js_Actor_DeleteMessage" xml:space="preserve">
+    <value>Bu işlem geri alınamaz.</value>
+  </data>
+  <data name="Js_AiRecommendationsFor" xml:space="preserve">
+    <value>Şunun için öneriler: </value>
+  </data>
+  <data name="Js_AiNoMovie" xml:space="preserve">
+    <value>Mevcut kataloğumuzda uygun bir film bulamadık. Başka bir açıklama deneyin.</value>
+  </data>
+  <data name="Js_AiPromptLength" xml:space="preserve">
+    <value>Lütfen 3 ile 140 karakter arasında bir istek girin.</value>
+  </data>
+  <data name="Js_AiFinding" xml:space="preserve">
+    <value>Filmler aranıyor...</value>
+  </data>
+  <data name="Js_AiSearching" xml:space="preserve">
+    <value>CineVerse AI film kataloğunu tarıyor...</value>
+  </data>
+  <data name="Js_AiLimit" xml:space="preserve">
+    <value>Öneri sınırına ulaştınız. Lütfen kısa süre sonra tekrar deneyin.</value>
+  </data>
+  <data name="Js_AiUnexpectedRecommendation" xml:space="preserve">
+    <value>Öneri servisi beklenmeyen bir yanıt döndürdü.</value>
+  </data>
+  <data name="Js_AiRecommendationFailed" xml:space="preserve">
+    <value>Öneriler oluşturulamadı.</value>
+  </data>
+  <data name="Js_AiGenericError" xml:space="preserve">
+    <value>Bir şeyler ters gitti. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="Js_PosterAlt" xml:space="preserve">
+    <value>{0} afişi</value>
+  </data>
+  <data name="Js_AiAnswerTitle" xml:space="preserve">
+    <value>CineVerse AI Yanıtı</value>
+  </data>
+  <data name="Js_AiWatchTitle" xml:space="preserve">
+    <value>Bunu İzlemeli miyim?</value>
+  </data>
+  <data name="Js_AiSimilarTitle" xml:space="preserve">
+    <value>Sana Benzer Filmler</value>
+  </data>
+  <data name="Js_AiDetailsTitle" xml:space="preserve">
+    <value>Gizli Detaylar ve Sürprizler</value>
+  </data>
+  <data name="Js_AiExplainTitle" xml:space="preserve">
+    <value>Filmi Açıkla</value>
+  </data>
+  <data name="Js_AiThinking" xml:space="preserve">
+    <value>Düşünüyor...</value>
+  </data>
+  <data name="Js_AiRecommendedMovies" xml:space="preserve">
+    <value>Önerilen Filmler</value>
+  </data>
+  <data name="Js_AiQuestionTooLong" xml:space="preserve">
+    <value>Sorunuz 160 karakteri geçemez.</value>
+  </data>
+  <data name="Js_AiQuestionRequired" xml:space="preserve">
+    <value>Lütfen bir soru yazın.</value>
+  </data>
+  <data name="Js_AiAnalyzingMovie" xml:space="preserve">
+    <value>CineVerse AI bu filmi analiz ediyor...</value>
+  </data>
+  <data name="Js_AiUnexpectedService" xml:space="preserve">
+    <value>Yapay zekâ servisi beklenmeyen bir yanıt döndürdü.</value>
+  </data>
+  <data name="Js_AiTooManyRequests" xml:space="preserve">
+    <value>Çok fazla istek gönderildi. Lütfen kısa süre sonra tekrar deneyin.</value>
+  </data>
+  <data name="Js_AiAnalysisFailed" xml:space="preserve">
+    <value>Yapay zekâ analizi tamamlanamadı.</value>
+  </data>
+  <data name="Js_AiUnavailable" xml:space="preserve">
+    <value>CineVerse AI şu anda kullanılamıyor.</value>
+  </data>
+  <data name="Js_AddToMyList" xml:space="preserve">
+    <value>Listeme ekle</value>
+  </data>
+  <data name="Js_RemoveFromMyList" xml:space="preserve">
+    <value>Listemden çıkar</value>
+  </data>
+  <data name="Js_AddToFavoritesLabel" xml:space="preserve">
+    <value>{0} filmini favorilere ekle</value>
+  </data>
+  <data name="Js_RemoveFromFavoritesLabel" xml:space="preserve">
+    <value>{0} filmini favorilerden çıkar</value>
+  </data>
+  <data name="Js_AddedToFavorites" xml:space="preserve">
+    <value>Favorilere eklendi</value>
+  </data>
+  <data name="Js_RemovedFromFavorites" xml:space="preserve">
+    <value>Favorilerden çıkarıldı</value>
+  </data>
+  <data name="Js_AddedToMyList" xml:space="preserve">
+    <value>Listeme eklendi</value>
+  </data>
+  <data name="Js_RemovedFromMyList" xml:space="preserve">
+    <value>Listemden çıkarıldı</value>
+  </data>
+  <data name="Js_TitleAddedToFavorites" xml:space="preserve">
+    <value>{0} favorilere eklendi.</value>
+  </data>
+  <data name="Js_TitleRemovedFromFavorites" xml:space="preserve">
+    <value>{0} favorilerden çıkarıldı.</value>
+  </data>
+  <data name="Js_TitleAddedToMyList" xml:space="preserve">
+    <value>{0} listene eklendi.</value>
+  </data>
+  <data name="Js_TitleRemovedFromMyList" xml:space="preserve">
+    <value>{0} listenden çıkarıldı.</value>
+  </data>
+  <data name="Js_WatchlistUpdatedTitle" xml:space="preserve">
+    <value>İzleme listen güncellendi</value>
+  </data>
+  <data name="Js_WatchlistUpdated" xml:space="preserve">
+    <value>İzleme listen güncellendi.</value>
+  </data>
+  <data name="Js_UnknownTitle" xml:space="preserve">
+    <value>Yapım</value>
+  </data>
+  <data name="Js_SavedTitle" xml:space="preserve">
+    <value>Kaydedilen yapım</value>
+  </data>
+  <data name="Js_Movie" xml:space="preserve">
+    <value>Film</value>
+  </data>
+  <data name="Js_Series" xml:space="preserve">
+    <value>Dizi</value>
+  </data>
+  <data name="Js_TvSeries" xml:space="preserve">
+    <value>TV Dizisi</value>
+  </data>
+  <data name="Js_NoFavorites" xml:space="preserve">
+    <value>Henüz favori yok</value>
+  </data>
+  <data name="Js_ListEmpty" xml:space="preserve">
+    <value>Listen boş</value>
+  </data>
+  <data name="Js_ListHintHeart" xml:space="preserve">
+    <value>Kaydetmek istediğin yapımdaki kalp simgesine dokun.</value>
+  </data>
+  <data name="Js_ListHintPlus" xml:space="preserve">
+    <value>Kaydetmek istediğin yapımdaki + simgesine dokun.</value>
+  </data>
+  <data name="Js_RemoveItem" xml:space="preserve">
+    <value>{0} yapımını kaldır</value>
+  </data>
+  <data name="Js_Dismiss" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Js_HoursMinutes" xml:space="preserve">
+    <value>{0} sa {1} dk</value>
+  </data>
+  <data name="Js_Minutes" xml:space="preserve">
+    <value>{0} dk</value>
+  </data>
+  <data name="Js_OneSeason" xml:space="preserve">
+    <value>{0} Sezon</value>
+  </data>
+  <data name="Js_ManySeasons" xml:space="preserve">
+    <value>{0} Sezon</value>
+  </data>
+  <data name="Js_RatingAny" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Js_RatingAndAbove" xml:space="preserve">
+    <value>{0} ve üzeri</value>
+  </data>
+  <data name="Js_BackdropAlt" xml:space="preserve">
+    <value>{0} arka plan görseli</value>
+  </data>
+  <data name="Js_LoadingIn4K" xml:space="preserve">
+    <value>{0} 4K olarak yükleniyor…</value>
+  </data>
+  <data name="Js_PlayerDemo" xml:space="preserve">
+    <value>Oynatıcı demosu — yayın özelliği CineVerse uygulamasının tam sürümünde.</value>
+  </data>
+  <data name="Js_MoodTitle" xml:space="preserve">
+    <value>Ruh halini anlat</value>
+  </data>
+  <data name="Js_MoodText" xml:space="preserve">
+    <value>Bir istek yaz veya önerilerden birini seç</value>
+  </data>
+  <data name="Js_Analyzing" xml:space="preserve">
+    <value>CineVerse AI 12.000'den fazla yapımı analiz ediyor…</value>
+  </data>
+  <data name="Js_PickedFor" xml:space="preserve">
+    <value>Seçim:</value>
+  </data>
+  <data name="Js_BasedOn" xml:space="preserve">
+    <value>dayanak:</value>
+  </data>
+  <data name="Js_Clear" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="Js_Match" xml:space="preserve">
+    <value>%{0} uyum</value>
+  </data>
+  <data name="Js_IntentMindBending" xml:space="preserve">
+    <value>zihin zorlayan hikâyeler</value>
+  </data>
+  <data name="Js_IntentSciFi" xml:space="preserve">
+    <value>bilim kurgu</value>
+  </data>
+  <data name="Js_IntentPsychological" xml:space="preserve">
+    <value>psikolojik gerilim</value>
+  </data>
+  <data name="Js_IntentFeelGood" xml:space="preserve">
+    <value>keyifli eğlence</value>
+  </data>
+  <data name="Js_IntentTonight" xml:space="preserve">
+    <value>bu akşamın popülerleri</value>
+  </data>
+  <data name="Js_IntentHidden" xml:space="preserve">
+    <value>keşfedilmemiş cevherler</value>
+  </data>
+  <data name="Js_IntentShort" xml:space="preserve">
+    <value>kısa süreli yapımlar</value>
+  </data>
+  <data name="Js_IntentHorror" xml:space="preserve">
+    <value>korku</value>
+  </data>
+  <data name="Js_IntentAction" xml:space="preserve">
+    <value>yüksek tempolu aksiyon</value>
+  </data>
+  <data name="Js_IntentEmotional" xml:space="preserve">
+    <value>duygusal anlatım</value>
+  </data>
+  <data name="Js_IntentCrime" xml:space="preserve">
+    <value>suç destanları</value>
+  </data>
+  <data name="Js_IntentAnimation" xml:space="preserve">
+    <value>animasyon</value>
+  </data>
+  <data name="Js_IntentEpic" xml:space="preserve">
+    <value>epik anlatım</value>
+  </data>
+  <data name="Js_IntentTaste" xml:space="preserve">
+    <value>zevk profilin</value>
+  </data>
+  <data name="Js_IntentTopRated" xml:space="preserve">
+    <value>en yüksek puanlılar</value>
+  </data>
+  <data name="Js_Admin_ExpandSidebar" xml:space="preserve">
+    <value>Kenar çubuğunu genişlet</value>
+  </data>
+  <data name="Js_Admin_CollapseSidebar" xml:space="preserve">
+    <value>Kenar çubuğunu daralt</value>
+  </data>
+  <data name="Js_Admin_NoPagesMatch" xml:space="preserve">
+    <value>“{0}” ile eşleşen yönetim sayfası yok</value>
+  </data>
+  <data name="Js_Admin_ExitFullscreen" xml:space="preserve">
+    <value>Tam ekrandan çık</value>
+  </data>
+  <data name="Js_Admin_EnterFullscreen" xml:space="preserve">
+    <value>Tam ekrana geç</value>
+  </data>
+  <data name="Js_Admin_Fullscreen" xml:space="preserve">
+    <value>Tam ekran</value>
+  </data>
+  <data name="Actor_PreviewBirthDate" xml:space="preserve">
+    <value>Doğum tarihi</value>
+  </data>
+  <data name="Actor_PreviewAge" xml:space="preserve">
+    <value>{0} ({1} yaş)</value>
+  </data>
+  <data name="Actor_PreviewFirstName" xml:space="preserve">
+    <value>Oyuncu</value>
+  </data>
+  <data name="Actor_PreviewLastName" xml:space="preserve">
+    <value>Adı</value>
+  </data>
+  <data name="Actor_PreviewNationality" xml:space="preserve">
+    <value>Uyruk</value>
+  </data>
+  <data name="Actor_PreviewBirthPlace" xml:space="preserve">
+    <value>Doğum yeri</value>
+  </data>
+  <data name="Actor_PreviewBio" xml:space="preserve">
+    <value>Biyografi burada görünecek.</value>
+  </data>
+  <data name="Actor_UnsavedChanges" xml:space="preserve">
+    <value>Kaydedilmemiş değişiklikler var.</value>
+  </data>
+  <data name="Actor_NoChanges" xml:space="preserve">
+    <value>Henüz değişiklik yok.</value>
+  </data>
+  <data name="Admin_Review_Approved" xml:space="preserve">
+    <value>Yorum onaylandı ve yayına alındı.</value>
+  </data>
+  <data name="Admin_Review_Unpublished" xml:space="preserve">
+    <value>Yorum yayından kaldırıldı.</value>
+  </data>
+  <data name="Admin_Review_Republished" xml:space="preserve">
+    <value>Yorum tekrar yayına alındı.</value>
+  </data>
+  <data name="Admin_Review_Deleted" xml:space="preserve">
+    <value>Yorum silindi.</value>
+  </data>
+  <data name="Admin_Review_PublishedBadge" xml:space="preserve">
+    <value>Yayında</value>
+  </data>
+  <data name="Admin_Movie_OriginalTitlePlaceholder" xml:space="preserve">
+    <value>ör. Interstellar</value>
+  </data>
+  <data name="Adventure" xml:space="preserve">
+    <value>Macera</value>
+  </data>
+  <data name="Crime" xml:space="preserve">
+    <value>Suç</value>
+  </data>
+  <data name="Fantasy" xml:space="preserve">
+    <value>Fantastik</value>
+  </data>
+  <data name="Mystery" xml:space="preserve">
+    <value>Gizem</value>
+  </data>
+  <data name="Romance" xml:space="preserve">
+    <value>Romantik</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="War" xml:space="preserve">
+    <value>Savaş</value>
+  </data>
+  <data name="Western" xml:space="preserve">
+    <value>Vahşi Batı</value>
+  </data>
+  <data name="Music" xml:space="preserve">
+    <value>Müzik</value>
+  </data>
+  <data name="Family" xml:space="preserve">
+    <value>Aile</value>
+  </data>
+  <data name="Biography" xml:space="preserve">
+    <value>Biyografi</value>
+  </data>
+  <data name="Aksiyon" xml:space="preserve">
+    <value>Aksiyon</value>
+  </data>
+  <data name="Bilim Kurgu" xml:space="preserve">
+    <value>Bilim Kurgu</value>
+  </data>
+  <data name="Gerilim" xml:space="preserve">
+    <value>Gerilim</value>
+  </data>
+  <data name="Dram" xml:space="preserve">
+    <value>Dram</value>
+  </data>
+  <data name="Komedi" xml:space="preserve">
+    <value>Komedi</value>
+  </data>
+  <data name="Korku" xml:space="preserve">
+    <value>Korku</value>
+  </data>
+  <data name="Animasyon" xml:space="preserve">
+    <value>Animasyon</value>
+  </data>
+  <data name="Belgesel" xml:space="preserve">
+    <value>Belgesel</value>
+  </data>
+  <data name="Macera" xml:space="preserve">
+    <value>Macera</value>
+  </data>
+  <data name="Suç" xml:space="preserve">
+    <value>Suç</value>
+  </data>
+  <data name="Fantastik" xml:space="preserve">
+    <value>Fantastik</value>
+  </data>
+  <data name="Gizem" xml:space="preserve">
+    <value>Gizem</value>
+  </data>
+  <data name="Romantik" xml:space="preserve">
+    <value>Romantik</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="Savaş" xml:space="preserve">
+    <value>Savaş</value>
+  </data>
+  <data name="Vahşi Batı" xml:space="preserve">
+    <value>Vahşi Batı</value>
+  </data>
+  <data name="Müzik" xml:space="preserve">
+    <value>Müzik</value>
+  </data>
+  <data name="Aile" xml:space="preserve">
+    <value>Aile</value>
+  </data>
+  <data name="Biyografi" xml:space="preserve">
+    <value>Biyografi</value>
+  </data>
+  <data name="Footer_Account" xml:space="preserve">
+    <value>Hesap</value>
+  </data>
+  <data name="Footer_Register" xml:space="preserve">
+    <value>Kayıt Ol</value>
+  </data>
+  <data name="Footer_MyLibrary" xml:space="preserve">
+    <value>Kitaplığım</value>
+  </data>
+  <data name="Footer_Explore" xml:space="preserve">
+    <value>Keşfet</value>
+  </data>
+  <data name="Footer_Movies" xml:space="preserve">
+    <value>Filmler</value>
+  </data>
+  <data name="Footer_BackToTop" xml:space="preserve">
+    <value>Başa dön</value>
+  </data>
+  <data name="Footer_SignIn" xml:space="preserve">
+    <value>Giriş Yap</value>
+  </data>
+  <data name="Footer_Genres" xml:space="preserve">
+    <value>Türler</value>
+  </data>
+  <data name="Footer_Home" xml:space="preserve">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Footer_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Footer_Trending" xml:space="preserve">
+    <value>Trend Filmler</value>
+  </data>
+  <data name="Footer_MyList" xml:space="preserve">
+    <value>Listem</value>
+  </data>
+  <data name="Footer_Description" xml:space="preserve">
+    <value>Filmleri keşfet, puanla ve izleme listeni oluştur.</value>
+  </data>
+  <data name="Footer_Privacy" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="Footer_Favorites" xml:space="preserve">
+    <value>Favoriler</value>
+  </data>
+  <data name="Footer_Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Budget" xml:space="preserve">
+    <value>Bütçe</value>
+  </data>
+  <data name="Common_AllMoviesFilter" xml:space="preserve">
+    <value>Tüm filmler</value>
   </data>
 </root>

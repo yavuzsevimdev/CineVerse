@@ -1,4 +1,5 @@
-﻿using CineVerse.BusinessLayer.Abstract;
+﻿using Microsoft.Extensions.Localization;
+using CineVerse.BusinessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -10,9 +11,11 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
     public class ActorController : Controller
     {
         private readonly IActorService _actorService;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public ActorController(IActorService actorService)
+        public ActorController(IActorService actorService, IStringLocalizer<SharedResource> localizer)
         {
+            _localizer = localizer;
             _actorService = actorService;
         }
 
@@ -45,7 +48,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
             _actorService.TInsert(actor);
 
-            TempData["SuccessMessage"] = "Oyuncu başarıyla eklendi.";
+            TempData["SuccessMessage"] = _localizer["ActorMsg_Added"].Value;
 
             return RedirectToAction("ActorList");
         }
@@ -91,7 +94,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
             _actorService.TUpdate(existing);
 
-            TempData["SuccessMessage"] = "Oyuncu başarıyla güncellendi.";
+            TempData["SuccessMessage"] = _localizer["ActorMsg_Updated"].Value;
 
             return RedirectToAction("ActorList");
         }
@@ -110,7 +113,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             actor.ActorStatus = !actor.ActorStatus;
             _actorService.TUpdate(actor);
 
-            TempData["SuccessMessage"] = actor.ActorStatus ? "Oyuncu aktifleştirildi." : "Oyuncu pasife alındı.";
+            TempData["SuccessMessage"] = actor.ActorStatus ? _localizer["ActorMsg_Activated"].Value : _localizer["ActorMsg_Deactivated"].Value;
 
             return RedirectToAction("ActorList");
         }
@@ -128,13 +131,13 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
             if (actor.MovieActors.Any())
             {
-                TempData["ErrorMessage"] = "Filmlerde rol alan oyuncu silinemez.";
+                TempData["ErrorMessage"] = _localizer["ActorMsg_DeleteBlocked"].Value;
                 return RedirectToAction("ActorList");
             }
 
             _actorService.TDelete(_actorService.TGetById(id));
 
-            TempData["SuccessMessage"] = "Oyuncu silindi.";
+            TempData["SuccessMessage"] = _localizer["ActorMsg_Deleted"].Value;
 
             return RedirectToAction("ActorList");
         }

@@ -1,9 +1,4 @@
-﻿/* =========================================================
-   CineVerse Admin – Oyuncu Yönetimi
-   Renk ve ölçüler _AdminLayout değişkenlerinden gelir.
-   ========================================================= */
-
-/* ---------- İstatistikler ---------- */
+﻿
 .stats-grid.actor-stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -20,7 +15,6 @@
     background: var(--ad-warning);
 }
 
-/* ---------- Bildirim mesajı ---------- */
 .actor-flash {
     display: flex;
     align-items: center;
@@ -39,7 +33,6 @@
     color: var(--ad-danger);
 }
 
-/* ---------- Filtre alanı ---------- */
 .actor-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -54,7 +47,6 @@
     max-width: none;
 }
 
-/* ---------- Grid ---------- */
 .actor-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
@@ -64,7 +56,6 @@
     padding: 0;
 }
 
-/* ---------- Kart ---------- */
 .actor-card {
     --actor-tone: var(--ad-accent);
     position: relative;
@@ -89,9 +80,7 @@
 .actor-card--tone-3 {
     --actor-tone: #6a5cff;
 }
-/* layout'taki .avatar gradyanının rengi */
 
-/* Üst kenarda hover ile açılan vurgu çizgisi */
 .actor-card::before {
     content: "";
     position: absolute;
@@ -124,7 +113,6 @@
     z-index: 10;
 }
 
-/* ---------- Portre ---------- */
 .actor-card__media {
     position: relative;
     aspect-ratio: 4 / 5;
@@ -152,7 +140,6 @@
     transform: scale(1.06);
 }
 
-/* Sinematik karartma: isim her fotoğrafta okunur */
 .actor-card__media::after {
     content: "";
     position: absolute;
@@ -162,7 +149,6 @@
     pointer-events: none;
 }
 
-/* Fotoğraf yoksa baş harfler */
 .actor-card__fallback {
     display: grid;
     place-items: center;
@@ -235,7 +221,6 @@
     width: 64px;
 }
 
-/* Pasif oyuncu */
 .actor-card.is-passive .actor-card__photo {
     filter: grayscale(1) brightness(.7);
 }
@@ -252,7 +237,6 @@
     filter: grayscale(.4) brightness(.85);
 }
 
-/* ---------- Üç nokta menüsü ---------- */
 .actor-card__menu {
     position: absolute;
     z-index: 4;
@@ -280,7 +264,6 @@
         border-color: var(--ad-accent);
     }
 
-/* ---------- Bilgiler ---------- */
 .actor-card__body {
     display: flex;
     flex: 1;
@@ -288,7 +271,6 @@
     padding: 0 1rem 1rem;
 }
 
-    /* Film şeridi deliklerini andıran ayraç */
     .actor-card__body::before {
         content: "";
         height: 6px;
@@ -362,7 +344,6 @@
         color: var(--ad-text);
     }
 
-/* ---------- Alt bilgi / sayfalama ---------- */
 .actor-footer {
     margin-top: 1.5rem;
     border-top: 1px solid var(--ad-border);
@@ -376,13 +357,11 @@
     gap: 1rem;
 }
 
-/* ---------- Silme modalı ---------- */
 .actor-confirm__icon {
     font-size: 1.6rem;
     color: var(--ad-text-3);
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 767.98px) {
     .stats-grid.actor-stats {
         grid-template-columns: repeat(3, minmax(0, 1fr));

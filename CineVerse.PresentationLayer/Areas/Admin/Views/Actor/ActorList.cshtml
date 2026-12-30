@@ -6,7 +6,7 @@
 
 @{
     Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
-    ViewData["Title"] = "Oyuncu Yönetimi";
+    ViewData["Title"] = Localizer["Admin_Actor_Management"].Value;
 
     var tr = CultureInfo.GetCultureInfo("tr-TR");
     var trComparer = StringComparer.Create(tr, ignoreCase: true);
@@ -28,7 +28,6 @@
         .ToList();
 }
 
-@* Layout'ta Styles/Scripts section'ı olmadığı için sayfa dosyaları burada bağlanır. *@
 <link rel="stylesheet" href="~/css/actor-management.css" asp-append-version="true" />
 
 <main class="admin-content actor-page" id="adminContent">
@@ -36,14 +35,14 @@
     <header class="page-header">
         <div>
             <span class="page-header__eyebrow">
-                <i class="bi bi-person-video2" aria-hidden="true"></i> İçerik Yönetimi
+                <i class="bi bi-person-video2" aria-hidden="true"></i> @Localizer["Admin_ContentManagement"]
             </span>
-            <h1>Oyuncu Yönetimi</h1>
-            <p>CineVerse oyuncu kadrosunu yönetin, profilleri güncel tutun ve yayın durumlarını kontrol edin.</p>
+            <h1>@Localizer["Admin_Actor_Management"]</h1>
+            <p>@Localizer["Admin_Actor_ListDescription"]</p>
         </div>
         <div class="page-header__actions">
             <a class="ad-btn ad-btn--primary" asp-area="Admin" asp-controller="Actor" asp-action="CreateActor">
-                <i class="bi bi-plus-lg" aria-hidden="true"></i> Yeni Oyuncu Ekle
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Admin_Actor_AddNew"]
             </a>
         </div>
     </header>
@@ -53,7 +52,7 @@
         <div class="actor-flash actor-flash--success alert alert-dismissible fade show" role="status">
             <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
             <span>@successMessage</span>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="@Localizer["Common_Close"]"></button>
         </div>
     }
     @if (TempData["ErrorMessage"] is string errorMessage)
@@ -61,15 +60,15 @@
         <div class="actor-flash actor-flash--error alert alert-dismissible fade show" role="alert">
             <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
             <span>@errorMessage</span>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="@Localizer["Common_Close"]"></button>
         </div>
     }
 
-    <section class="stats-grid actor-stats" aria-label="Oyuncu istatistikleri">
+    <section class="stats-grid actor-stats" aria-label="@Localizer["Admin_Actor_Statistics"]">
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-accent"><i class="bi bi-people" aria-hidden="true"></i></span>
             <div class="stat-card__body">
-                <span class="stat-card__label">Toplam Oyuncu</span>
+                <span class="stat-card__label">@Localizer["Admin_Actor_Total"]</span>
                 <span class="stat-card__value">@totalCount</span>
             </div>
             <div class="stat-card__meter" aria-hidden="true">
@@ -79,7 +78,7 @@
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-success"><i class="bi bi-person-check" aria-hidden="true"></i></span>
             <div class="stat-card__body">
-                <span class="stat-card__label">Aktif Oyuncu</span>
+                <span class="stat-card__label">@Localizer["Admin_Actor_ActiveCount"]</span>
                 <span class="stat-card__value">@activeCount</span>
             </div>
             <div class="stat-card__meter" aria-hidden="true">
@@ -89,7 +88,7 @@
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-warning"><i class="bi bi-person-dash" aria-hidden="true"></i></span>
             <div class="stat-card__body">
-                <span class="stat-card__label">Pasif Oyuncu</span>
+                <span class="stat-card__label">@Localizer["Admin_Actor_InactiveCount"]</span>
                 <span class="stat-card__value">@passiveCount</span>
             </div>
             <div class="stat-card__meter" aria-hidden="true">
@@ -102,34 +101,34 @@
     {
         <div class="ad-card empty-state">
             <div class="empty-state__icon"><i class="bi bi-person-video2" aria-hidden="true"></i></div>
-            <h3>Henüz oyuncu yok</h3>
-            <p>Kadroyu oluşturmaya ilk oyuncuyu ekleyerek başlayın.</p>
+            <h3>@Localizer["Admin_Actor_NoneYet"]</h3>
+            <p>@Localizer["Admin_Actor_NoneYetText"]</p>
             <a class="ad-btn ad-btn--primary" asp-area="Admin" asp-controller="Actor" asp-action="CreateActor">
-                <i class="bi bi-plus-lg" aria-hidden="true"></i> Yeni Oyuncu Ekle
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> @Localizer["Admin_Actor_AddNew"]
             </a>
         </div>
     }
     else
     {
-        <form class="ad-card actor-toolbar" id="actorFilters" role="search" aria-label="Oyuncu filtreleri" autocomplete="off">
+        <form class="ad-card actor-toolbar" id="actorFilters" role="search" aria-label="@Localizer["Admin_Actor_Filters"]" autocomplete="off">
             <div class="toolbar-search actor-toolbar__search">
                 <i class="bi bi-search" aria-hidden="true"></i>
-                <label class="visually-hidden" for="actorSearch">Oyuncu adına göre ara</label>
-                <input type="search" class="ad-input" id="actorSearch" placeholder="Oyuncu adı veya soyadı ara…" />
+                <label class="visually-hidden" for="actorSearch">@Localizer["Admin_Actor_SearchLabel"]</label>
+                <input type="search" class="ad-input" id="actorSearch" placeholder="@Localizer["Admin_Actor_SearchPlaceholder"]" />
             </div>
 
-            <label class="visually-hidden" for="actorStatusFilter">Durum</label>
+            <label class="visually-hidden" for="actorStatusFilter">@Localizer["Common_Status"]</label>
             <select class="ad-select" id="actorStatusFilter">
-                <option value="all">Tüm durumlar</option>
-                <option value="active">Aktif</option>
-                <option value="passive">Pasif</option>
+                <option value="all">@Localizer["Common_AllStatuses"]</option>
+                <option value="active">@Localizer["Common_Active"]</option>
+                <option value="passive">@Localizer["Common_Inactive"]</option>
             </select>
 
             @if (nationalities.Count > 0)
             {
-                <label class="visually-hidden" for="actorNationalityFilter">Uyruk</label>
+                <label class="visually-hidden" for="actorNationalityFilter">@Localizer["Admin_Actor_Nationality"]</label>
                 <select class="ad-select" id="actorNationalityFilter">
-                    <option value="">Tüm uyruklar</option>
+                    <option value="">@Localizer["Admin_Actor_AllNationalities"]</option>
                     @foreach (var nationality in nationalities)
                     {
                         <option value="@nationality!.ToLower(tr)">@nationality</option>
@@ -137,16 +136,16 @@
                 </select>
             }
 
-            <label class="visually-hidden" for="actorSort">Sıralama</label>
+            <label class="visually-hidden" for="actorSort">@Localizer["Common_Sorting"]</label>
             <select class="ad-select" id="actorSort">
-                <option value="name-asc">İsim (A–Z)</option>
-                <option value="name-desc">İsim (Z–A)</option>
-                <option value="films-desc">Film sayısı (çoktan aza)</option>
-                <option value="films-asc">Film sayısı (azdan çoğa)</option>
+                <option value="name-asc">@Localizer["Admin_Actor_SortNameAsc"]</option>
+                <option value="name-desc">@Localizer["Admin_Actor_SortNameDesc"]</option>
+                <option value="films-desc">@Localizer["Admin_Actor_SortFilmsDesc"]</option>
+                <option value="films-asc">@Localizer["Admin_Actor_SortFilmsAsc"]</option>
             </select>
 
             <button type="reset" class="ad-btn ad-btn--ghost">
-                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Temizle
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> @Localizer["Common_Clear"]
             </button>
         </form>
 
@@ -189,7 +188,7 @@
                         }
 
                         <span class="status-badge actor-card__status @(actor.ActorStatus ? "status-badge--active" : "status-badge--inactive")">
-                            @(actor.ActorStatus ? "Aktif" : "Pasif")
+                            @Localizer[actor.ActorStatus ? "Common_Active" : "Common_Inactive"]
                         </span>
 
                         <h2 class="actor-card__name">
@@ -199,13 +198,13 @@
                     </div>
 
                     <div class="dropdown actor-card__menu">
-                        <button type="button" class="actor-card__menu-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@fullName işlemleri">
+                        <button type="button" class="actor-card__menu-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@Localizer["Admin_Actor_Actions", fullName]">
                             <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end ad-dropdown">
                             <li>
                                 <a class="dropdown-item" asp-area="Admin" asp-controller="Actor" asp-action="UpdateActor" asp-route-id="@actor.ActorId">
-                                    <i class="bi bi-pencil-square" aria-hidden="true"></i> Düzenle
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i> @Localizer["Common_Edit"]
                                 </a>
                             </li>
                             <li>
@@ -213,7 +212,7 @@
                                     <input type="hidden" name="id" value="@actor.ActorId" />
                                     <button type="submit" class="dropdown-item">
                                         <i class="bi @(actor.ActorStatus ? "bi-pause-circle" : "bi-play-circle")" aria-hidden="true"></i>
-                                        @(actor.ActorStatus ? "Pasife Al" : "Aktifleştir")
+                                        @Localizer[actor.ActorStatus ? "Common_Deactivate" : "Common_Activate"]
                                     </button>
                                 </form>
                             </li>
@@ -225,7 +224,7 @@
                                         data-actor-name="@fullName"
                                         data-actor-films="@filmCount"
                                         data-actor-active="@(actor.ActorStatus ? "true" : "false")">
-                                    <i class="bi bi-trash3" aria-hidden="true"></i> Sil
+                                    <i class="bi bi-trash3" aria-hidden="true"></i> @Localizer["Common_Delete"]
                                 </button>
                             </li>
                         </ul>
@@ -234,29 +233,29 @@
                     <div class="actor-card__body">
                         <dl class="actor-card__facts">
                             <div>
-                                <dt><i class="bi bi-globe2" aria-hidden="true"></i><span class="visually-hidden">Uyruk</span></dt>
-                                <dd>@(string.IsNullOrWhiteSpace(actor.ActorNationality) ? "Uyruk belirtilmedi" : actor.ActorNationality)</dd>
+                                <dt><i class="bi bi-globe2" aria-hidden="true"></i><span class="visually-hidden">@Localizer["Admin_Actor_Nationality"]</span></dt>
+                                <dd>@(string.IsNullOrWhiteSpace(actor.ActorNationality) ? Localizer["Admin_Actor_NoNationality"].Value : actor.ActorNationality)</dd>
                             </div>
                             <div>
-                                <dt><i class="bi bi-calendar3" aria-hidden="true"></i><span class="visually-hidden">Doğum tarihi</span></dt>
-                                <dd>@(actor.ActorBirthDate?.ToString("d MMMM yyyy", tr) ?? "Doğum tarihi belirtilmedi")</dd>
+                                <dt><i class="bi bi-calendar3" aria-hidden="true"></i><span class="visually-hidden">@Localizer["Admin_Actor_BirthDate"]</span></dt>
+                                <dd>@(actor.ActorBirthDate?.ToString("d MMMM yyyy") ?? Localizer["Admin_Actor_NoBirthDate"].Value)</dd>
                             </div>
                             <div>
-                                <dt><i class="bi bi-geo-alt" aria-hidden="true"></i><span class="visually-hidden">Doğum yeri</span></dt>
-                                <dd title="@actor.ActorBirthPlace">@(string.IsNullOrWhiteSpace(actor.ActorBirthPlace) ? "Doğum yeri belirtilmedi" : actor.ActorBirthPlace)</dd>
+                                <dt><i class="bi bi-geo-alt" aria-hidden="true"></i><span class="visually-hidden">@Localizer["Admin_Actor_BirthPlace"]</span></dt>
+                                <dd title="@actor.ActorBirthPlace">@(string.IsNullOrWhiteSpace(actor.ActorBirthPlace) ? Localizer["Admin_Actor_NoBirthPlace"].Value : actor.ActorBirthPlace)</dd>
                             </div>
                         </dl>
 
-                        <p class="actor-card__bio">@(string.IsNullOrEmpty(biography) ? "Henüz biyografi eklenmemiş." : biography)</p>
+                        <p class="actor-card__bio">@(string.IsNullOrEmpty(biography) ? Localizer["Admin_Actor_NoBiography"].Value : biography)</p>
 
                         <div class="actor-card__footer">
                             <span class="actor-card__films">
                                 <i class="bi bi-film" aria-hidden="true"></i>
-                                <strong>@filmCount</strong> film
+                                <strong>@filmCount</strong> @Localizer["Admin_Actor_FilmUnit"]
                             </span>
                             <a class="ad-btn ad-btn--sm" asp-area="Admin" asp-controller="Actor" asp-action="UpdateActor" asp-route-id="@actor.ActorId"
-                               aria-label="@fullName profilini düzenle">
-                                <i class="bi bi-pencil" aria-hidden="true"></i> Düzenle
+                               aria-label="@Localizer["Admin_Actor_EditProfile", fullName]">
+                                <i class="bi bi-pencil" aria-hidden="true"></i> @Localizer["Common_Edit"]
                             </a>
                         </div>
                     </div>
@@ -266,23 +265,23 @@
 
         <div class="ad-card empty-state" id="actorNoResults" hidden>
             <div class="empty-state__icon"><i class="bi bi-search" aria-hidden="true"></i></div>
-            <h3>Oyuncu bulunamadı</h3>
-            <p>Arama veya filtrelerle eşleşen bir oyuncu yok.</p>
-            <button type="reset" form="actorFilters" class="ad-btn">Filtreleri Temizle</button>
+            <h3>@Localizer["Admin_Actor_NotFoundTitle"]</h3>
+            <p>@Localizer["Admin_Actor_NotFoundText"]</p>
+            <button type="reset" form="actorFilters" class="ad-btn">@Localizer["Common_ClearFilters"]</button>
         </div>
 
         <div class="ad-card table-footer actor-footer">
-            <p class="table-info" id="actorInfo" aria-live="polite">Toplam <strong>@totalCount</strong> oyuncu</p>
+            <p class="table-info" id="actorInfo" aria-live="polite">@Html.Raw(Localizer["Admin_Actor_TotalSummary", totalCount].Value)</p>
             <div class="actor-footer__controls">
                 <div class="toolbar-field">
-                    <label for="actorPageSize">Sayfa başına</label>
+                    <label for="actorPageSize">@Localizer["Common_PerPage"]</label>
                     <select class="ad-select ad-select--sm" id="actorPageSize">
                         <option value="12">12</option>
                         <option value="24">24</option>
                         <option value="48">48</option>
                     </select>
                 </div>
-                <nav aria-label="Oyuncu sayfaları">
+                <nav aria-label="@Localizer["Admin_Actor_Pages"]">
                     <ul class="ad-pagination" id="actorPagination"></ul>
                 </nav>
             </div>
@@ -300,30 +299,30 @@
                     <div class="confirm-icon confirm-icon--danger" id="deleteActorIcon">
                         <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
                     </div>
-                    <h2 id="deleteActorTitle">Oyuncu silinsin mi?</h2>
-                    <p id="deleteActorMessage">Bu işlem geri alınamaz.</p>
+                    <h2 id="deleteActorTitle">@Localizer["Admin_Actor_DeleteTitle"]</h2>
+                    <p id="deleteActorMessage">@Localizer["Common_CannotUndo"]</p>
                 </div>
 
                 <div class="confirm-entity">
                     <i class="bi bi-person-circle actor-confirm__icon" aria-hidden="true"></i>
                     <strong id="deleteActorName"></strong>
-                    <span class="confirm-entity__meta"><strong id="deleteActorFilms">0</strong> film</span>
+                    <span class="confirm-entity__meta"><strong id="deleteActorFilms">0</strong> @Localizer["Admin_Actor_FilmUnit"]</span>
                 </div>
 
                 <div class="confirm-alert confirm-alert--warning" id="deleteActorBlocked" hidden>
                     <i class="bi bi-link-45deg" aria-hidden="true"></i>
-                    <span>Filmlerde rol alan oyuncular silinemez. Önce film ilişkilerini kaldırın ya da oyuncuyu pasife alın.</span>
+                    <span>@Localizer["Admin_Actor_DeleteBlocked"]</span>
                 </div>
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="ad-btn ad-btn--ghost" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="button" class="ad-btn ad-btn--ghost" data-bs-dismiss="modal">@Localizer["Common_Cancel"]</button>
                 <button type="submit" class="ad-btn ad-btn--warning" id="deleteActorDeactivate" hidden
                         formaction="@Url.Action("ChangeActorStatus", "Actor", new { area = "Admin" })">
-                    <i class="bi bi-pause-circle" aria-hidden="true"></i> Pasife Al
+                    <i class="bi bi-pause-circle" aria-hidden="true"></i> @Localizer["Common_Deactivate"]
                 </button>
                 <button type="submit" class="ad-btn ad-btn--danger" id="deleteActorConfirm">
-                    <i class="bi bi-trash3" aria-hidden="true"></i> Kalıcı Olarak Sil
+                    <i class="bi bi-trash3" aria-hidden="true"></i> @Localizer["Admin_Actor_DeletePermanent"]
                 </button>
             </div>
         </form>

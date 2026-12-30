@@ -2,8 +2,6 @@
 
 @inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
 
-<!-- MovieFilterSidebarViewComponent START -->
-
 <aside class="catalog-sidebar" aria-label="@Localizer["MovieFilters"]">
 
     <div class="offcanvas-lg offcanvas-start filter-panel"
@@ -66,7 +64,6 @@
                     @Localizer["MoviesMatchYourFilters"]
                 </p>
 
-                <!-- GENRES -->
                 <div class="filter-group" data-filter-group="genres">
 
                     <button class="filter-group__toggle"
@@ -116,7 +113,6 @@
                     </fieldset>
                 </div>
 
-                <!-- RELEASE YEAR -->
                 <div class="filter-group" data-filter-group="year">
 
                     <button class="filter-group__toggle"
@@ -228,7 +224,6 @@
                     </fieldset>
                 </div>
 
-                <!-- IMDb RATING -->
                 <div class="filter-group" data-filter-group="rating">
 
                     <button class="filter-group__toggle"
@@ -315,7 +310,6 @@
                     </fieldset>
                 </div>
 
-                <!-- DURATION -->
                 <div class="filter-group" data-filter-group="duration">
 
                     <button class="filter-group__toggle"
@@ -382,7 +376,6 @@
                     </fieldset>
                 </div>
 
-                <!-- COUNTRY -->
                 <div class="filter-group" data-filter-group="country">
 
                     <button class="filter-group__toggle collapsed"
@@ -432,7 +425,6 @@
                     </fieldset>
                 </div>
 
-                <!-- LANGUAGE -->
                 <div class="filter-group" data-filter-group="language">
 
                     <button class="filter-group__toggle collapsed"
@@ -482,7 +474,6 @@
                     </fieldset>
                 </div>
 
-                <!-- AGE RATING -->
                 <div class="filter-group" data-filter-group="ageRating">
 
                     <button class="filter-group__toggle"
@@ -527,7 +518,6 @@
                     </fieldset>
                 </div>
 
-                <!-- VIDEO QUALITY -->
                 <div class="filter-group" data-filter-group="quality">
 
                     <button class="filter-group__toggle"
@@ -619,4 +609,3 @@
 
 </aside>
 
-<!-- MovieFilterSidebarViewComponent END -->

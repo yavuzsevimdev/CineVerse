@@ -15,7 +15,7 @@
                     <div class="ai-notice" id="aiNotice" hidden="">
                         <span class="ai-notice__icon"><i class="bi bi-stars"></i></span>
                         <p id="aiNoticeText"></p>
-                        <button class="btn-clear" type="button" data-action="clear-ai"><i class="bi bi-x-circle"></i>Exit AI picks</button>
+                        <button class="btn-clear" type="button" data-action="clear-ai"><i class="bi bi-x-circle"></i>@Localizer["Movies_ExitAiPicks"]</button>
                     </div>
                     @await Component.InvokeAsync("_MoviesIndexResult", new { model = Model })
                     @await Component.InvokeAsync("_MoviesIndexPagination", new { model = Model })

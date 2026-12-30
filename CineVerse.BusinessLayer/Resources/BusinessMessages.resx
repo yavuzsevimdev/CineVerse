@@ -300,4 +300,25 @@
   <data name="Review_User_Required" xml:space="preserve">
     <value>Kullanıcı bilgisi zorunludur.</value>
   </data>
+  <data name="Movie_DuplicateCastActor" xml:space="preserve">
+    <value>Aynı oyuncu kadroya birden fazla eklenemez.</value>
+  </data>
+  <data name="Movie_SelectedActorNotFound" xml:space="preserve">
+    <value>Seçilen oyunculardan biri bulunamadı.</value>
+  </data>
+  <data name="Movie_NewActorsMustBeActive" xml:space="preserve">
+    <value>Yeni eklenen oyuncular aktif durumda olmalıdır.</value>
+  </data>
+  <data name="Movie_CastOrderNegative" xml:space="preserve">
+    <value>Oyuncu kadro sırası negatif olamaz.</value>
+  </data>
+  <data name="Movie_SearchYearRangeInvalid" xml:space="preserve">
+    <value>Minimum çıkış yılı maksimum çıkış yılından büyük olamaz.</value>
+  </data>
+  <data name="Genre_AlreadyExists" xml:space="preserve">
+    <value>Bu isimde bir tür zaten mevcut.</value>
+  </data>
+  <data name="Genre_CannotDeleteWithMovies" xml:space="preserve">
+    <value>Filme bağlı olan tür silinemez.</value>
+  </data>
 </root>

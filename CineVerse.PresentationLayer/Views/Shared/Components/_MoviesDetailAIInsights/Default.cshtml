@@ -4,8 +4,6 @@
     var movie = Model.Movie!;
 }
 
-<!-- MovieAIInsightsViewComponent START -->
-
 <section class="detail-section"
          id="ai-insights"
          data-tab-section="media"
@@ -30,17 +28,16 @@
                     <span class="ai-label">CineVerse AI · Beta</span>
 
                     <h2 class="ai-title" id="ai-insights-title">
-                        Beyond the Screen
+                        @Localizer["AI_Beyond"]
                     </h2>
 
                     <p class="ai-subtitle">
-                        Discover the hidden layers of
-                        @movie.MovieTitle with CineVerse AI.
+                        @Localizer["AI_Discover", movie.MovieTitle]
                     </p>
 
                     <span class="ai-demo-note">
                         <i class="bi bi-info-circle"></i>
-                        AI-powered movie analysis and insights.
+                        @Localizer["AI_Tagline"]
                     </span>
 
                 </div>
@@ -68,14 +65,14 @@
                         <i class="bi bi-chat-dots" aria-hidden="true"></i>
 
                         <label class="visually-hidden" for="aiQuestion">
-                            Ask anything about @movie.MovieTitle
+                            @Localizer["AI_AskAbout", movie.MovieTitle]
                         </label>
 
                         <input class="ai-input"
                                id="aiQuestion"
                                name="Question"
                                type="text"
-                               placeholder="Ask anything about this movie..."
+                               placeholder="@Localizer["AI_AskPlaceholder"]"
                                maxlength="160" />
 
                         <button class="btn-cv btn-cv--primary btn-cv--sm"
@@ -83,7 +80,7 @@
                                 id="aiQuestionSubmit">
 
                             <i class="bi bi-stars"></i>
-                            <span>Ask AI</span>
+                            <span>@Localizer["AI_Ask"]</span>
 
                         </button>
 
@@ -92,30 +89,30 @@
                     <div class="ai-chips"
                          id="aiSuggestions"
                          role="group"
-                         aria-label="Suggested questions">
+                         aria-label="@Localizer["AI_Suggested"]">
 
                         <button type="button"
                                 class="ai-chip"
                                 data-question="Why is this movie considered a masterpiece?">
-                            Why is this movie considered a masterpiece?
+                            @Localizer["AI_Q1"]
                         </button>
 
                         <button type="button"
                                 class="ai-chip"
                                 data-question="What movies are similar to this one?">
-                            What movies are similar?
+                            @Localizer["AI_Q2"]
                         </button>
 
                         <button type="button"
                                 class="ai-chip"
                                 data-question="Is this movie suitable for family viewing?">
-                            Is this movie suitable for family viewing?
+                            @Localizer["AI_Q3"]
                         </button>
 
                         <button type="button"
                                 class="ai-chip"
                                 data-question="Explain the ending of this movie.">
-                            Explain the ending.
+                            @Localizer["AI_Q4"]
                         </button>
 
                     </div>
@@ -124,8 +121,7 @@
 
             </div>
 
-            <!-- INSIGHT CARDS -->
-            <div class="insight-grid" role="group" aria-label="AI insights">
+            <div class="insight-grid" role="group" aria-label="@Localizer["AI_Insights"]">
 
                 <button class="insight-card insight-card--watch"
                         type="button"
@@ -136,15 +132,15 @@
                     </span>
 
                     <h3 class="insight-card__title">
-                        Should I Watch This?
+                        @Localizer["AI_ShouldWatch"]
                     </h3>
 
                     <p class="insight-card__desc">
-                        A spoiler-free take on who will love it, and why.
+                        @Localizer["AI_ShouldWatchText"]
                     </p>
 
                     <span class="insight-card__cta">
-                        Generate insight
+                        @Localizer["AI_Generate"]
                         <i class="bi bi-arrow-right"></i>
                     </span>
 
@@ -159,15 +155,15 @@
                     </span>
 
                     <h3 class="insight-card__title">
-                        Similar Movies for My Taste
+                        @Localizer["AI_Similar"]
                     </h3>
 
                     <p class="insight-card__desc">
-                        Picks matched on shared genres, mood and style.
+                        @Localizer["AI_SimilarText"]
                     </p>
 
                     <span class="insight-card__cta">
-                        Find matches
+                        @Localizer["AI_FindMatches"]
                         <i class="bi bi-arrow-right"></i>
                     </span>
 
@@ -182,15 +178,15 @@
                     </span>
 
                     <h3 class="insight-card__title">
-                        Hidden Details &amp; Easter Eggs
+                        @Localizer["AI_Details"]
                     </h3>
 
                     <p class="insight-card__desc">
-                        Behind-the-scenes facts and hidden details.
+                        @Localizer["AI_DetailsText"]
                     </p>
 
                     <span class="insight-card__cta">
-                        Reveal details
+                        @Localizer["AI_Reveal"]
                         <i class="bi bi-arrow-right"></i>
                     </span>
 
@@ -201,7 +197,7 @@
                         data-insight="explain">
 
                     <span class="insight-card__spoiler">
-                        Spoilers
+                        @Localizer["AI_Spoilers"]
                     </span>
 
                     <span class="insight-card__icon">
@@ -209,15 +205,15 @@
                     </span>
 
                     <h3 class="insight-card__title">
-                        Explain the Movie
+                        @Localizer["AI_Explain"]
                     </h3>
 
                     <p class="insight-card__desc">
-                        A deeper look at the story, its ending and its ideas.
+                        @Localizer["AI_ExplainText"]
                     </p>
 
                     <span class="insight-card__cta">
-                        Explain it
+                        @Localizer["AI_ExplainAction"]
                         <i class="bi bi-arrow-right"></i>
                     </span>
 
@@ -225,7 +221,6 @@
 
             </div>
 
-            <!-- AI RESPONSE -->
             <div class="ai-response"
                  id="aiResponse"
                  hidden
@@ -246,7 +241,7 @@
                             id="aiResponseClose">
 
                         <i class="bi bi-x-lg"></i>
-                        Close
+                        @Localizer["Common_Close"]
 
                     </button>
 
@@ -265,7 +260,7 @@
 
                     <span class="demo-note">
                         <i class="bi bi-robot"></i>
-                        AI-generated insights. Interpretations may be subjective.
+                        @Localizer["AI_Disclaimer"]
                     </span>
 
                 </div>
@@ -278,4 +273,3 @@
 
 </section>
 
-<!-- MovieAIInsightsViewComponent END -->

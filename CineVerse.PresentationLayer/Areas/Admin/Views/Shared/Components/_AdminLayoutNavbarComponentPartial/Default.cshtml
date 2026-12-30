@@ -60,7 +60,6 @@
             <i class="bi bi-layout-sidebar-inset"></i>
         </button>
 
-        <!-- AdminBreadcrumbComponent START -->
         <nav aria-label="@Localizer["Admin_Breadcrumb"]">
             <ol class="admin-breadcrumb">
                 @if (current.Key != "Navigation_Dashboard")
@@ -78,10 +77,8 @@
                 </li>
             </ol>
         </nav>
-        <!-- AdminBreadcrumbComponent END -->
     </div>
 
-    <!-- Yönetim Paneli Arama Alanı -->
     <div class="admin-search" id="adminSearch" role="search">
         <div class="admin-search__field">
             <i class="bi bi-search" aria-hidden="true"></i>
@@ -113,7 +110,6 @@
 
     <div class="admin-navbar__right">
 
-        <!-- Mobil Arama Butonu -->
         <button class="icon-btn search-toggle-mobile"
                 type="button"
                 id="mobileSearchToggle"
@@ -121,7 +117,6 @@
             <i class="bi bi-search"></i>
         </button>
 
-        <!-- Siteye Git Butonu -->
         <a class="ad-btn ad-btn--ghost ad-btn--sm nav-website-btn"
            href="~/"
            target="_blank"
@@ -133,7 +128,6 @@
             <span>@Localizer["Admin_GoToWebsite"]</span>
         </a>
 
-        <!-- Tam Ekran Butonu -->
         <button class="icon-btn nav-fullscreen"
                 type="button"
                 id="fullscreenToggle"
@@ -144,7 +138,6 @@
             <i class="bi bi-arrows-fullscreen"></i>
         </button>
 
-        <!-- Bildirimler -->
         <div class="dropdown">
 
             <button class="icon-btn"
@@ -165,7 +158,6 @@
                 <div class="notif-menu__head">
                     <h2>@Localizer["Admin_Notifications"]</h2>
 
-                    <!-- Script bu butonu arıyor, o yüzden gizli olarak duruyor -->
                     <button type="button" id="markAllRead" hidden>
                         @Localizer["Admin_MarkAllRead"]
                     </button>
@@ -190,14 +182,12 @@
             </div>
         </div>
 
-        <!-- Dil Değiştirme -->
         <div class="d-flex align-items-center mx-1">
             @await Html.PartialAsync("_CultureSwitcher")
         </div>
 
         <span class="nav-divider" aria-hidden="true"></span>
 
-        <!-- Yönetici Profil Menüsü -->
         <div class="dropdown">
 
             <button class="profile-btn"

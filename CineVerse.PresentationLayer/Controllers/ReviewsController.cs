@@ -1,4 +1,5 @@
-﻿using CineVerse.BusinessLayer.Abstract;
+﻿using Microsoft.Extensions.Localization;
+using CineVerse.BusinessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
 using CineVerse.PresentationLayer.Models.Reviews;
 using FluentValidation;
@@ -15,13 +16,16 @@ namespace CineVerse.PresentationLayer.Controllers
         private readonly IMovieService _movieService;
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
         public ReviewsController(
             IReviewService reviewService,
             IMovieService movieService,
             UserManager<AppUser> userManager,
-            SignInManager<AppUser> signInManager)
+            SignInManager<AppUser> signInManager,
+            IStringLocalizer<SharedResource> localizer)
         {
+            _localizer = localizer;
             _reviewService = reviewService;
             _movieService = movieService;
             _userManager = userManager;
@@ -46,29 +50,26 @@ namespace CineVerse.PresentationLayer.Controllers
                 return RedirectToMovie(model.ReturnUrl, model.MovieSlug);
             }
 
-            // Giriş yapan Identity kullanıcısını al.
             var user = await _userManager.GetUserAsync(User);
 
             if (user == null)
             {
                 TempData["ReviewError"] =
-                    "Kullanıcı hesabı bulunamadı. Tekrar giriş yapınız.";
+                    _localizer["ReviewMsg_UserNotFound"].Value;
 
                 return RedirectToAction("Login", "Account");
             }
 
-            // Pasif kullanıcı yorum gönderemez.
             if (!user.AppUserStatus)
             {
                 await _signInManager.SignOutAsync();
 
                 TempData["ReviewError"] =
-                    "Hesabınız aktif olmadığı için yorum gönderemezsiniz.";
+                    _localizer["ReviewMsg_AccountInactive"].Value;
 
                 return RedirectToAction("Login", "Account");
             }
 
-            // Film bilgisini slug üzerinden sunucuda doğrula.
             var movie = _movieService.TGetMovieWithDetails(
                 model.MovieSlug);
 
@@ -86,7 +87,6 @@ namespace CineVerse.PresentationLayer.Controllers
 
                 MovieId = movie.MovieId,
 
-                // Kullanıcının kimliği formdan alınmıyor.
                 AppUserId = user.Id
             };
 
@@ -95,7 +95,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 _reviewService.TInsert(review);
 
                 TempData["ReviewSuccess"] =
-                    "Yorumunuz başarıyla gönderildi. Admin onayından sonra yayınlanacaktır.";
+                    _localizer["ReviewMsg_Submitted"].Value;
             }
             catch (ValidationException ex)
             {
@@ -104,7 +104,7 @@ namespace CineVerse.PresentationLayer.Controllers
             catch (DbUpdateException)
             {
                 TempData["ReviewError"] =
-                    "Yorumunuz kaydedilemedi. Bu film için daha önce yorum göndermiş olabilirsiniz.";
+                    _localizer["ReviewMsg_SaveFailed"].Value;
             }
 
             return RedirectToMovie(model.ReturnUrl, model.MovieSlug);

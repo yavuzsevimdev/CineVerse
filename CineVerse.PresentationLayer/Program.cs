@@ -88,7 +88,6 @@ builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
     options.Password.RequireUppercase = true;
     options.Password.RequireNonAlphanumeric = false;
 
-    // Şimdilik e-posta doğrulamasını zorunlu tutmuyoruz.
     options.SignIn.RequireConfirmedEmail = false;
 })
 .AddEntityFrameworkStores<CineverseContext>()

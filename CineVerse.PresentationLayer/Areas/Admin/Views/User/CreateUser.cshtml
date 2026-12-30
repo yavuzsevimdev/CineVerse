@@ -4,14 +4,14 @@
 
 @{
     Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
-    ViewData["Title"] = "Yeni Kullanıcı";
+    ViewData["Title"] = Localizer["Admin_Nav_NewUser"].Value;
 }
 
 <main class="admin-content" id="adminContent">
 
     <header class="page-header">
         <div>
-            <h1>Yeni Kullanıcı</h1>
+            <h1>@Localizer["Admin_Nav_NewUser"]</h1>
         </div>
     </header>
 
@@ -21,33 +21,33 @@
 
             <div class="form-grid">
                 <div>
-                    <label class="form-label-ad" asp-for="Name">Ad Soyad</label>
+                    <label class="form-label-ad" asp-for="Name">@Localizer["Admin_User_FullName"]</label>
                     <input class="ad-input w-100" asp-for="Name" />
                 </div>
                 <div>
-                    <label class="form-label-ad" asp-for="UserName">Kullanıcı Adı</label>
+                    <label class="form-label-ad" asp-for="UserName">@Localizer["Admin_User_UserName"]</label>
                     <input class="ad-input w-100" asp-for="UserName" />
                 </div>
                 <div class="span-2">
-                    <label class="form-label-ad" asp-for="Email">E-posta</label>
+                    <label class="form-label-ad" asp-for="Email">@Localizer["Admin_User_Email"]</label>
                     <input class="ad-input w-100" asp-for="Email" />
                 </div>
                 <div>
-                    <label class="form-label-ad" asp-for="Password">Şifre</label>
+                    <label class="form-label-ad" asp-for="Password">@Localizer["Admin_User_Password"]</label>
                     <input class="ad-input w-100" asp-for="Password" />
                 </div>
                 <div>
-                    <label class="form-label-ad" asp-for="ConfirmPassword">Şifre Tekrar</label>
+                    <label class="form-label-ad" asp-for="ConfirmPassword">@Localizer["Admin_User_ConfirmPassword"]</label>
                     <input class="ad-input w-100" asp-for="ConfirmPassword" />
                 </div>
                 <div class="span-2">
-                    <label><input type="checkbox" asp-for="AppUserStatus" /> Aktif kullanıcı</label>
+                    <label><input type="checkbox" asp-for="AppUserStatus" /> @Localizer["Admin_User_ActiveUser"]</label>
                 </div>
             </div>
 
             <div style="display:flex; gap:.5rem; margin-top:1.25rem;">
-                <button type="submit" class="ad-btn ad-btn--primary">Kaydet</button>
-                <a class="ad-btn ad-btn--ghost" asp-area="Admin" asp-controller="User" asp-action="UserList">Vazgeç</a>
+                <button type="submit" class="ad-btn ad-btn--primary">@Localizer["Common_Save"]</button>
+                <a class="ad-btn ad-btn--ghost" asp-area="Admin" asp-controller="User" asp-action="UserList">@Localizer["Common_Cancel"]</a>
             </div>
         </form>
     </div>

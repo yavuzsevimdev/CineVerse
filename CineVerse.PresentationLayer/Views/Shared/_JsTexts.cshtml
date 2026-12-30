@@ -1,0 +1,6 @@
+@{
+    var texts = Localizer.GetAllStrings(true)
+        .Where(x => x.Name.StartsWith("Js_"))
+        .ToDictionary(x => char.ToLowerInvariant(x.Name[3]) + x.Name[4..], x => x.Value);
+}
+<script>window.cvText = @Json.Serialize(texts);</script>

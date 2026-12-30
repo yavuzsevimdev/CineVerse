@@ -1,6 +1,7 @@
 ﻿(() => {
     "use strict";
 
+    const T = window.cvText;
     const form = document.getElementById("aiQuestionForm");
 
     if (!form || form.dataset.initialized === "true") return;
@@ -36,11 +37,11 @@
     }
 
     const titles = {
-        question: "CineVerse AI Answer",
-        watch: "Should I Watch This?",
-        similar: "Similar Movies for You",
-        details: "Hidden Details & Easter Eggs",
-        explain: "Explain the Movie"
+        question: T.aiAnswerTitle,
+        watch: T.aiWatchTitle,
+        similar: T.aiSimilarTitle,
+        details: T.aiDetailsTitle,
+        explain: T.aiExplainTitle
     };
 
     const originalButtonText = submitText.textContent;
@@ -54,7 +55,7 @@
         });
 
         submitText.textContent = isLoading
-            ? "Thinking..."
+            ? T.aiThinking
             : originalButtonText;
     }
 
@@ -90,7 +91,7 @@
 
         const heading = document.createElement("h4");
         heading.className = "mt-4 mb-3";
-        heading.textContent = "Recommended Movies";
+        heading.textContent = T.aiRecommendedMovies;
 
         responseBody.appendChild(heading);
 
@@ -102,11 +103,10 @@
 
             if (movie.posterUrl &&
                 /^https?:\/\//i.test(movie.posterUrl)) {
-
                 const image = document.createElement("img");
 
                 image.src = movie.posterUrl;
-                image.alt = `${movie.movieTitle} poster`;
+                image.alt = T.posterAlt.replace('{0}', movie.movieTitle);
                 image.loading = "lazy";
 
                 image.addEventListener("error", () => image.remove());
@@ -142,14 +142,13 @@
     }
 
     async function generateInsight(type, question = "") {
-
         if (question.length > 160) {
-            showError("Your question cannot exceed 160 characters.");
+            showError(T.aiQuestionTooLong);
             return;
         }
 
         if (type === "question" && question.trim().length < 3) {
-            showError("Please enter a question.");
+            showError(T.aiQuestionRequired);
             return;
         }
 
@@ -163,7 +162,7 @@
 
         const loadingText = document.createElement("p");
         loadingText.className = "text-secondary";
-        loadingText.textContent = "CineVerse AI is analyzing this movie...";
+        loadingText.textContent = T.aiAnalyzingMovie;
 
         responseBody.appendChild(loadingText);
 
@@ -192,7 +191,7 @@
 
             if (!contentType.includes("application/json")) {
                 throw new Error(
-                    "The AI service returned an unexpected response."
+                    T.aiUnexpectedService
                 );
             }
 
@@ -200,13 +199,13 @@
 
             if (result.status === 429) {
                 throw new Error(
-                    "Too many requests. Please try again shortly."
+                    T.aiTooManyRequests
                 );
             }
 
             if (!result.ok || !data.success) {
                 throw new Error(
-                    data.message || "AI analysis could not be completed."
+                    data.message || T.aiAnalysisFailed
                 );
             }
 
@@ -216,14 +215,13 @@
         } catch (error) {
             showError(
                 error.message ||
-                "CineVerse AI is temporarily unavailable."
+                T.aiUnavailable
             );
         } finally {
             setLoading(false);
         }
     }
 
-    // Free-form question
     form.addEventListener("submit", event => {
         event.preventDefault();
 
@@ -233,7 +231,6 @@
         );
     });
 
-    // Quick insight cards
     insightCards.forEach(card => {
         card.addEventListener("click", () => {
             const type = card.dataset.insight;
@@ -244,7 +241,6 @@
         });
     });
 
-    // Suggested questions
     suggestions.forEach(button => {
         button.addEventListener("click", () => {
             const question = button.dataset.question || "";
@@ -256,7 +252,6 @@
         });
     });
 
-    // Close response
     closeButton?.addEventListener("click", () => {
         response.hidden = true;
         responseBody.replaceChildren();

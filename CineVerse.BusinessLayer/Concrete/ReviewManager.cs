@@ -24,37 +24,31 @@ namespace CineVerse.BusinessLayer.Concrete
             _localizer = localizer;
         }
 
-        // Onaylanmış yorumlar
         public List<Review> TGetApprovedReviewsByMovieId(int movieId)
         {
             return _reviewDal.GetApprovedReviewsByMovieId(movieId);
         }
 
-        // Onay bekleyen yorumlar
         public List<Review> TGetPendingReviews()
         {
             return _reviewDal.GetPendingReviews();
         }
 
-        // Admin: Bütün yorumlar
         public List<Review> TGetAllReviewsWithDetails()
         {
             return _reviewDal.GetAllReviewsWithDetails();
         }
 
-        // Ortalama kullanıcı puanı
         public decimal? TGetAverageRatingByMovieId(int movieId)
         {
             return _reviewDal.GetAverageRatingByMovieId(movieId);
         }
 
-        // Onaylanmış yorum sayısı
         public int TGetApprovedReviewCountByMovieId(int movieId)
         {
             return _reviewDal.GetApprovedReviewCountByMovieId(movieId);
         }
 
-        // Bekleyen yorum sayısı
         public int TGetPendingReviewCount()
         {
             return _reviewDal.GetPendingReviewCount();
@@ -69,7 +63,6 @@ namespace CineVerse.BusinessLayer.Concrete
 
             _validator.ValidateAndThrow(entity);
 
-            // Kullanıcı kontrolü
             var appUser = _appUserDal.GetById(entity.AppUserId);
 
             if (appUser == null)
@@ -84,7 +77,6 @@ namespace CineVerse.BusinessLayer.Concrete
                     _localizer["Review_UserInactive"].Value);
             }
 
-            // Film kontrolü
             var movie = _movieDal.GetById(entity.MovieId);
 
             if (movie == null || !movie.MovieStatus)
@@ -93,7 +85,6 @@ namespace CineVerse.BusinessLayer.Concrete
                     _localizer["Review_MovieNotFoundOrInactive"].Value);
             }
 
-            // Aynı filme ikinci yorum kontrolü
             if (_reviewDal.HasUserReviewedMovie(
                 entity.AppUserId,
                 entity.MovieId))
@@ -102,7 +93,6 @@ namespace CineVerse.BusinessLayer.Concrete
                     _localizer["Review_AlreadyExists"].Value);
             }
 
-            // Sistem tarafından yönetilen alanlar
             entity.ReviewDate = DateTime.UtcNow;
             entity.ReviewIsApproved = false;
             entity.ReviewStatus = true;
@@ -142,7 +132,6 @@ namespace CineVerse.BusinessLayer.Concrete
 
             _validator.ValidateAndThrow(existingReview);
 
-            // Düzenlenen yorum yeniden onaya gönderilir.
             existingReview.ReviewIsApproved = false;
 
             _reviewDal.Update(existingReview);
@@ -168,7 +157,6 @@ namespace CineVerse.BusinessLayer.Concrete
 
             base.TDelete(existingReview);
         }
-
 
         public Review? TGetUserReviewByMovieId(string appUserId, int movieId)
         {

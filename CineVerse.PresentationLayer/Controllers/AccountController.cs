@@ -1,4 +1,5 @@
-﻿using CineVerse.EntityLayer.Entities;
+﻿using Microsoft.Extensions.Localization;
+using CineVerse.EntityLayer.Entities;
 using CineVerse.PresentationLayer.Models.Account;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -10,9 +11,11 @@ namespace CineVerse.PresentationLayer.Controllers
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public AccountController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager)
+        public AccountController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IStringLocalizer<SharedResource> localizer)
         {
+            _localizer = localizer;
             _userManager = userManager;
             _signInManager = signInManager;
         }
@@ -41,7 +44,7 @@ namespace CineVerse.PresentationLayer.Controllers
 
             if (existingUser != null)
             {
-                ModelState.AddModelError(nameof(model.Email), "Bu e-posta adresi zaten kullanılıyor.");
+                ModelState.AddModelError(nameof(model.Email), _localizer["Identity_DuplicateEmail"].Value);
 
                 return View(model);
             }
@@ -95,7 +98,7 @@ namespace CineVerse.PresentationLayer.Controllers
 
             if (user == null || !user.AppUserStatus)
             {
-                ModelState.AddModelError(string.Empty, "E-posta adresi veya şifre hatalı.");
+                ModelState.AddModelError(string.Empty, _localizer["Account_InvalidLogin"].Value);
 
                 return View(model);
             }
@@ -113,13 +116,13 @@ namespace CineVerse.PresentationLayer.Controllers
 
             if (result.IsLockedOut)
             {
-                ModelState.AddModelError(string.Empty, "Çok fazla başarısız giriş denemesi. Lütfen daha sonra tekrar deneyiniz.");
+                ModelState.AddModelError(string.Empty, _localizer["Account_LockedOut"].Value);
             }
             else
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "E-posta adresi veya şifre hatalı.");
+                    _localizer["Account_InvalidLogin"].Value);
             }
 
             return View(model);
@@ -153,24 +156,11 @@ namespace CineVerse.PresentationLayer.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        private static string GetIdentityErrorMessage(IdentityError error)
+        private string GetIdentityErrorMessage(IdentityError error)
         {
-            return error.Code switch
-            {
-                "DuplicateEmail" => "Bu e-posta adresi zaten kullanılıyor.",
+            var message = _localizer["Identity_" + error.Code];
 
-                "DuplicateUserName" => "Bu kullanıcı adı zaten kullanılıyor.",
-
-                "PasswordTooShort" => "Şifre en az 8 karakter olmalıdır.",
-
-                "PasswordRequiresDigit" => "Şifreniz en az bir rakam içermelidir.",
-
-                "PasswordRequiresUpper" => "Şifreniz en az bir büyük harf içermelidir.",
-
-                "PasswordRequiresLower" => "Şifreniz en az bir küçük harf içermelidir.",
-
-                _ => error.Description
-            };
+            return message.ResourceNotFound ? error.Description : message.Value;
         }
     }
 }

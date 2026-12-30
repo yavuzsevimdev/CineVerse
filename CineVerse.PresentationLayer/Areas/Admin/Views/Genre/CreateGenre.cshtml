@@ -1,7 +1,5 @@
 ﻿@model CineVerse.EntityLayer.Entities.Genre
 @{
-
-    // Seçilebilir ikonlar (Bootstrap Icons 1.11)
     var iconOptions = new (string Css, string Label)[]
     {
         ("bi bi-lightning-charge", "Action"),        ("bi bi-compass", "Adventure"),
@@ -27,13 +25,13 @@
     };
 
     var selectedIcon = Model?.GenreIcon;
-    var isActive = Model == null || Model.GenreStatus;   // yeni kayıtta varsayılan: Aktif
+    var isActive = Model == null || Model.GenreStatus;
+    string IconText(string label) => Localizer["Icon_" + System.Text.RegularExpressions.Regex.Replace(label, @"\W", "")].Value;
     var previewIcon = string.IsNullOrWhiteSpace(selectedIcon) ? "bi bi-question-lg" : selectedIcon;
-    var previewTitle = string.IsNullOrWhiteSpace(Model?.GenreTitle) ? "Genre title" : Model.GenreTitle;
+    var previewTitle = string.IsNullOrWhiteSpace(Model?.GenreTitle) ? Localizer["Admin_Genre_PreviewTitle"].Value : Model.GenreTitle;
 }
 
 <style>
-    /* Radio tabanlı ikon seçici (diğer stiller admin layout'tan gelir) */
     .icon-radio {
         position: absolute;
         opacity: 0;
@@ -145,78 +143,69 @@
 
 <main class="admin-content" id="adminContent" tabindex="-1">
 
-    <!-- AdminPageHeaderComponent START -->
     <section class="page-header" aria-labelledby="pageTitle">
         <div>
-            <span class="page-header__eyebrow"><i class="bi bi-tags-fill"></i>Content Management / Genres</span>
-            <h1 id="pageTitle">Yeni Kategori Ekle</h1>
-            <p>Add a new genre to the CineVerse catalog.</p>
+            <span class="page-header__eyebrow"><i class="bi bi-tags-fill"></i>@Localizer["Admin_Genre_Breadcrumb"]</span>
+            <h1 id="pageTitle">@Localizer["Admin_Genre_AddNew"]</h1>
+            <p>@Localizer["Admin_Genre_CreateDescription"]</p>
         </div>
         <div class="page-header__actions">
-            <a class="ad-btn" asp-action="GenreList"><i class="bi bi-arrow-left"></i>Back to Genres</a>
+            <a class="ad-btn" asp-action="GenreList"><i class="bi bi-arrow-left"></i>@Localizer["Admin_Genre_Back"]</a>
         </div>
     </section>
-    <!-- AdminPageHeaderComponent END -->
-    <!-- CreateGenreFormComponent START -->
-    <!-- Doğrulama yalnızca sunucu tarafında yapılır. -->
     <form asp-area="Admin" asp-controller="Genre" asp-action="CreateGenre" method="post" id="createGenreForm" novalidate>
         <div asp-validation-summary="ModelOnly"></div>
 
         <div class="create-layout">
 
-            <!-- Sol: Form alanları -->
             <section class="ad-card create-card" aria-labelledby="formTitle">
-                <h2 class="create-card__title" id="formTitle">Genre Details</h2>
-                <p class="create-card__desc">Fields marked with <span style="color: var(--ad-accent)">*</span> are required.</p>
+                <h2 class="create-card__title" id="formTitle">@Localizer["Admin_Genre_Details"]</h2>
+                <p class="create-card__desc">@Html.Raw(Localizer["Admin_RequiredFields"].Value)</p>
 
                 <div class="form-grid">
-                    <!-- GenreTitle -->
                     <div class="span-2">
                         <label class="form-label-ad" for="GenreTitle">
-                            <span>Genre Title <span class="req">*</span></span>
-                            <small><span id="titleCount">@(Model?.GenreTitle?.Length ?? 0)</span> characters</small>
+                            <span>@Localizer["Admin_Genre_Title"] <span class="req">*</span></span>
+                            <small><span id="titleCount">@(Model?.GenreTitle?.Length ?? 0)</span> @Localizer["Admin_Characters"]</small>
                         </label>
                         <input class="ad-input" type="text" id="GenreTitle" name="GenreTitle" value="@Model?.GenreTitle"
-                               placeholder="e.g. Science Fiction" autocomplete="off">
+                               placeholder="@Localizer["Admin_Genre_TitlePlaceholder"]" autocomplete="off">
                         <span asp-validation-for="GenreTitle" class="validation-text"></span>
                     </div>
 
-                    <!-- GenreStatus -->
                     <div class="span-2">
-                        <span class="form-label-ad"><span>Genre Status</span></span>
+                        <span class="form-label-ad"><span>@Localizer["Admin_Genre_Status"]</span></span>
                         <label class="ad-switch" for="GenreStatus">
                             <span class="ad-switch__text">
-                                <strong id="statusLabel">@(isActive ? "Active" : "Inactive")</strong>
-                                <small>Active genres are visible on the CineVerse website</small>
+                                <strong id="statusLabel">@Localizer[isActive ? "Common_Active" : "Common_Inactive"]</strong>
+                                <small>@Localizer["Admin_Genre_StatusHint"]</small>
                             </span>
                             <span class="form-check form-switch m-0 p-0">
                                 <input class="form-check-input" type="checkbox" role="switch" id="GenreStatus" name="GenreStatus" value="true" checked="@isActive">
                             </span>
                         </label>
-                        <!-- Checkbox işaretli değilse "false" gönderilir -->
                         <input type="hidden" name="GenreStatus" value="false">
                     </div>
 
-                    <!-- GenreIcon: ikon seçici -->
                     <div class="span-2">
                         <span class="form-label-ad" id="iconPickerLabel">
-                            <span>Genre Icon <span class="req">*</span></span>
-                            <small>@iconOptions.Length icons</small>
+                            <span>@Localizer["Admin_Genre_IconLabel"] <span class="req">*</span></span>
+                            <small>@Localizer["Admin_Genre_IconCount", iconOptions.Length]</small>
                         </span>
                         <div class="icon-picker">
                             <div class="icon-picker__search">
                                 <i class="bi bi-search" aria-hidden="true"></i>
-                                <label class="visually-hidden" for="iconSearch">Search icons</label>
-                                <input class="ad-input" type="search" id="iconSearch" placeholder="Search icons (e.g. heart, horror, music)…" autocomplete="off">
+                                <label class="visually-hidden" for="iconSearch">@Localizer["Admin_Genre_SearchIcons"]</label>
+                                <input class="ad-input" type="search" id="iconSearch" placeholder="@Localizer["Admin_Genre_SearchIconsPlaceholder"]" autocomplete="off">
                             </div>
                             <div class="icon-picker__grid" role="radiogroup" aria-labelledby="iconPickerLabel">
                                 @for (var i = 0; i < iconOptions.Length; i++)
                                 {
                                     var icon = iconOptions[i];
-                                    <span class="icon-picker__item" data-search="@icon.Css @icon.Label.ToLower()">
+                                    <span class="icon-picker__item" data-search="@icon.Css @icon.Label.ToLower() @IconText(icon.Label).ToLower()">
                                         <input class="icon-radio" type="radio" name="GenreIcon" id="icon_@i" value="@icon.Css"
                                                checked="@(selectedIcon == icon.Css)">
-                                        <label class="icon-option" for="icon_@i" title="@icon.Css (@icon.Label)">
+                                        <label class="icon-option" for="icon_@i" title="@icon.Css (@IconText(icon.Label))">
                                             <i class="@icon.Css" aria-hidden="true"></i>
                                             <span class="visually-hidden">@icon.Label</span>
                                         </label>
@@ -224,7 +213,7 @@
                                 }
                             </div>
                             <div class="icon-picker__foot">
-                                <span id="selectedIconName">@(string.IsNullOrWhiteSpace(selectedIcon) ? "No icon selected" : selectedIcon)</span>
+                                <span id="selectedIconName">@(string.IsNullOrWhiteSpace(selectedIcon) ? Localizer["Admin_Genre_NoIcon"].Value : selectedIcon)</span>
                                 <span>Bootstrap Icons 1.11</span>
                             </div>
                         </div>
@@ -233,48 +222,44 @@
                 </div>
 
                 <div class="create-actions">
-                    <a class="ad-btn" asp-action="GenreList">Cancel</a>
-                    <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-plus-lg"></i>Create Genre</button>
+                    <a class="ad-btn" asp-action="GenreList">@Localizer["Common_Cancel"]</a>
+                    <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-plus-lg"></i>@Localizer["Admin_Genre_Create"]</button>
                 </div>
             </section>
 
-            <!-- Sağ: Canlı önizleme -->
             <aside class="create-aside">
                 <section class="ad-card create-card" aria-labelledby="previewTitle">
-                    <h2 class="create-card__title" id="previewTitle">Live Preview</h2>
-                    <p class="create-card__desc">How the genre will appear on the CineVerse website.</p>
+                    <h2 class="create-card__title" id="previewTitle">@Localizer["Admin_LivePreview"]</h2>
+                    <p class="create-card__desc">@Localizer["Admin_Genre_PreviewHint"]</p>
 
                     <div class="genre-preview" aria-live="polite">
-                        <span class="genre-preview__label">CineVerse website</span>
+                        <span class="genre-preview__label">@Localizer["Admin_Genre_Website"]</span>
                         <div class="genre-preview__row">
                             <span class="preview-pill @(isActive ? "" : "is-inactive")" id="previewPill">
                                 <i class="@previewIcon" data-preview-icon></i><span data-preview-title>@previewTitle</span>
                             </span>
                             <span class="preview-card">
                                 <span class="genre-icon"><i class="@previewIcon" data-preview-icon></i></span>
-                                <span><strong data-preview-title>@previewTitle</strong><small id="previewMeta">@(isActive ? "Active" : "Inactive")</small></span>
+                                <span><strong data-preview-title>@previewTitle</strong><small id="previewMeta">@Localizer[isActive ? "Common_Active" : "Common_Inactive"]</small></span>
                             </span>
                         </div>
                     </div>
                 </section>
 
                 <section class="ad-card create-card mt-3">
-                    <h2 class="create-card__title">Tips</h2>
+                    <h2 class="create-card__title">@Localizer["Admin_Genre_Tips"]</h2>
                     <ul class="tips-list mt-2">
-                        <li><i class="bi bi-check2-circle"></i>Use a short, clear title such as "Science Fiction".</li>
-                        <li><i class="bi bi-check2-circle"></i>Pick an icon that represents the genre at a glance.</li>
-                        <li><i class="bi bi-check2-circle"></i>Inactive genres are saved but hidden from the website.</li>
+                        <li><i class="bi bi-check2-circle"></i>@Localizer["Admin_Genre_Tip1"]</li>
+                        <li><i class="bi bi-check2-circle"></i>@Localizer["Admin_Genre_Tip2"]</li>
+                        <li><i class="bi bi-check2-circle"></i>@Localizer["Admin_Genre_Tip3"]</li>
                     </ul>
                 </section>
             </aside>
         </div>
     </form>
-    <!-- CreateGenreFormComponent END -->
 </main>
 
 <script>
-    // Yalnızca canlı önizleme, karakter sayacı ve ikon arama.
-    // Form gönderimine müdahale edilmez; doğrulama sunucuya bırakılır.
     (function() {
         const form = document.getElementById('createGenreForm');
         if (!form) return;
@@ -283,15 +268,15 @@
         const search = document.getElementById('iconSearch');
 
         function updatePreview() {
-            const text = title.value.trim() || 'Genre title';
+            const text = title.value.trim() || @Json.Serialize(Localizer["Admin_Genre_PreviewTitle"].Value);
             const checkedIcon = form.querySelector('input[name="GenreIcon"]:checked');
             const iconClass = checkedIcon ? checkedIcon.value : 'bi bi-question-lg';
             form.querySelectorAll('[data-preview-title]').forEach(el => el.textContent = text);
             form.querySelectorAll('[data-preview-icon]').forEach(el => el.className = iconClass);
             document.getElementById('titleCount').textContent = title.value.length;
-            document.getElementById('selectedIconName').textContent = checkedIcon ? iconClass : 'No icon selected';
-            document.getElementById('statusLabel').textContent = status.checked ? 'Active' : 'Inactive';
-            document.getElementById('previewMeta').textContent = status.checked ? 'Active' : 'Inactive';
+            document.getElementById('selectedIconName').textContent = checkedIcon ? iconClass : @Json.Serialize(Localizer["Admin_Genre_NoIcon"].Value);
+            document.getElementById('statusLabel').textContent = status.checked ? @Json.Serialize(Localizer["Common_Active"].Value) : @Json.Serialize(Localizer["Common_Inactive"].Value);
+            document.getElementById('previewMeta').textContent = status.checked ? @Json.Serialize(Localizer["Common_Active"].Value) : @Json.Serialize(Localizer["Common_Inactive"].Value);
             document.getElementById('previewPill').classList.toggle('is-inactive', !status.checked);
         }
 

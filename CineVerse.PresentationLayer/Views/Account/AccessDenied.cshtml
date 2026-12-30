@@ -1,14 +1,14 @@
 ﻿@{
-    ViewData["Title"] = "Erişim Engellendi";
+    ViewData["Title"] = Localizer["Account_AccessDeniedTitle"].Value;
 }
 
 <main class="account-page">
     <div class="account-card">
-        <h2>Erişim Engellendi</h2>
-        <p>Bu sayfaya erişmek için gerekli yetkiye sahip değilsiniz.</p>
+        <h2>@Localizer["Account_AccessDeniedTitle"]</h2>
+        <p>@Localizer["Account_AccessDeniedText"]</p>
 
         <a asp-controller="Home" asp-action="Index">
-            Ana Sayfaya Dön
+            @Localizer["Account_BackHome"]
         </a>
     </div>
 </main>

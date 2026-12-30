@@ -1,5 +1,4 @@
-﻿/* CineVerse Admin – Kontrol Paneli */
-
+﻿
 .stats-grid.dash-stats {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
@@ -87,7 +86,6 @@
         padding: 0;
     }
 
-/* Yatay çubuk grafik */
 .bar-chart li {
     display: grid;
     grid-template-columns: 110px minmax(0, 1fr) 32px;
@@ -121,7 +119,6 @@
     text-align: right;
 }
 
-/* Halka grafik */
 .donut-box {
     display: flex;
     flex-wrap: wrap;
@@ -172,7 +169,6 @@
     padding-left: 1rem;
 }
 
-/* Sütun grafik */
 .column-chart {
     display: flex;
     align-items: flex-end;
@@ -197,7 +193,6 @@
     background: linear-gradient(180deg, var(--ad-accent), rgba(229, 9, 70, .25));
 }
 
-/* Son eklenenler */
 .latest-list li {
     display: flex;
     align-items: center;

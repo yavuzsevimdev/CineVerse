@@ -85,7 +85,7 @@
                         @if (movie.Genre != null)
                         {
                             <span class="meta-dot">
-                                @movie.Genre.GenreTitle
+                                @Localizer[movie.Genre.GenreTitle]
                             </span>
                         }
 
@@ -121,9 +121,6 @@
                         {
                             @movie.MovieDescription
                         }
-@*                         <p class="featured-banner__desc">
-                            @movie.MovieDescription
-                        </p> *@
                     }
 
                     <div class="hero-actions">
@@ -147,7 +144,7 @@
                                 data-preview-duration="@durationText"
                                 data-preview-age="@movie.MovieAgeRating"
                                 data-preview-quality="@movie.MovieQuality"
-                                data-preview-genre="@(movie.Genre?.GenreTitle ?? "")"
+                                data-preview-genre="@Localizer[movie.Genre?.GenreTitle ?? ""]"
                                 data-detail-url="@detailUrl">
 
                             <i class="bi bi-info-circle"></i>
@@ -166,32 +163,30 @@
     </section>
 }
 
-
-<!-- ===== Shared UI: Movie Preview Modal ===== -->
 <div class="modal fade cv-modal" id="previewModal" tabindex="-1" aria-labelledby="previewTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="preview-hero">
                 <img id="previewBackdrop" src="" alt="">
-                <button class="preview-play-overlay" type="button" id="previewPlayBtn" aria-label="Play trailer"><i class="bi bi-play-fill"></i></button>
+                <button class="preview-play-overlay" type="button" id="previewPlayBtn" aria-label="@Localizer["Home_PlayTrailer"]"><i class="bi bi-play-fill"></i></button>
                 <div class="preview-playing" id="previewPlaying">
                     <div>
                         <i class="bi bi-film d-block fs-2 mb-2 text-white"></i>
-                        <span id="previewPlayingText">Loading trailer…</span>
+                        <span id="previewPlayingText">@Localizer["Home_LoadingTrailer"]</span>
                         <div class="preview-playing__bar"><span></span></div>
                     </div>
                 </div>
                 <div class="preview-hero__content">
-                    <span class="cv-badge cv-badge--accent" id="previewBadge">Movie</span>
-                    <h2 class="preview-hero__title" id="previewTitle">Title</h2>
+                    <span class="cv-badge cv-badge--accent" id="previewBadge">@Localizer["Movie"]</span>
+                    <h2 class="preview-hero__title" id="previewTitle">@Localizer["Home_PreviewTitle"]</h2>
                     <div class="hero-actions">
-                        <a class="btn-cv btn-cv--primary btn-cv--sm" id="previewWatch" href="#"><i class="bi bi-play-fill"></i>Watch Now</a>
-                        <button class="btn-icon-circle js-watchlist" type="button" id="previewList" data-movie-id="" aria-label="Add to My List"><i class="bi bi-plus-lg"></i></button>
-                        <button class="btn-icon-circle js-favorite-circle" type="button" id="previewFav" data-movie-id="" aria-label="Add to favorites"><i class="bi bi-heart"></i></button>
+                        <a class="btn-cv btn-cv--primary btn-cv--sm" id="previewWatch" href="#"><i class="bi bi-play-fill"></i>@Localizer["WatchNow"]</a>
+                        <button class="btn-icon-circle js-watchlist" type="button" id="previewList" data-movie-id="" aria-label="@Localizer["AddToMyList"]"><i class="bi bi-plus-lg"></i></button>
+                        <button class="btn-icon-circle js-favorite-circle" type="button" id="previewFav" data-movie-id="" aria-label="@Localizer["AddToFavorites"]"><i class="bi bi-heart"></i></button>
                     </div>
                 </div>
             </div>
-            <button class="preview-close" type="button" data-bs-dismiss="modal" aria-label="Close preview"><i class="bi bi-x-lg"></i></button>
+            <button class="preview-close" type="button" data-bs-dismiss="modal" aria-label="@Localizer["Home_ClosePreview"]"><i class="bi bi-x-lg"></i></button>
             <div class="preview-body">
 
                 <div class="meta-list" id="previewMeta"></div>

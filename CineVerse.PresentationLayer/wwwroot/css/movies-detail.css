@@ -1,6 +1,3 @@
-/* =========================================================
-       D01. PAGE BASE
-       ========================================================= */
 html {
     scroll-padding-top: calc(var(--cv-nav-h) + 76px);
 }
@@ -92,9 +89,6 @@ html {
     color: transparent !important;
 }
 
-/* =========================================================
-       D02. DETAIL HERO
-       ========================================================= */
 .detail-hero {
     position: relative;
     isolation: isolate;
@@ -483,9 +477,6 @@ html {
     color: #3ddc97;
 }
 
-/* =========================================================
-       D03. STATISTICS BAR
-       ========================================================= */
 .stats-section {
     position: relative;
     z-index: 3;
@@ -575,9 +566,6 @@ html {
         color: var(--cv-gold);
     }
 
-/* =========================================================
-       D04. STICKY DETAIL TABS
-       ========================================================= */
 .detail-tabs {
     position: sticky;
     top: var(--cv-nav-h);
@@ -663,9 +651,6 @@ html {
     font-weight: 600;
 }
 
-/* =========================================================
-       D05. OVERVIEW & STORYLINE
-       ========================================================= */
 .overview-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -847,9 +832,6 @@ html {
     font-weight: 600;
 }
 
-/* =========================================================
-       D06. CAST & CREW (CastMemberCardPartial)
-       ========================================================= */
 .row--cast {
     --row-gap: 16px;
     --row-col: calc((100% - 6 * 16px) / 7);
@@ -1025,9 +1007,6 @@ html {
     gap: 1.2rem 14px;
 }
 
-/* =========================================================
-       D07. AWARDS
-       ========================================================= */
 .awards-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -1165,9 +1144,6 @@ html {
     line-height: 1.4;
 }
 
-/* =========================================================
-       D08. MEDIA & GALLERY
-       ========================================================= */
 .row--media {
     --row-gap: 16px;
     --row-col: calc((100% - 2 * 16px) / 3);
@@ -1351,7 +1327,6 @@ html {
         grid-column: span 2;
     }
 
-/* Lightbox (MovieImageLightboxPartial) */
 .lightbox {
     position: fixed;
     inset: 0;
@@ -1455,7 +1430,6 @@ html {
         border-color: #fff;
     }
 
-/* Trailer modal */
 .trailer-stage {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -1529,9 +1503,6 @@ html {
     position: static;
 }
 
-/* =========================================================
-       D09. AI INSIGHTS
-       ========================================================= */
 .insight-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1790,9 +1761,6 @@ html {
         color: var(--cv-gold);
     }
 
-/* =========================================================
-       D10. RATING SUMMARY
-       ========================================================= */
 .rating-layout {
     display: grid;
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1fr);
@@ -2010,9 +1978,6 @@ html {
     flex-wrap: wrap;
 }
 
-/* =========================================================
-       D11. REVIEWS (ReviewCardPartial, ReviewFormPartial)
-       ========================================================= */
 .reviews-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -2441,9 +2406,6 @@ html {
     padding: 1rem 1.5rem;
 }
 
-/* =========================================================
-       D12. RELATED ROWS & NOT FOUND
-       ========================================================= */
 .row--movies {
     --row-gap: 16px;
     --row-col: calc((100% - 5 * 16px) / 6);
@@ -2524,9 +2486,6 @@ html {
     margin: .6rem auto 2rem;
 }
 
-/* =========================================================
-       D13. FLOATING ACTION BAR (FloatingMovieActionBarPartial)
-       ========================================================= */
 .floating-bar {
     position: fixed;
     z-index: 1025;
@@ -2627,9 +2586,6 @@ body.has-floating-bar .cv-toast-stack {
     bottom: 6.5rem;
 }
 
-/* =========================================================
-       D14. MOVIE PLAYER (MoviePlayerPartial + MoviePlayerControlsPartial)
-       ========================================================= */
 .player-overlay {
     position: fixed;
     inset: 0;
@@ -3326,9 +3282,6 @@ body.has-floating-bar .cv-toast-stack {
     font-size: .85rem;
 }
 
-/* =========================================================
-       D15. RESPONSIVE
-       ========================================================= */
 @media (max-width: 1399.98px) {
     .row--movies {
         --row-col: calc((100% - 4 * 16px) / 5);
@@ -3374,7 +3327,6 @@ body.has-floating-bar .cv-toast-stack {
 }
 
 @media (max-width: 991.98px) {
-
     .detail-hero {
         height: auto;
         max-height: none;
@@ -3445,7 +3397,6 @@ body.has-floating-bar .cv-toast-stack {
 }
 
 @media (max-width: 767.98px) {
-
     .btn-cv--xl {
         height: 52px;
         padding: 0 1.4rem;
@@ -3672,7 +3623,6 @@ body.has-floating-bar .cv-toast-stack {
 }
 
 @media (max-aspect-ratio: 1/1) {
-    /* Portrait: keep the video (and its subtitles) clear of the top bar and controls */
     .player__video {
         top: 72px;
         height: calc(100% - 184px);
@@ -3701,21 +3651,16 @@ body.has-floating-bar .cv-toast-stack {
 }
 
 @media (hover: none) {
-
     .volume__slider {
         display: none;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .detail-hero__media img {
         animation: none;
     }
 }
-/* =========================================================
-   REVIEW SUMMARY - TWO COLUMN LAYOUT
-   ========================================================= */
 
 .rating-layout {
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);

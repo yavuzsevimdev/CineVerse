@@ -1,4 +1,5 @@
-﻿using CineVerse.EntityLayer.Entities;
+﻿using Microsoft.Extensions.Localization;
+using CineVerse.EntityLayer.Entities;
 using CineVerse.PresentationLayer.Areas.Admin.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -16,9 +17,11 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
         private readonly UserManager<AppUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public UserController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager)
+        public UserController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, IStringLocalizer<SharedResource> localizer)
         {
+            _localizer = localizer;
             _userManager = userManager;
             _roleManager = roleManager;
         }
@@ -60,7 +63,6 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
                 _ => values.OrderBy(x => x.Name, turkish).ToList()
             };
 
-            // Adminler sayfanın başında ayrı gösterilir, sayfalamaya girmez.
             ViewBag.Admins = values.Where(x => adminIds.Contains(x.Id)).ToList();
             var users = values.Where(x => !adminIds.Contains(x.Id)).ToList();
 
@@ -136,7 +138,6 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
                 return View(model);
             }
 
-            // Admin rolü henüz yoksa ilk kullanımda oluşturulur.
             if (!await _roleManager.RoleExistsAsync(AdminRole))
             {
                 await _roleManager.CreateAsync(new IdentityRole(AdminRole));
@@ -235,7 +236,9 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         {
             foreach (var error in result.Errors)
             {
-                ModelState.AddModelError(string.Empty, error.Description);
+                var message = _localizer["Identity_" + error.Code];
+
+                ModelState.AddModelError(string.Empty, message.ResourceNotFound ? error.Description : message.Value);
             }
         }
     }

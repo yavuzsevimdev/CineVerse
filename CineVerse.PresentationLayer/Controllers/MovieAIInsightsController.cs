@@ -1,4 +1,5 @@
-﻿using CineVerse.BusinessLayer.Abstract;
+﻿using Microsoft.Extensions.Localization;
+using CineVerse.BusinessLayer.Abstract;
 using CineVerse.PresentationLayer.Models.AI;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,12 +14,15 @@ namespace CineVerse.PresentationLayer.Controllers
         private readonly IMovieService _movieService;
         private readonly IMovieAIInsightsService _aiService;
         private readonly ILogger<MovieAIInsightsController> _logger;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
         public MovieAIInsightsController(
             IMovieService movieService,
             IMovieAIInsightsService aiService,
-            ILogger<MovieAIInsightsController> logger)
+            ILogger<MovieAIInsightsController> logger,
+            IStringLocalizer<SharedResource> localizer)
         {
+            _localizer = localizer;
             _movieService = movieService;
             _aiService = aiService;
             _logger = logger;
@@ -36,7 +40,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 return BadRequest(new
                 {
                     success = false,
-                    message = "Please provide a valid request."
+                    message = _localizer["AI_InvalidRequest"].Value
                 });
             }
 
@@ -48,7 +52,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 return NotFound(new
                 {
                     success = false,
-                    message = "Movie not found."
+                    message = _localizer["AI_MovieNotFound"].Value
                 });
             }
 
@@ -58,7 +62,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 return BadRequest(new
                 {
                     success = false,
-                    message = "Please enter a question."
+                    message = _localizer["AI_EnterQuestion"].Value
                 });
             }
 
@@ -108,7 +112,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 return StatusCode(502, new
                 {
                     success = false,
-                    message = "CineVerse AI is temporarily unavailable. Please try again."
+                    message = _localizer["AI_Unavailable"].Value
                 });
             }
         }

@@ -249,4 +249,3010 @@
   <data name="Titles" xml:space="preserve">
     <value>Titles</value>
   </data>
+  <data name="ActiveFilters" xml:space="preserve">
+    <value>Active filters</value>
+  </data>
+  <data name="AddMovieToFavorites" xml:space="preserve">
+    <value>Add {0} to favorites</value>
+  </data>
+  <data name="AddMovieToMyList" xml:space="preserve">
+    <value>Add {0} to My List</value>
+  </data>
+  <data name="AddToFavorites" xml:space="preserve">
+    <value>Add to favorites</value>
+  </data>
+  <data name="AddToMyList" xml:space="preserve">
+    <value>Add to My List</value>
+  </data>
+  <data name="Admin_AccountSettings" xml:space="preserve">
+    <value>Account Settings</value>
+  </data>
+  <data name="Admin_AllNotifications" xml:space="preserve">
+    <value>View All Notifications</value>
+  </data>
+  <data name="Admin_Fullscreen" xml:space="preserve">
+    <value>Fullscreen</value>
+  </data>
+  <data name="Admin_FullscreenAria" xml:space="preserve">
+    <value>Enter fullscreen mode</value>
+  </data>
+  <data name="Admin_MarkAllRead" xml:space="preserve">
+    <value>Mark all as read</value>
+  </data>
+  <data name="Admin_MyProfile" xml:space="preserve">
+    <value>My Profile</value>
+  </data>
+  <data name="Admin_Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Admin_OpenWebsite" xml:space="preserve">
+    <value>Open the CineVerse website</value>
+  </data>
+  <data name="Admin_ProfileMenu" xml:space="preserve">
+    <value>Open profile menu</value>
+  </data>
+  <data name="Admin_SystemAdministrator" xml:space="preserve">
+    <value>System Administrator</value>
+  </data>
+  <data name="Admin_UnreadNotifications" xml:space="preserve">
+    <value>Notifications, {0} unread</value>
+  </data>
+  <data name="AgeRating" xml:space="preserve">
+    <value>Age Rating</value>
+  </data>
+  <data name="AllMovies" xml:space="preserve">
+    <value>All movies</value>
+  </data>
+  <data name="Any" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="AwardWinningMovies" xml:space="preserve">
+    <value>Award-Winning Movies</value>
+  </data>
+  <data name="AwardWinningMoviesSubtitle" xml:space="preserve">
+    <value>Oscar winners and festival legends</value>
+  </data>
+  <data name="BasedOnTotalViews" xml:space="preserve">
+    <value>Based on total views</value>
+  </data>
+  <data name="Before2000" xml:space="preserve">
+    <value>Before 2000</value>
+  </data>
+  <data name="Breadcrumb" xml:space="preserve">
+    <value>Breadcrumb</value>
+  </data>
+  <data name="BrowseByGenre" xml:space="preserve">
+    <value>Browse by Genre</value>
+  </data>
+  <data name="CastAndCrew" xml:space="preserve">
+    <value>Cast and Crew</value>
+  </data>
+  <data name="CatalogStatistics" xml:space="preserve">
+    <value>Catalog statistics</value>
+  </data>
+  <data name="ChooseLayout" xml:space="preserve">
+    <value>Choose layout</value>
+  </data>
+  <data name="CineVerseHome" xml:space="preserve">
+    <value>CineVerse home</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ClearAll" xml:space="preserve">
+    <value>Clear All</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>Clear Filters</value>
+  </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="CloseFilters" xml:space="preserve">
+    <value>Close filters</value>
+  </data>
+  <data name="Common_Logout" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+  <data name="CommunityRating" xml:space="preserve">
+    <value>Community Rating</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="CountryAustralia" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="CountryCanada" xml:space="preserve">
+    <value>Canada</value>
+  </data>
+  <data name="CountrySouthAfrica" xml:space="preserve">
+    <value>South Africa</value>
+  </data>
+  <data name="CountrySouthKorea" xml:space="preserve">
+    <value>South Korea</value>
+  </data>
+  <data name="CountryUnitedKingdom" xml:space="preserve">
+    <value>United Kingdom</value>
+  </data>
+  <data name="CountryUnitedStates" xml:space="preserve">
+    <value>United States</value>
+  </data>
+  <data name="DiscoverYourNext" xml:space="preserve">
+    <value>Discover Your Next</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="DurationLongestFirst" xml:space="preserve">
+    <value>Longest First</value>
+  </data>
+  <data name="DurationShortestFirst" xml:space="preserve">
+    <value>Shortest First</value>
+  </data>
+  <data name="EditorsChoice" xml:space="preserve">
+    <value>Editor's Choice</value>
+  </data>
+  <data name="ExploreAllMovies" xml:space="preserve">
+    <value>Explore All Movies</value>
+  </data>
+  <data name="ExploreCollection" xml:space="preserve">
+    <value>Explore Collection</value>
+  </data>
+  <data name="ExploreCollections" xml:space="preserve">
+    <value>Explore Collections</value>
+  </data>
+  <data name="ExploreCollectionsDescription" xml:space="preserve">
+    <value>Hand-picked journeys through cinema. Choose a collection to filter the catalog.</value>
+  </data>
+  <data name="ExploreMovie" xml:space="preserve">
+    <value>Explore Movie</value>
+  </data>
+  <data name="ExploreMovies" xml:space="preserve">
+    <value>Explore Movies</value>
+  </data>
+  <data name="FavoriteMovie" xml:space="preserve">
+    <value>Favorite Movie</value>
+  </data>
+  <data name="FeaturedMovie" xml:space="preserve">
+    <value>Featured Movie</value>
+  </data>
+  <data name="Filters" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>found</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="FullCastInformationComingSoon" xml:space="preserve">
+    <value>Cast information is not available for this movie yet.</value>
+  </data>
+  <data name="GenreSubtitle" xml:space="preserve">
+    <value>Find exactly what you want to watch.</value>
+  </data>
+  <data name="GridView" xml:space="preserve">
+    <value>Grid view</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Home_BrowseMovies" xml:space="preserve">
+    <value>Browse Movies</value>
+  </data>
+  <data name="Home_ChooseSlide" xml:space="preserve">
+    <value>Choose slide</value>
+  </data>
+  <data name="Home_DurationHoursMinutes" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="Home_DurationMinutes" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="Home_FeaturedMovie" xml:space="preserve">
+    <value>Featured Movie</value>
+  </data>
+  <data name="Home_FeaturedTitles" xml:space="preserve">
+    <value>Featured Movies</value>
+  </data>
+  <data name="Home_MoreInfo" xml:space="preserve">
+    <value>More Info</value>
+  </data>
+  <data name="Home_NextSlide" xml:space="preserve">
+    <value>Next slide</value>
+  </data>
+  <data name="Home_NoFeaturedMovies" xml:space="preserve">
+    <value>There are no featured movies yet.</value>
+  </data>
+  <data name="Home_NoFeaturedMoviesDescription" xml:space="preserve">
+    <value>Browse our collection to discover new movies.</value>
+  </data>
+  <data name="Home_PreviousSlide" xml:space="preserve">
+    <value>Previous slide</value>
+  </data>
+  <data name="Home_ShowSlide" xml:space="preserve">
+    <value>Show slide</value>
+  </data>
+  <data name="Home_SlidePosition" xml:space="preserve">
+    <value>Slide {0} / {1}</value>
+  </data>
+  <data name="Home_ViewDetails" xml:space="preserve">
+    <value>View Details</value>
+  </data>
+  <data name="Home_WatchTrailer" xml:space="preserve">
+    <value>Watch Trailer</value>
+  </data>
+  <data name="Horror" xml:space="preserve">
+    <value>Horror</value>
+  </data>
+  <data name="HourShort" xml:space="preserve">
+    <value>h</value>
+  </data>
+  <data name="ImdbRating" xml:space="preserve">
+    <value>IMDb Rating</value>
+  </data>
+  <data name="IMDbRatingOutOf10" xml:space="preserve">
+    <value>IMDb rating {0} out of 10</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageFrench" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="LanguageGerman" xml:space="preserve">
+    <value>German</value>
+  </data>
+  <data name="LanguageJapanese" xml:space="preserve">
+    <value>Japanese</value>
+  </data>
+  <data name="LanguageKorean" xml:space="preserve">
+    <value>Korean</value>
+  </data>
+  <data name="LanguageSpanish" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
+  <data name="LanguageTurkish" xml:space="preserve">
+    <value>Turkish</value>
+  </data>
+  <data name="ListView" xml:space="preserve">
+    <value>List view</value>
+  </data>
+  <data name="MainNavigation" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="MindBendingStories" xml:space="preserve">
+    <value>Mind-Bending Stories</value>
+  </data>
+  <data name="MindBendingStoriesSubtitle" xml:space="preserve">
+    <value>Twists, paradoxes and clever plots</value>
+  </data>
+  <data name="MinimumImdbRating" xml:space="preserve">
+    <value>Minimum IMDb rating</value>
+  </data>
+  <data name="MinimumRating" xml:space="preserve">
+    <value>minimum rating</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="MinuteShort" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="MoreInfo" xml:space="preserve">
+    <value>More Info</value>
+  </data>
+  <data name="MoreInfoAboutMovie" xml:space="preserve">
+    <value>More information about {0}</value>
+  </data>
+  <data name="MoreLikeThis" xml:space="preserve">
+    <value>More Like This</value>
+  </data>
+  <data name="MostPopular" xml:space="preserve">
+    <value>Most Popular</value>
+  </data>
+  <data name="MostWatchedMovies" xml:space="preserve">
+    <value>Most Watched Movies</value>
+  </data>
+  <data name="MovieCatalogPages" xml:space="preserve">
+    <value>Movie catalog pages</value>
+  </data>
+  <data name="MovieDetails" xml:space="preserve">
+    <value>Movie Details</value>
+  </data>
+  <data name="MovieDiscoveryDescription" xml:space="preserve">
+    <value>Explore a world of extraordinary stories, from timeless classics to the latest box office hits.</value>
+  </data>
+  <data name="MovieFilters" xml:space="preserve">
+    <value>Movie filters</value>
+  </data>
+  <data name="MovieSections" xml:space="preserve">
+    <value>Movie sections</value>
+  </data>
+  <data name="MoviesMatchYourFilters" xml:space="preserve">
+    <value>movies match your filters</value>
+  </data>
+  <data name="MovieStatistics" xml:space="preserve">
+    <value>Movie statistics</value>
+  </data>
+  <data name="MovieVideo" xml:space="preserve">
+    <value>Movie Video</value>
+  </data>
+  <data name="MyList" xml:space="preserve">
+    <value>My List</value>
+  </data>
+  <data name="NewAndPopular" xml:space="preserve">
+    <value>New and Popular</value>
+  </data>
+  <data name="NewestReleases" xml:space="preserve">
+    <value>Newest Releases</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="NoDescriptionAvailable" xml:space="preserve">
+    <value>No description has been added for this movie yet.</value>
+  </data>
+  <data name="NoMediaAvailable" xml:space="preserve">
+    <value>No videos or trailers have been added for this movie yet.</value>
+  </data>
+  <data name="NoMoviesFound" xml:space="preserve">
+    <value>No Movies Found</value>
+  </data>
+  <data name="NoMoviesMatchingFilters" xml:space="preserve">
+    <value>No movies match the selected filters. Try removing some filters.</value>
+  </data>
+  <data name="Notification_BackupCompleted" xml:space="preserve">
+    <value>The weekly database backup has been completed.</value>
+  </data>
+  <data name="Notification_InactiveCategories" xml:space="preserve">
+    <value>{0} categories are inactive and hidden from the website.</value>
+  </data>
+  <data name="Notification_NewSubscribers" xml:space="preserve">
+    <value>{0} new subscribers joined the platform this week.</value>
+  </data>
+  <data name="Notification_PendingReviews" xml:space="preserve">
+    <value>{0} new reviews are awaiting approval.</value>
+  </data>
+  <data name="Notification_ProcessingCompleted" xml:space="preserve">
+    <value>4K video processing for {0} has been completed.</value>
+  </data>
+  <data name="OfficialTrailer" xml:space="preserve">
+    <value>Official Trailer</value>
+  </data>
+  <data name="OldestReleases" xml:space="preserve">
+    <value>Oldest Releases</value>
+  </data>
+  <data name="OpenProfileMenu" xml:space="preserve">
+    <value>Open profile menu</value>
+  </data>
+  <data name="OpenSearch" xml:space="preserve">
+    <value>Open search</value>
+  </data>
+  <data name="OpensInNewTab" xml:space="preserve">
+    <value>Opens in a new tab</value>
+  </data>
+  <data name="OpenVideo" xml:space="preserve">
+    <value>Open Video</value>
+  </data>
+  <data name="OriginalLanguage" xml:space="preserve">
+    <value>Original Language</value>
+  </data>
+  <data name="OriginalTitle" xml:space="preserve">
+    <value>Original title: {0}</value>
+  </data>
+  <data name="Over150Minutes" xml:space="preserve">
+    <value>Over 150 minutes</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="PaginationInfo" xml:space="preserve">
+    <value>Showing {0}–{1} of {2} movies</value>
+  </data>
+  <data name="PlayMovieTrailer" xml:space="preserve">
+    <value>Play the {0} trailer</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="QuickGenreNavigation" xml:space="preserve">
+    <value>Quick genre navigation</value>
+  </data>
+  <data name="QuickRatingOptions" xml:space="preserve">
+    <value>Quick rating options</value>
+  </data>
+  <data name="QuickYearRanges" xml:space="preserve">
+    <value>Quick year ranges</value>
+  </data>
+  <data name="RankedMovieDetails" xml:space="preserve">
+    <value>Details of {1}, ranked number {0}</value>
+  </data>
+  <data name="RankedMoviePoster" xml:space="preserve">
+    <value>Poster of {1}, ranked number {0}</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Read More</value>
+  </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+    <value>Recently Added</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Sign Up</value>
+  </data>
+  <data name="ReleaseDate" xml:space="preserve">
+    <value>Release Date</value>
+  </data>
+  <data name="ReleaseYear" xml:space="preserve">
+    <value>Release Year</value>
+  </data>
+  <data name="Reviews" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="Runtime" xml:space="preserve">
+    <value>Runtime</value>
+  </data>
+  <data name="RuntimeHoursMinutes" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="RuntimeMinutesOnly" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="Science Fiction" xml:space="preserve">
+    <value>Science Fiction</value>
+  </data>
+  <data name="ScrollCastLeft" xml:space="preserve">
+    <value>Scroll cast left</value>
+  </data>
+  <data name="ScrollCastRight" xml:space="preserve">
+    <value>Scroll cast right</value>
+  </data>
+  <data name="ScrollRecentlyAddedLeft" xml:space="preserve">
+    <value>Scroll recently added movies left</value>
+  </data>
+  <data name="ScrollRecentlyAddedRight" xml:space="preserve">
+    <value>Scroll recently added movies right</value>
+  </data>
+  <data name="ScrollTopRatedLeft" xml:space="preserve">
+    <value>Scroll movies left</value>
+  </data>
+  <data name="ScrollTopRatedRight" xml:space="preserve">
+    <value>Scroll movies right</value>
+  </data>
+  <data name="ScrollTopTenLeft" xml:space="preserve">
+    <value>Scroll top 10 movies left</value>
+  </data>
+  <data name="ScrollTopTenRight" xml:space="preserve">
+    <value>Scroll top 10 movies right</value>
+  </data>
+  <data name="ScrollTrendingLeft" xml:space="preserve">
+    <value>Scroll trending movies left</value>
+  </data>
+  <data name="ScrollTrendingRight" xml:space="preserve">
+    <value>Scroll trending movies right</value>
+  </data>
+  <data name="ScrollVideosLeft" xml:space="preserve">
+    <value>Scroll videos left</value>
+  </data>
+  <data name="ScrollVideosRight" xml:space="preserve">
+    <value>Scroll videos right</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SearchMovies" xml:space="preserve">
+    <value>Search Movies</value>
+  </data>
+  <data name="SearchMoviesAccessibility" xml:space="preserve">
+    <value>Search movies by title, director, genre or year</value>
+  </data>
+  <data name="SearchMoviesPlaceholder" xml:space="preserve">
+    <value>Search title, director, genre or year...</value>
+  </data>
+  <data name="ShareMovie" xml:space="preserve">
+    <value>Share this movie</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+  <data name="SkipToMainContent" xml:space="preserve">
+    <value>Skip to main content</value>
+  </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>Sort By</value>
+  </data>
+  <data name="Starring" xml:space="preserve">
+    <value>Starring</value>
+  </data>
+  <data name="Storyline" xml:space="preserve">
+    <value>Storyline</value>
+  </data>
+  <data name="TheWorldOfCinema" xml:space="preserve">
+    <value>World of Cinema</value>
+  </data>
+  <data name="Thriller" xml:space="preserve">
+    <value>Thriller</value>
+  </data>
+  <data name="TimelessClassics" xml:space="preserve">
+    <value>Timeless Classics</value>
+  </data>
+  <data name="TimelessClassicsSubtitle" xml:space="preserve">
+    <value>Unforgettable movies from before 2000</value>
+  </data>
+  <data name="Time_DaysAgo" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="Time_HoursAgo" xml:space="preserve">
+    <value>{0} hours ago</value>
+  </data>
+  <data name="Time_MinutesAgo" xml:space="preserve">
+    <value>{0} minutes ago</value>
+  </data>
+  <data name="Time_Yesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="TitleAZ" xml:space="preserve">
+    <value>Title A–Z</value>
+  </data>
+  <data name="TitleZA" xml:space="preserve">
+    <value>Title Z–A</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="ToggleNavigation" xml:space="preserve">
+    <value>Toggle navigation</value>
+  </data>
+  <data name="TopRated" xml:space="preserve">
+    <value>Top Rated</value>
+  </data>
+  <data name="TopRatedMovies" xml:space="preserve">
+    <value>Top Rated Movies</value>
+  </data>
+  <data name="TrailersAndExtras" xml:space="preserve">
+    <value>Trailers and Extras</value>
+  </data>
+  <data name="Trending" xml:space="preserve">
+    <value>Trending</value>
+  </data>
+  <data name="TrendingNow" xml:space="preserve">
+    <value>Trending Now</value>
+  </data>
+  <data name="Under90Minutes" xml:space="preserve">
+    <value>Under 90 minutes</value>
+  </data>
+  <data name="VideoQuality" xml:space="preserve">
+    <value>Video Quality</value>
+  </data>
+  <data name="ViewAll" xml:space="preserve">
+    <value>View All</value>
+  </data>
+  <data name="ViewFullCast" xml:space="preserve">
+    <value>View Full Cast</value>
+  </data>
+  <data name="ViewFullDetails" xml:space="preserve">
+    <value>View Full Details</value>
+  </data>
+  <data name="ViewMovieDetails" xml:space="preserve">
+    <value>View details for {0}</value>
+  </data>
+  <data name="Views" xml:space="preserve">
+    <value>Views</value>
+  </data>
+  <data name="WatchAndExplore" xml:space="preserve">
+    <value>Watch and Explore</value>
+  </data>
+  <data name="WatchNow" xml:space="preserve">
+    <value>Watch Now</value>
+  </data>
+  <data name="WatchTrailer" xml:space="preserve">
+    <value>Watch Trailer</value>
+  </data>
+  <data name="WeekendBlockbusters" xml:space="preserve">
+    <value>Weekend Blockbusters</value>
+  </data>
+  <data name="WeekendBlockbustersSubtitle" xml:space="preserve">
+    <value>Spectacles made for the big screen</value>
+  </data>
+  <data name="WorldwideBoxOffice" xml:space="preserve">
+    <value>Worldwide Box Office</value>
+  </data>
+  <data name="Admin_SidebarNav" xml:space="preserve">
+    <value>Admin panel navigation</value>
+  </data>
+  <data name="Admin_PanelHome" xml:space="preserve">
+    <value>CineVerse admin panel</value>
+  </data>
+  <data name="Admin_CollapseMenu" xml:space="preserve">
+    <value>Collapse menu</value>
+  </data>
+  <data name="Admin_CloseMenu" xml:space="preserve">
+    <value>Close menu</value>
+  </data>
+  <data name="Admin_Sections" xml:space="preserve">
+    <value>Admin sections</value>
+  </data>
+  <data name="Admin_Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="Admin_Nav_MovieList" xml:space="preserve">
+    <value>Movie List</value>
+  </data>
+  <data name="Admin_Nav_MovieListWithGenres" xml:space="preserve">
+    <value>List with Genres</value>
+  </data>
+  <data name="Admin_Nav_NewMovie" xml:space="preserve">
+    <value>New Movie</value>
+  </data>
+  <data name="Admin_Nav_UpdateMovie" xml:space="preserve">
+    <value>Update Movie</value>
+  </data>
+  <data name="Admin_Nav_ActorList" xml:space="preserve">
+    <value>Actor List</value>
+  </data>
+  <data name="Admin_Nav_NewActor" xml:space="preserve">
+    <value>New Actor</value>
+  </data>
+  <data name="Admin_Nav_UpdateActor" xml:space="preserve">
+    <value>Update Actor</value>
+  </data>
+  <data name="Admin_CommunityManagement" xml:space="preserve">
+    <value>Community Management</value>
+  </data>
+  <data name="Admin_Nav_UserList" xml:space="preserve">
+    <value>User List</value>
+  </data>
+  <data name="Admin_Nav_NewUser" xml:space="preserve">
+    <value>New User</value>
+  </data>
+  <data name="Admin_Nav_NewAdmin" xml:space="preserve">
+    <value>New Admin</value>
+  </data>
+  <data name="Admin_Nav_UpdateUser" xml:space="preserve">
+    <value>Update User</value>
+  </data>
+  <data name="Admin_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Admin_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Admin_PendingReviewsAria" xml:space="preserve">
+    <value>{0} reviews awaiting approval</value>
+  </data>
+  <data name="Admin_Actor_Management" xml:space="preserve">
+    <value>Actor Management</value>
+  </data>
+  <data name="Admin_Actor_ListDescription" xml:space="preserve">
+    <value>Manage the CineVerse cast, keep profiles up to date and control their publishing status.</value>
+  </data>
+  <data name="Admin_Actor_AddNew" xml:space="preserve">
+    <value>Add New Actor</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Admin_Actor_Statistics" xml:space="preserve">
+    <value>Actor statistics</value>
+  </data>
+  <data name="Admin_Actor_Total" xml:space="preserve">
+    <value>Total Actors</value>
+  </data>
+  <data name="Admin_Actor_ActiveCount" xml:space="preserve">
+    <value>Active Actors</value>
+  </data>
+  <data name="Admin_Actor_InactiveCount" xml:space="preserve">
+    <value>Inactive Actors</value>
+  </data>
+  <data name="Admin_Actor_NoneYet" xml:space="preserve">
+    <value>No actors yet</value>
+  </data>
+  <data name="Admin_Actor_NoneYetText" xml:space="preserve">
+    <value>Start building the cast by adding the first actor.</value>
+  </data>
+  <data name="Admin_Actor_Filters" xml:space="preserve">
+    <value>Actor filters</value>
+  </data>
+  <data name="Admin_Actor_SearchLabel" xml:space="preserve">
+    <value>Search by actor name</value>
+  </data>
+  <data name="Admin_Actor_SearchPlaceholder" xml:space="preserve">
+    <value>Search actor name or surname…</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Common_AllStatuses" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="Admin_Actor_Nationality" xml:space="preserve">
+    <value>Nationality</value>
+  </data>
+  <data name="Admin_Actor_AllNationalities" xml:space="preserve">
+    <value>All nationalities</value>
+  </data>
+  <data name="Common_Sorting" xml:space="preserve">
+    <value>Sorting</value>
+  </data>
+  <data name="Admin_Actor_SortNameAsc" xml:space="preserve">
+    <value>Name (A–Z)</value>
+  </data>
+  <data name="Admin_Actor_SortNameDesc" xml:space="preserve">
+    <value>Name (Z–A)</value>
+  </data>
+  <data name="Admin_Actor_SortFilmsDesc" xml:space="preserve">
+    <value>Movie count (high to low)</value>
+  </data>
+  <data name="Admin_Actor_SortFilmsAsc" xml:space="preserve">
+    <value>Movie count (low to high)</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Admin_Actor_BirthDate" xml:space="preserve">
+    <value>Date of birth</value>
+  </data>
+  <data name="Admin_Actor_BirthPlace" xml:space="preserve">
+    <value>Place of birth</value>
+  </data>
+  <data name="Admin_Actor_FilmUnit" xml:space="preserve">
+    <value>movies</value>
+  </data>
+  <data name="Admin_Actor_NotFoundTitle" xml:space="preserve">
+    <value>No actors found</value>
+  </data>
+  <data name="Admin_Actor_NotFoundText" xml:space="preserve">
+    <value>No actor matches your search or filters.</value>
+  </data>
+  <data name="Common_ClearFilters" xml:space="preserve">
+    <value>Clear Filters</value>
+  </data>
+  <data name="Common_PerPage" xml:space="preserve">
+    <value>Per page</value>
+  </data>
+  <data name="Admin_Actor_Pages" xml:space="preserve">
+    <value>Actor pages</value>
+  </data>
+  <data name="Admin_Actor_DeleteTitle" xml:space="preserve">
+    <value>Delete this actor?</value>
+  </data>
+  <data name="Common_CannotUndo" xml:space="preserve">
+    <value>This action cannot be undone.</value>
+  </data>
+  <data name="Admin_Actor_DeleteBlocked" xml:space="preserve">
+    <value>Actors cast in movies cannot be deleted. Remove the movie links first or deactivate the actor.</value>
+  </data>
+  <data name="Common_Deactivate" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="Admin_Actor_DeletePermanent" xml:space="preserve">
+    <value>Delete Permanently</value>
+  </data>
+  <data name="Common_Activate" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="Admin_Actor_Actions" xml:space="preserve">
+    <value>Actions for {0}</value>
+  </data>
+  <data name="Admin_Actor_EditProfile" xml:space="preserve">
+    <value>Edit profile of {0}</value>
+  </data>
+  <data name="Admin_Actor_NoNationality" xml:space="preserve">
+    <value>Nationality not specified</value>
+  </data>
+  <data name="Admin_Actor_NoBirthDate" xml:space="preserve">
+    <value>Date of birth not specified</value>
+  </data>
+  <data name="Admin_Actor_NoBirthPlace" xml:space="preserve">
+    <value>Place of birth not specified</value>
+  </data>
+  <data name="Admin_Actor_NoBiography" xml:space="preserve">
+    <value>No biography added yet.</value>
+  </data>
+  <data name="Admin_Actor_TotalSummary" xml:space="preserve">
+    <value>&lt;strong&gt;{0}&lt;/strong&gt; actors in total</value>
+  </data>
+  <data name="Admin_Actor_Breadcrumb" xml:space="preserve">
+    <value>Content Management / Actors</value>
+  </data>
+  <data name="Admin_Actor_CreateDescription" xml:space="preserve">
+    <value>Add a new actor to the cast. Fields marked with an asterisk are required.</value>
+  </data>
+  <data name="Admin_Actor_Back" xml:space="preserve">
+    <value>Back to Actors</value>
+  </data>
+  <data name="Admin_Actor_Identity" xml:space="preserve">
+    <value>Personal Details</value>
+  </data>
+  <data name="Admin_Actor_IdentityHint" xml:space="preserve">
+    <value>Name, nationality and birth details</value>
+  </data>
+  <data name="Admin_Actor_FirstName" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Admin_Actor_FirstNamePlaceholder" xml:space="preserve">
+    <value>e.g. Amy</value>
+  </data>
+  <data name="Admin_Actor_LastName" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Admin_Actor_LastNameHint" xml:space="preserve">
+    <value>Leave empty for single names</value>
+  </data>
+  <data name="Admin_Actor_LastNamePlaceholder" xml:space="preserve">
+    <value>e.g. Adams</value>
+  </data>
+  <data name="Admin_Actor_NationalityPlaceholder" xml:space="preserve">
+    <value>e.g. American</value>
+  </data>
+  <data name="Admin_Actor_BirthDateField" xml:space="preserve">
+    <value>Date of Birth</value>
+  </data>
+  <data name="Admin_Actor_BirthPlaceField" xml:space="preserve">
+    <value>Place of Birth</value>
+  </data>
+  <data name="Admin_Actor_BirthPlacePlaceholder" xml:space="preserve">
+    <value>e.g. Vicenza, Italy</value>
+  </data>
+  <data name="Admin_Actor_Photo" xml:space="preserve">
+    <value>Profile Photo</value>
+  </data>
+  <data name="Admin_Actor_PhotoHint" xml:space="preserve">
+    <value>A vertical portrait photo works best</value>
+  </data>
+  <data name="Admin_Actor_PhotoUrl" xml:space="preserve">
+    <value>Photo URL</value>
+  </data>
+  <data name="Admin_Actor_PhotoUrlPlaceholder" xml:space="preserve">
+    <value>https://…/portrait.jpg</value>
+  </data>
+  <data name="Admin_Actor_PhotoError" xml:space="preserve">
+    <value>The photo could not be loaded. Check that the link points directly to an image.</value>
+  </data>
+  <data name="Admin_Actor_Biography" xml:space="preserve">
+    <value>Biography</value>
+  </data>
+  <data name="Admin_Actor_BiographyHint" xml:space="preserve">
+    <value>A short summary of the life and career of the actor</value>
+  </data>
+  <data name="Admin_Actor_BiographyPlaceholder" xml:space="preserve">
+    <value>About the actor…</value>
+  </data>
+  <data name="Admin_LivePreview" xml:space="preserve">
+    <value>Live Preview</value>
+  </data>
+  <data name="Admin_Actor_StatusHint" xml:space="preserve">
+    <value>When off, the actor is hidden on the website</value>
+  </data>
+  <data name="Admin_Actor_Save" xml:space="preserve">
+    <value>Save Actor</value>
+  </data>
+  <data name="Admin_Actor_Edit" xml:space="preserve">
+    <value>Edit Actor</value>
+  </data>
+  <data name="Admin_NoChanges" xml:space="preserve">
+    <value>No changes yet.</value>
+  </data>
+  <data name="Common_SaveChanges" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+  <data name="Common_RevertChanges" xml:space="preserve">
+    <value>Revert Changes</value>
+  </data>
+  <data name="Admin_Actor_UpdateTitle" xml:space="preserve">
+    <value>Edit Actor</value>
+  </data>
+  <data name="Admin_Actor_UpdateDescription" xml:space="preserve">
+    <value>Update the profile of {0}. Fields marked with an asterisk are required.</value>
+  </data>
+  <data name="Admin_Dashboard_Subtitle" xml:space="preserve">
+    <value>The current state of CineVerse.</value>
+  </data>
+  <data name="Admin_Dashboard_PendingReviews" xml:space="preserve">
+    <value>Pending Reviews</value>
+  </data>
+  <data name="Admin_Dashboard_ClickToReview" xml:space="preserve">
+    <value>Click to review</value>
+  </data>
+  <data name="Admin_Dashboard_AverageImdb" xml:space="preserve">
+    <value>Average IMDb</value>
+  </data>
+  <data name="Admin_Dashboard_MostReviewed" xml:space="preserve">
+    <value>Most Reviewed</value>
+  </data>
+  <data name="Admin_Dashboard_LargestGenre" xml:space="preserve">
+    <value>Largest Genre</value>
+  </data>
+  <data name="Admin_Dashboard_MoviesByGenre" xml:space="preserve">
+    <value>Movies by Genre</value>
+  </data>
+  <data name="Admin_Dashboard_ReviewStates" xml:space="preserve">
+    <value>Review Statuses</value>
+  </data>
+  <data name="Admin_Dashboard_ReviewStatesAria" xml:space="preserve">
+    <value>Review status distribution</value>
+  </data>
+  <data name="Admin_Dashboard_RatingDistribution" xml:space="preserve">
+    <value>Review Rating Distribution</value>
+  </data>
+  <data name="Admin_Dashboard_RecentMovies" xml:space="preserve">
+    <value>Recently Added Movies</value>
+  </data>
+  <data name="Admin_Dashboard_Published" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="Admin_Dashboard_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Admin_Dashboard_Removed" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="Admin_Dashboard_TotalOf" xml:space="preserve">
+    <value>Total {0}</value>
+  </data>
+  <data name="Admin_Dashboard_ReviewUnit" xml:space="preserve">
+    <value>reviews</value>
+  </data>
+  <data name="Admin_Dashboard_ReviewCount" xml:space="preserve">
+    <value>{0} reviews</value>
+  </data>
+  <data name="Admin_Dashboard_FilmCount" xml:space="preserve">
+    <value>{0} movies</value>
+  </data>
+  <data name="Admin_Unit_Movie" xml:space="preserve">
+    <value>Movies</value>
+  </data>
+  <data name="Admin_Unit_Genre" xml:space="preserve">
+    <value>Genres</value>
+  </data>
+  <data name="Admin_Unit_Actor" xml:space="preserve">
+    <value>Actors</value>
+  </data>
+  <data name="Admin_Unit_User" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Admin_Unit_Review" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="Admin_Review_Community" xml:space="preserve">
+    <value>Community</value>
+  </data>
+  <data name="Admin_Review_Management" xml:space="preserve">
+    <value>Review Management</value>
+  </data>
+  <data name="Admin_Review_Description" xml:space="preserve">
+    <value>Check pending reviews and manage published content.</value>
+  </data>
+  <data name="Admin_Review_Statistics" xml:space="preserve">
+    <value>Review statistics</value>
+  </data>
+  <data name="Admin_Review_SearchPlaceholder" xml:space="preserve">
+    <value>Search movies, users or reviews</value>
+  </data>
+  <data name="Admin_Review_RemovedOption" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="Admin_Review_Rating" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Admin_Review_AllRatings" xml:space="preserve">
+    <value>All ratings</value>
+  </data>
+  <data name="Admin_Review_SortNewest" xml:space="preserve">
+    <value>Newest</value>
+  </data>
+  <data name="Admin_Review_SortOldest" xml:space="preserve">
+    <value>Oldest</value>
+  </data>
+  <data name="Admin_Review_SortLiked" xml:space="preserve">
+    <value>Most liked</value>
+  </data>
+  <data name="Admin_Review_SortRating" xml:space="preserve">
+    <value>Highest rating</value>
+  </data>
+  <data name="Admin_Review_SpoilerOnly" xml:space="preserve">
+    <value>Spoilers only</value>
+  </data>
+  <data name="Common_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Admin_Review_PendingTitle" xml:space="preserve">
+    <value>Pending Approval</value>
+  </data>
+  <data name="Admin_Review_NotFound" xml:space="preserve">
+    <value>No reviews found</value>
+  </data>
+  <data name="Admin_Review_Pages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Common_PreviousPage" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="Common_NextPage" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="Admin_Review_RatingValue" xml:space="preserve">
+    <value>{0} points</value>
+  </data>
+  <data name="Admin_Review_Total" xml:space="preserve">
+    <value>Total Reviews</value>
+  </data>
+  <data name="Admin_Review_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Admin_Review_Removed" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="Admin_Review_RemovedTitle" xml:space="preserve">
+    <value>Removed Reviews</value>
+  </data>
+  <data name="Admin_Review_PublishedTitle" xml:space="preserve">
+    <value>Published Reviews</value>
+  </data>
+  <data name="Admin_Review_OtherTitle" xml:space="preserve">
+    <value>Other Reviews</value>
+  </data>
+  <data name="Admin_Review_NoFilterMatch" xml:space="preserve">
+    <value>No reviews match the filters.</value>
+  </data>
+  <data name="Admin_Review_NoneYet" xml:space="preserve">
+    <value>There are no reviews yet.</value>
+  </data>
+  <data name="Admin_Review_SpoilerWarning" xml:space="preserve">
+    <value>Contains spoilers, click to view</value>
+  </data>
+  <data name="Admin_Review_Approve" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="Admin_Review_Unpublish" xml:space="preserve">
+    <value>Unpublish</value>
+  </data>
+  <data name="Admin_Review_Publish" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="Admin_Review_ConfirmDelete" xml:space="preserve">
+    <value>Delete permanently?</value>
+  </data>
+  <data name="Common_YesDelete" xml:space="preserve">
+    <value>Yes, delete</value>
+  </data>
+  <data name="Admin_Review_UnknownUser" xml:space="preserve">
+    <value>Unknown user</value>
+  </data>
+  <data name="Admin_Review_PendingBadge" xml:space="preserve">
+    <value>Awaiting approval</value>
+  </data>
+  <data name="Admin_Review_RemovedBadge" xml:space="preserve">
+    <value>Unpublished</value>
+  </data>
+  <data name="Admin_Review_MovieMissing" xml:space="preserve">
+    <value>Movie not found</value>
+  </data>
+  <data name="Admin_User_NewAdminTitle" xml:space="preserve">
+    <value>New Admin User</value>
+  </data>
+  <data name="Admin_User_FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Admin_User_UserName" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Admin_User_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Admin_User_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Admin_User_ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password</value>
+  </data>
+  <data name="Admin_User_ActiveUser" xml:space="preserve">
+    <value>Active user</value>
+  </data>
+  <data name="Admin_User_CreateAdmin" xml:space="preserve">
+    <value>Create Admin</value>
+  </data>
+  <data name="Common_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Admin_User_Management" xml:space="preserve">
+    <value>User Management</value>
+  </data>
+  <data name="Admin_User_Description" xml:space="preserve">
+    <value>Manage administrators and members here.</value>
+  </data>
+  <data name="Admin_User_NewAdmin" xml:space="preserve">
+    <value>Create New Admin</value>
+  </data>
+  <data name="Admin_User_Total" xml:space="preserve">
+    <value>Total Users</value>
+  </data>
+  <data name="Admin_User_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Admin_User_SearchPlaceholder" xml:space="preserve">
+    <value>Search name, username or email</value>
+  </data>
+  <data name="Admin_User_SortNameAsc" xml:space="preserve">
+    <value>By name (A-Z)</value>
+  </data>
+  <data name="Admin_User_SortNameDesc" xml:space="preserve">
+    <value>By name (Z-A)</value>
+  </data>
+  <data name="Admin_User_SortUserName" xml:space="preserve">
+    <value>By username</value>
+  </data>
+  <data name="Admin_User_SortEmail" xml:space="preserve">
+    <value>By email</value>
+  </data>
+  <data name="Admin_User_Admins" xml:space="preserve">
+    <value>Administrators</value>
+  </data>
+  <data name="Admin_User_User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Common_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Admin_User_NotFound" xml:space="preserve">
+    <value>No users found</value>
+  </data>
+  <data name="Admin_User_NotFoundText" xml:space="preserve">
+    <value>Change the search or filter and try again.</value>
+  </data>
+  <data name="Admin_User_ConfirmDeleteAdmin" xml:space="preserve">
+    <value>This admin will be permanently deleted. Continue?</value>
+  </data>
+  <data name="Admin_User_ConfirmDelete" xml:space="preserve">
+    <value>The user and their reviews may be deleted. Continue?</value>
+  </data>
+  <data name="Admin_Genre_Management" xml:space="preserve">
+    <value>Genre Management</value>
+  </data>
+  <data name="Admin_Genre_Description" xml:space="preserve">
+    <value>Organize your movie and series catalog with genres.</value>
+  </data>
+  <data name="Admin_ExportCsv" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Admin_Genre_AddNew" xml:space="preserve">
+    <value>Add New Genre</value>
+  </data>
+  <data name="Admin_Genre_Statistics" xml:space="preserve">
+    <value>Genre statistics</value>
+  </data>
+  <data name="Admin_Genre_Total" xml:space="preserve">
+    <value>Total Genres</value>
+  </data>
+  <data name="Admin_Genre_ActiveCount" xml:space="preserve">
+    <value>Active Genres</value>
+  </data>
+  <data name="Admin_Genre_InactiveCount" xml:space="preserve">
+    <value>Inactive Genres</value>
+  </data>
+  <data name="Admin_Genre_HiddenOnSite" xml:space="preserve">
+    <value>hidden on website</value>
+  </data>
+  <data name="Admin_Genre_LastAdded" xml:space="preserve">
+    <value>Last Added Genre</value>
+  </data>
+  <data name="Admin_Genre_All" xml:space="preserve">
+    <value>All Genres</value>
+  </data>
+  <data name="Admin_Genre_AllHint" xml:space="preserve">
+    <value>Manage, edit and update genres.</value>
+  </data>
+  <data name="Admin_Genre_Filter" xml:space="preserve">
+    <value>Filter genres</value>
+  </data>
+  <data name="Admin_Genre_SearchLabel" xml:space="preserve">
+    <value>Search genres by title, ID or icon class</value>
+  </data>
+  <data name="Admin_Genre_SearchPlaceholder" xml:space="preserve">
+    <value>Search by title, ID or icon…</value>
+  </data>
+  <data name="Admin_Genre_AllStatuses" xml:space="preserve">
+    <value>All Statuses</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Admin_Genre_Refresh" xml:space="preserve">
+    <value>Refresh genres</value>
+  </data>
+  <data name="Admin_Genre_SelectAll" xml:space="preserve">
+    <value>Select all genres</value>
+  </data>
+  <data name="Admin_Genre_Column" xml:space="preserve">
+    <value>Genre</value>
+  </data>
+  <data name="Admin_Genre_IconClass" xml:space="preserve">
+    <value>Icon Class</value>
+  </data>
+  <data name="Admin_MakeInactive" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="Admin_MakeActive" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="Admin_Genre_NoneTitle" xml:space="preserve">
+    <value>No Genres Yet</value>
+  </data>
+  <data name="Admin_Genre_NoneText" xml:space="preserve">
+    <value>There are no genres in your catalog. Create the first genre to start organizing movies and series.</value>
+  </data>
+  <data name="Admin_ShareRate" xml:space="preserve">
+    <value>Share: {0}%</value>
+  </data>
+  <data name="Admin_Genre_Select" xml:space="preserve">
+    <value>Select the genre {0}</value>
+  </data>
+  <data name="Admin_Genre_EditAria" xml:space="preserve">
+    <value>Edit the genre {0}</value>
+  </data>
+  <data name="Admin_Genre_DeactivateAria" xml:space="preserve">
+    <value>Deactivate the genre {0}</value>
+  </data>
+  <data name="Admin_Genre_ActivateAria" xml:space="preserve">
+    <value>Activate the genre {0}</value>
+  </data>
+  <data name="Admin_Genre_DeleteAria" xml:space="preserve">
+    <value>Delete the genre {0}</value>
+  </data>
+  <data name="Admin_VisibleOnSite" xml:space="preserve">
+    <value>Visible on website</value>
+  </data>
+  <data name="Admin_HiddenOnSite" xml:space="preserve">
+    <value>Hidden on website</value>
+  </data>
+  <data name="Admin_Genre_TableInfo" xml:space="preserve">
+    <value>Showing &lt;strong&gt;{1}&lt;/strong&gt;–&lt;strong&gt;{0}&lt;/strong&gt; of &lt;strong&gt;{0}&lt;/strong&gt; genres</value>
+  </data>
+  <data name="Admin_Genre_Breadcrumb" xml:space="preserve">
+    <value>Content Management / Genres</value>
+  </data>
+  <data name="Admin_Genre_CreateDescription" xml:space="preserve">
+    <value>Add a new genre to the CineVerse catalog.</value>
+  </data>
+  <data name="Admin_Genre_Back" xml:space="preserve">
+    <value>Back to Genres</value>
+  </data>
+  <data name="Admin_Genre_Details" xml:space="preserve">
+    <value>Genre Details</value>
+  </data>
+  <data name="Admin_Genre_Title" xml:space="preserve">
+    <value>Genre Title</value>
+  </data>
+  <data name="Admin_Genre_TitlePlaceholder" xml:space="preserve">
+    <value>e.g. Science Fiction</value>
+  </data>
+  <data name="Admin_Genre_Status" xml:space="preserve">
+    <value>Genre Status</value>
+  </data>
+  <data name="Admin_Genre_StatusHint" xml:space="preserve">
+    <value>Active genres are visible on the CineVerse website</value>
+  </data>
+  <data name="Admin_Genre_SearchIcons" xml:space="preserve">
+    <value>Search icons</value>
+  </data>
+  <data name="Admin_Genre_SearchIconsPlaceholder" xml:space="preserve">
+    <value>Search icons (e.g. heart, horror, music)…</value>
+  </data>
+  <data name="Admin_Genre_Create" xml:space="preserve">
+    <value>Create Genre</value>
+  </data>
+  <data name="Admin_Genre_PreviewHint" xml:space="preserve">
+    <value>How the genre will appear on the CineVerse website.</value>
+  </data>
+  <data name="Admin_Genre_Website" xml:space="preserve">
+    <value>CineVerse website</value>
+  </data>
+  <data name="Admin_Genre_Tips" xml:space="preserve">
+    <value>Tips</value>
+  </data>
+  <data name="Admin_Genre_Tip1" xml:space="preserve">
+    <value>Use a short, clear title such as "Science Fiction".</value>
+  </data>
+  <data name="Admin_Genre_Tip2" xml:space="preserve">
+    <value>Pick an icon that represents the genre at a glance.</value>
+  </data>
+  <data name="Admin_Genre_Tip3" xml:space="preserve">
+    <value>Inactive genres are saved but hidden from the website.</value>
+  </data>
+  <data name="Admin_Genre_NoIcon" xml:space="preserve">
+    <value>No icon selected</value>
+  </data>
+  <data name="Admin_Genre_PreviewTitle" xml:space="preserve">
+    <value>Genre title</value>
+  </data>
+  <data name="Admin_Genre_UpdateTitle" xml:space="preserve">
+    <value>Update Genre</value>
+  </data>
+  <data name="Admin_Genre_NotFoundTitle" xml:space="preserve">
+    <value>Genre Not Found</value>
+  </data>
+  <data name="Admin_Genre_NotFoundText" xml:space="preserve">
+    <value>The genre you are trying to edit does not exist or may have been deleted.</value>
+  </data>
+  <data name="Admin_Genre_CurrentValues" xml:space="preserve">
+    <value>Current Values</value>
+  </data>
+  <data name="Admin_Genre_CurrentValuesHint" xml:space="preserve">
+    <value>Saved in the database before your changes.</value>
+  </data>
+  <data name="Admin_Genre_TitleShort" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Admin_Genre_Icon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="Admin_Genre_Delete" xml:space="preserve">
+    <value>Delete Genre</value>
+  </data>
+  <data name="Admin_Genre_DeleteHint" xml:space="preserve">
+    <value>Permanently removes this genre. Genres linked to movies should be deactivated instead.</value>
+  </data>
+  <data name="Admin_Genre_UpdateDescription" xml:space="preserve">
+    <value>Update the details of {0}</value>
+  </data>
+  <data name="Admin_Genre_ConfirmDelete" xml:space="preserve">
+    <value>Delete the genre {0}?</value>
+  </data>
+  <data name="Icon_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Icon_Adventure" xml:space="preserve">
+    <value>Adventure</value>
+  </data>
+  <data name="Icon_Animation" xml:space="preserve">
+    <value>Animation</value>
+  </data>
+  <data name="Icon_Comedy" xml:space="preserve">
+    <value>Comedy</value>
+  </data>
+  <data name="Icon_Crime" xml:space="preserve">
+    <value>Crime</value>
+  </data>
+  <data name="Icon_Documentary" xml:space="preserve">
+    <value>Documentary</value>
+  </data>
+  <data name="Icon_Drama" xml:space="preserve">
+    <value>Drama</value>
+  </data>
+  <data name="Icon_Fantasy" xml:space="preserve">
+    <value>Fantasy</value>
+  </data>
+  <data name="Icon_Horror" xml:space="preserve">
+    <value>Horror</value>
+  </data>
+  <data name="Icon_Mystery" xml:space="preserve">
+    <value>Mystery</value>
+  </data>
+  <data name="Icon_Romance" xml:space="preserve">
+    <value>Romance</value>
+  </data>
+  <data name="Icon_ScienceFiction" xml:space="preserve">
+    <value>Science Fiction</value>
+  </data>
+  <data name="Icon_Thriller" xml:space="preserve">
+    <value>Thriller</value>
+  </data>
+  <data name="Icon_History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Icon_Music" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="Icon_Western" xml:space="preserve">
+    <value>Western</value>
+  </data>
+  <data name="Icon_War" xml:space="preserve">
+    <value>War</value>
+  </data>
+  <data name="Icon_Family" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="Icon_Sports" xml:space="preserve">
+    <value>Sports</value>
+  </data>
+  <data name="Icon_SciFiAI" xml:space="preserve">
+    <value>Sci-Fi / AI</value>
+  </data>
+  <data name="Icon_Film" xml:space="preserve">
+    <value>Film</value>
+  </data>
+  <data name="Icon_Classic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="Icon_TV" xml:space="preserve">
+    <value>TV</value>
+  </data>
+  <data name="Icon_Gaming" xml:space="preserve">
+    <value>Gaming</value>
+  </data>
+  <data name="Icon_SpyNoir" xml:space="preserve">
+    <value>Spy / Noir</value>
+  </data>
+  <data name="Icon_Kids" xml:space="preserve">
+    <value>Kids</value>
+  </data>
+  <data name="Icon_Monster" xml:space="preserve">
+    <value>Monster</value>
+  </data>
+  <data name="Icon_World" xml:space="preserve">
+    <value>World</value>
+  </data>
+  <data name="Icon_Nature" xml:space="preserve">
+    <value>Nature</value>
+  </data>
+  <data name="Icon_Travel" xml:space="preserve">
+    <value>Travel</value>
+  </data>
+  <data name="Icon_Racing" xml:space="preserve">
+    <value>Racing</value>
+  </data>
+  <data name="Icon_Heist" xml:space="preserve">
+    <value>Heist</value>
+  </data>
+  <data name="Icon_Disaster" xml:space="preserve">
+    <value>Disaster</value>
+  </data>
+  <data name="Icon_Holiday" xml:space="preserve">
+    <value>Holiday</value>
+  </data>
+  <data name="Icon_Ocean" xml:space="preserve">
+    <value>Ocean</value>
+  </data>
+  <data name="Icon_Art" xml:space="preserve">
+    <value>Art</value>
+  </data>
+  <data name="Icon_Biography" xml:space="preserve">
+    <value>Biography</value>
+  </data>
+  <data name="Icon_Period" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="Icon_Shooter" xml:space="preserve">
+    <value>Shooter</value>
+  </data>
+  <data name="Icon_Investigation" xml:space="preserve">
+    <value>Investigation</value>
+  </data>
+  <data name="Admin_RequiredFields" xml:space="preserve">
+    <value>Fields marked with &lt;span style="color: var(--ad-accent)"&gt;*&lt;/span&gt; are required.</value>
+  </data>
+  <data name="Admin_Characters" xml:space="preserve">
+    <value>characters</value>
+  </data>
+  <data name="Admin_Genre_IconLabel" xml:space="preserve">
+    <value>Genre Icon</value>
+  </data>
+  <data name="Admin_Genre_IconCount" xml:space="preserve">
+    <value>{0} icons</value>
+  </data>
+  <data name="Admin_Movie_Management" xml:space="preserve">
+    <value>Movie Management</value>
+  </data>
+  <data name="Admin_Movie_Description" xml:space="preserve">
+    <value>View, edit and manage the movies in the catalog.</value>
+  </data>
+  <data name="Admin_Movie_AddNew" xml:space="preserve">
+    <value>Add New Movie</value>
+  </data>
+  <data name="Admin_Movie_Statistics" xml:space="preserve">
+    <value>Movie statistics</value>
+  </data>
+  <data name="Admin_Movie_Total" xml:space="preserve">
+    <value>Total Movies</value>
+  </data>
+  <data name="Admin_Movie_PublishedCount" xml:space="preserve">
+    <value>Published Movies</value>
+  </data>
+  <data name="Admin_Movie_FeaturedTrending" xml:space="preserve">
+    <value>Featured / Trending</value>
+  </data>
+  <data name="Admin_Movie_All" xml:space="preserve">
+    <value>All Movies</value>
+  </data>
+  <data name="Admin_Movie_AllHint" xml:space="preserve">
+    <value>Click the eye icon to see details.</value>
+  </data>
+  <data name="Admin_Movie_Filter" xml:space="preserve">
+    <value>Filter movies</value>
+  </data>
+  <data name="Admin_Movie_SearchLabel" xml:space="preserve">
+    <value>Search movies by title, original title or ID</value>
+  </data>
+  <data name="Admin_Movie_SearchPlaceholder" xml:space="preserve">
+    <value>Search by title, original title or ID…</value>
+  </data>
+  <data name="Admin_Movie_Featured" xml:space="preserve">
+    <value>Featured</value>
+  </data>
+  <data name="Admin_RefreshList" xml:space="preserve">
+    <value>Refresh list</value>
+  </data>
+  <data name="Admin_Movie_Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="Admin_Movie_QualityAge" xml:space="preserve">
+    <value>Quality / Age</value>
+  </data>
+  <data name="Admin_Movie_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Admin_ViewDetails" xml:space="preserve">
+    <value>View Details</value>
+  </data>
+  <data name="Admin_Movie_NoMatch" xml:space="preserve">
+    <value>No movies match your search.</value>
+  </data>
+  <data name="Admin_Movie_NoneTitle" xml:space="preserve">
+    <value>No Movies Yet</value>
+  </data>
+  <data name="Admin_Movie_NoneText" xml:space="preserve">
+    <value>There are no movies in your catalog. Start by adding the first one.</value>
+  </data>
+  <data name="Admin_Movie_DescriptionField" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Admin_Movie_Info" xml:space="preserve">
+    <value>Movie Information</value>
+  </data>
+  <data name="Admin_Movie_ReleaseDate" xml:space="preserve">
+    <value>Release Date</value>
+  </data>
+  <data name="Admin_Movie_Budget" xml:space="preserve">
+    <value>Budget</value>
+  </data>
+  <data name="Admin_Movie_BoxOffice" xml:space="preserve">
+    <value>Box Office</value>
+  </data>
+  <data name="Admin_Movie_ViewCount" xml:space="preserve">
+    <value>View Count</value>
+  </data>
+  <data name="Admin_Movie_Quality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="Admin_Movie_CreatedDate" xml:space="preserve">
+    <value>Date Added</value>
+  </data>
+  <data name="Admin_Movie_MediaLinks" xml:space="preserve">
+    <value>Media Links</value>
+  </data>
+  <data name="Admin_Movie_Poster" xml:space="preserve">
+    <value>Poster</value>
+  </data>
+  <data name="Common_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Admin_Movie_Cover" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="Admin_Movie_Trailer" xml:space="preserve">
+    <value>Trailer</value>
+  </data>
+  <data name="Admin_Movie_Edit" xml:space="preserve">
+    <value>Edit Movie</value>
+  </data>
+  <data name="Admin_PdfReport" xml:space="preserve">
+    <value>PDF Report</value>
+  </data>
+  <data name="Admin_Movie_TrendingCount" xml:space="preserve">
+    <value>{0} trending</value>
+  </data>
+  <data name="Admin_Movie_DetailsAria" xml:space="preserve">
+    <value>View details of {0}</value>
+  </data>
+  <data name="Admin_Movie_EditAria" xml:space="preserve">
+    <value>Edit the movie {0}</value>
+  </data>
+  <data name="Admin_Movie_DeleteAria" xml:space="preserve">
+    <value>Delete the movie {0}</value>
+  </data>
+  <data name="Admin_Movie_ConfirmDelete" xml:space="preserve">
+    <value>Delete the movie {0}?</value>
+  </data>
+  <data name="Admin_Movie_TableInfo" xml:space="preserve">
+    <value>Showing &lt;strong id="movieVisibleCount"&gt;{0}&lt;/strong&gt; of &lt;strong&gt;{0}&lt;/strong&gt; movies</value>
+  </data>
+  <data name="Admin_Movie_NoDescription" xml:space="preserve">
+    <value>No description has been entered for this movie.</value>
+  </data>
+  <data name="Admin_Movie_PosterAlt" xml:space="preserve">
+    <value> poster</value>
+  </data>
+  <data name="Admin_Movie_Breadcrumb" xml:space="preserve">
+    <value>Content Management / Movies</value>
+  </data>
+  <data name="Admin_Movie_Back" xml:space="preserve">
+    <value>Back to Movies</value>
+  </data>
+  <data name="Admin_Movie_BasicHint" xml:space="preserve">
+    <value>Title, genre and description</value>
+  </data>
+  <data name="Admin_Movie_BasicInfo" xml:space="preserve">
+    <value>Basic Information</value>
+  </data>
+  <data name="Admin_Movie_Title" xml:space="preserve">
+    <value>Movie Title</value>
+  </data>
+  <data name="OriginalTitleLabel" xml:space="preserve">
+    <value>Original Title</value>
+  </data>
+  <data name="Admin_Movie_SelectGenre" xml:space="preserve">
+    <value>Select a genre…</value>
+  </data>
+  <data name="Admin_Movie_Slogan" xml:space="preserve">
+    <value>Tagline</value>
+  </data>
+  <data name="Admin_Movie_ReleaseHint" xml:space="preserve">
+    <value>Date, duration, rating and technical details</value>
+  </data>
+  <data name="Admin_Movie_ReleaseInfo" xml:space="preserve">
+    <value>Release Information</value>
+  </data>
+  <data name="Admin_Movie_AgeG" xml:space="preserve">
+    <value>G – General audiences</value>
+  </data>
+  <data name="Admin_Movie_AgePG" xml:space="preserve">
+    <value>PG – Parental guidance</value>
+  </data>
+  <data name="Admin_Movie_AgePG13" xml:space="preserve">
+    <value>PG-13 – 13 and over</value>
+  </data>
+  <data name="Admin_Movie_AgeR" xml:space="preserve">
+    <value>R – 17 and over</value>
+  </data>
+  <data name="Admin_Movie_AgeNC17" xml:space="preserve">
+    <value>NC-17 – Adults only</value>
+  </data>
+  <data name="Admin_Movie_MediaHint" xml:space="preserve">
+    <value>Image and video links</value>
+  </data>
+  <data name="Admin_Movie_Media" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="Admin_Movie_PosterUrl" xml:space="preserve">
+    <value>Poster URL</value>
+  </data>
+  <data name="Admin_Movie_Vertical" xml:space="preserve">
+    <value>Portrait (2:3)</value>
+  </data>
+  <data name="Admin_Movie_CoverUrl" xml:space="preserve">
+    <value>Cover Image URL</value>
+  </data>
+  <data name="Admin_Movie_Horizontal" xml:space="preserve">
+    <value>Landscape (16:9)</value>
+  </data>
+  <data name="Admin_Movie_TrailerUrl" xml:space="preserve">
+    <value>Trailer URL</value>
+  </data>
+  <data name="Admin_Movie_VideoUrl" xml:space="preserve">
+    <value>Video URL</value>
+  </data>
+  <data name="Admin_Movie_Cast" xml:space="preserve">
+    <value>Cast</value>
+  </data>
+  <data name="Admin_Movie_SelectActor" xml:space="preserve">
+    <value>Select Actor</value>
+  </data>
+  <data name="Admin_Movie_SelectActorOption" xml:space="preserve">
+    <value>Select an actor...</value>
+  </data>
+  <data name="Admin_Movie_AddToCast" xml:space="preserve">
+    <value>Add to Cast</value>
+  </data>
+  <data name="Admin_Movie_SelectedActors" xml:space="preserve">
+    <value>Selected Actors</value>
+  </data>
+  <data name="Admin_Movie_NoActorsAdded" xml:space="preserve">
+    <value>No actors added yet.</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Admin_Movie_CharacterName" xml:space="preserve">
+    <value>Character Name</value>
+  </data>
+  <data name="Admin_Movie_CharacterPlaceholder" xml:space="preserve">
+    <value>e.g. Cooper</value>
+  </data>
+  <data name="Admin_Movie_CastOrder" xml:space="preserve">
+    <value>Cast Order</value>
+  </data>
+  <data name="Admin_Movie_LeadRole" xml:space="preserve">
+    <value>Lead role</value>
+  </data>
+  <data name="Admin_Movie_Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Admin_Movie_PublishSettings" xml:space="preserve">
+    <value>Publishing Settings</value>
+  </data>
+  <data name="Admin_Movie_HiddenHint" xml:space="preserve">
+    <value>When off, the movie is hidden on the website</value>
+  </data>
+  <data name="Admin_Movie_FeaturedHint" xml:space="preserve">
+    <value>Shown in the home page showcase</value>
+  </data>
+  <data name="Admin_Movie_CreateDescription" xml:space="preserve">
+    <value>Add a new movie to the catalog. Fields marked with an asterisk are required.</value>
+  </data>
+  <data name="Admin_Movie_OriginalHint" xml:space="preserve">
+    <value>Title is used if empty</value>
+  </data>
+  <data name="Admin_Movie_TitlePlaceholder" xml:space="preserve">
+    <value>e.g. Interstellar</value>
+  </data>
+  <data name="Admin_Movie_NoGenre" xml:space="preserve">
+    <value>No active genre found. Add a genre first.</value>
+  </data>
+  <data name="Admin_Movie_SlugHint" xml:space="preserve">
+    <value>Generated automatically</value>
+  </data>
+  <data name="Admin_Movie_TaglinePlaceholder" xml:space="preserve">
+    <value>e.g. Mankind was born on Earth. It was never meant to die here.</value>
+  </data>
+  <data name="Admin_Movie_DescriptionPlaceholder" xml:space="preserve">
+    <value>A short summary of the movie…</value>
+  </data>
+  <data name="Admin_Movie_CastHint" xml:space="preserve">
+    <value>Select the actors in the movie and edit their character details.</value>
+  </data>
+  <data name="Admin_Movie_NoActor" xml:space="preserve">
+    <value>No active actor found. Add an actor first.</value>
+  </data>
+  <data name="Admin_Movie_PreviewHint" xml:space="preserve">
+    <value>This is how it will look on the website</value>
+  </data>
+  <data name="Admin_Movie_Save" xml:space="preserve">
+    <value>Save Movie</value>
+  </data>
+  <data name="Admin_Movie_CreateTitle" xml:space="preserve">
+    <value>Add New Movie</value>
+  </data>
+  <data name="Admin_Movie_TrendingHint" xml:space="preserve">
+    <value>Shown in the "Trending" list</value>
+  </data>
+  <data name="Admin_Movie_CharacterCountUnit" xml:space="preserve">
+    <value>characters</value>
+  </data>
+  <data name="Admin_Movie_PreviewTitle" xml:space="preserve">
+    <value>Movie title</value>
+  </data>
+  <data name="Admin_Movie_ActorFallback" xml:space="preserve">
+    <value>Actor #{0}</value>
+  </data>
+  <data name="Admin_Movie_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Admin_Movie_UpdateHeading" xml:space="preserve">
+    <value>Update Movie</value>
+  </data>
+  <data name="Admin_Movie_NotFoundTitle" xml:space="preserve">
+    <value>Movie Not Found</value>
+  </data>
+  <data name="Admin_Movie_NotFoundText" xml:space="preserve">
+    <value>The movie you want to edit was not found. It may have been deleted.</value>
+  </data>
+  <data name="Admin_Movie_CastUpdateHint" xml:space="preserve">
+    <value>You can edit the current actors or add new ones.</value>
+  </data>
+  <data name="Admin_Movie_LivePreviewHint" xml:space="preserve">
+    <value>Changes appear instantly</value>
+  </data>
+  <data name="Admin_Movie_RecordInfo" xml:space="preserve">
+    <value>Record Information</value>
+  </data>
+  <data name="Admin_Movie_Id" xml:space="preserve">
+    <value>Movie ID</value>
+  </data>
+  <data name="Admin_Movie_DeleteAction" xml:space="preserve">
+    <value>Delete Movie</value>
+  </data>
+  <data name="Admin_Movie_DeleteHint" xml:space="preserve">
+    <value>This movie will be permanently deleted. This action cannot be undone.</value>
+  </data>
+  <data name="Admin_Movie_UpdateDescription" xml:space="preserve">
+    <value>Edit the details of {0}.</value>
+  </data>
+  <data name="Identity_DuplicateEmail" xml:space="preserve">
+    <value>This email address is already in use.</value>
+  </data>
+  <data name="Identity_DuplicateUserName" xml:space="preserve">
+    <value>This username is already in use.</value>
+  </data>
+  <data name="Identity_PasswordTooShort" xml:space="preserve">
+    <value>Password must be at least 8 characters.</value>
+  </data>
+  <data name="Identity_PasswordRequiresDigit" xml:space="preserve">
+    <value>Your password must contain at least one digit.</value>
+  </data>
+  <data name="Identity_PasswordRequiresUpper" xml:space="preserve">
+    <value>Your password must contain at least one uppercase letter.</value>
+  </data>
+  <data name="Identity_PasswordRequiresLower" xml:space="preserve">
+    <value>Your password must contain at least one lowercase letter.</value>
+  </data>
+  <data name="Identity_InvalidUserName" xml:space="preserve">
+    <value>The username contains invalid characters.</value>
+  </data>
+  <data name="Identity_InvalidEmail" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="Account_InvalidLogin" xml:space="preserve">
+    <value>Incorrect email address or password.</value>
+  </data>
+  <data name="Account_LockedOut" xml:space="preserve">
+    <value>Too many failed sign-in attempts. Please try again later.</value>
+  </data>
+  <data name="ReviewMsg_UserNotFound" xml:space="preserve">
+    <value>Your user account was not found. Please sign in again.</value>
+  </data>
+  <data name="ReviewMsg_AccountInactive" xml:space="preserve">
+    <value>You cannot submit reviews because your account is not active.</value>
+  </data>
+  <data name="ReviewMsg_Submitted" xml:space="preserve">
+    <value>Your review has been submitted. It will be published after admin approval.</value>
+  </data>
+  <data name="ReviewMsg_SaveFailed" xml:space="preserve">
+    <value>Your review could not be saved. You may have already reviewed this movie.</value>
+  </data>
+  <data name="AI_InvalidRequest" xml:space="preserve">
+    <value>Please provide a valid request.</value>
+  </data>
+  <data name="AI_MovieNotFound" xml:space="preserve">
+    <value>Movie not found.</value>
+  </data>
+  <data name="AI_EnterQuestion" xml:space="preserve">
+    <value>Please enter a question.</value>
+  </data>
+  <data name="AI_Unavailable" xml:space="preserve">
+    <value>CineVerse AI is temporarily unavailable. Please try again.</value>
+  </data>
+  <data name="AI_InvalidMovieRequest" xml:space="preserve">
+    <value>Please enter a valid movie request.</value>
+  </data>
+  <data name="AI_RecommendationsReady" xml:space="preserve">
+    <value>Recommendations generated successfully.</value>
+  </data>
+  <data name="AI_NoMatches" xml:space="preserve">
+    <value>No matching movies were found.</value>
+  </data>
+  <data name="AI_RecommendationsUnavailable" xml:space="preserve">
+    <value>AI recommendations are temporarily unavailable. Please try again.</value>
+  </data>
+  <data name="ActorMsg_Added" xml:space="preserve">
+    <value>Actor added successfully.</value>
+  </data>
+  <data name="ActorMsg_Updated" xml:space="preserve">
+    <value>Actor updated successfully.</value>
+  </data>
+  <data name="ActorMsg_Activated" xml:space="preserve">
+    <value>Actor activated.</value>
+  </data>
+  <data name="ActorMsg_Deactivated" xml:space="preserve">
+    <value>Actor deactivated.</value>
+  </data>
+  <data name="ActorMsg_DeleteBlocked" xml:space="preserve">
+    <value>An actor who appears in movies cannot be deleted.</value>
+  </data>
+  <data name="ActorMsg_Deleted" xml:space="preserve">
+    <value>Actor deleted.</value>
+  </data>
+  <data name="MovieMsg_DuplicateActor" xml:space="preserve">
+    <value>The same actor cannot be added to the cast more than once.</value>
+  </data>
+  <data name="MovieMsg_ActorUnavailable" xml:space="preserve">
+    <value>One of the selected actors was not found or is inactive.</value>
+  </data>
+  <data name="Common_UserFallback" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Validation_EmailAddressRequired" xml:space="preserve">
+    <value>Email address is required.</value>
+  </data>
+  <data name="Validation_EmailInvalid" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="Validation_PasswordRequired" xml:space="preserve">
+    <value>Password is required.</value>
+  </data>
+  <data name="Validation_FullNameFieldRequired" xml:space="preserve">
+    <value>The full name field is required.</value>
+  </data>
+  <data name="Validation_PasswordFieldRequired" xml:space="preserve">
+    <value>The password field is required.</value>
+  </data>
+  <data name="Validation_ConfirmPasswordRequired" xml:space="preserve">
+    <value>Password confirmation is required.</value>
+  </data>
+  <data name="Validation_PasswordMismatch" xml:space="preserve">
+    <value>The passwords do not match.</value>
+  </data>
+  <data name="Validation_ReviewTitleRequired" xml:space="preserve">
+    <value>Review title is required.</value>
+  </data>
+  <data name="Validation_ReviewTitleLength" xml:space="preserve">
+    <value>The title must be between 5 and 100 characters.</value>
+  </data>
+  <data name="Validation_ReviewTextRequired" xml:space="preserve">
+    <value>Review text is required.</value>
+  </data>
+  <data name="Validation_ReviewTextLength" xml:space="preserve">
+    <value>The review must be between 20 and 2000 characters.</value>
+  </data>
+  <data name="Validation_RatingRange" xml:space="preserve">
+    <value>The rating must be between 1 and 10.</value>
+  </data>
+  <data name="Validation_FullNameRequired" xml:space="preserve">
+    <value>Full name is required.</value>
+  </data>
+  <data name="Validation_UserNameRequired" xml:space="preserve">
+    <value>Username is required.</value>
+  </data>
+  <data name="Validation_EmailRequired" xml:space="preserve">
+    <value>Email is required.</value>
+  </data>
+  <data name="Validation_EmailInvalidShort" xml:space="preserve">
+    <value>Enter a valid email.</value>
+  </data>
+  <data name="Pdf_Title" xml:space="preserve">
+    <value>CineVerse Movie List Report</value>
+  </data>
+  <data name="Pdf_ReportDate" xml:space="preserve">
+    <value>Report date: {0}</value>
+  </data>
+  <data name="Pdf_TotalMovies" xml:space="preserve">
+    <value>Total movies: {0}</value>
+  </data>
+  <data name="Pdf_MovieName" xml:space="preserve">
+    <value>Movie Title</value>
+  </data>
+  <data name="Pdf_Genre" xml:space="preserve">
+    <value>Genre</value>
+  </data>
+  <data name="Pdf_ReleaseDate" xml:space="preserve">
+    <value>Release Date</value>
+  </data>
+  <data name="Pdf_Duration" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="Pdf_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Pdf_Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="Account_AccessDeniedTitle" xml:space="preserve">
+    <value>Access Denied</value>
+  </data>
+  <data name="Account_AccessDeniedText" xml:space="preserve">
+    <value>You do not have permission to view this page.</value>
+  </data>
+  <data name="Account_BackHome" xml:space="preserve">
+    <value>Back to Home</value>
+  </data>
+  <data name="Account_WelcomeBack" xml:space="preserve">
+    <value>Welcome Back</value>
+  </data>
+  <data name="Account_LoginSubtitle" xml:space="preserve">
+    <value>Sign in to your account to continue your movie experience.</value>
+  </data>
+  <data name="Account_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Account_EmailPlaceholder" xml:space="preserve">
+    <value>example@mail.com</value>
+  </data>
+  <data name="Account_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Account_PasswordPlaceholder" xml:space="preserve">
+    <value>Enter your password</value>
+  </data>
+  <data name="Account_RememberMe" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="Account_NoAccount" xml:space="preserve">
+    <value>Don't have an account yet?</value>
+  </data>
+  <data name="Account_EndSession" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+  <data name="Account_CreateAccount" xml:space="preserve">
+    <value>Create Account</value>
+  </data>
+  <data name="Account_RegisterSubtitle" xml:space="preserve">
+    <value>Join the CineVerse world and discover your movie experience.</value>
+  </data>
+  <data name="Account_FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Account_FullNamePlaceholder" xml:space="preserve">
+    <value>Your full name</value>
+  </data>
+  <data name="Account_NewPasswordPlaceholder" xml:space="preserve">
+    <value>At least 8 characters</value>
+  </data>
+  <data name="Account_ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password</value>
+  </data>
+  <data name="Account_ConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>Enter your password again</value>
+  </data>
+  <data name="Account_HaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="Privacy_Text" xml:space="preserve">
+    <value>Use this page to detail your site's privacy policy.</value>
+  </data>
+  <data name="Privacy_Title" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="MovieDetail_NotFoundTitle" xml:space="preserve">
+    <value>Movie Not Found</value>
+  </data>
+  <data name="MovieDetail_NotFoundText" xml:space="preserve">
+    <value>We couldn't find the movie you're looking for. It may have been removed, or the link might be incorrect.</value>
+  </data>
+  <data name="MovieDetail_BackToMovies" xml:space="preserve">
+    <value>Back to Movies</value>
+  </data>
+  <data name="MovieDetail_GoHome" xml:space="preserve">
+    <value>Go to Home</value>
+  </data>
+  <data name="Movies_ExitAiPicks" xml:space="preserve">
+    <value>Exit AI picks</value>
+  </data>
+  <data name="Error_Heading" xml:space="preserve">
+    <value>Error.</value>
+  </data>
+  <data name="Error_Processing" xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="Error_RequestId" xml:space="preserve">
+    <value>Request ID:</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Home_ContinueWatching" xml:space="preserve">
+    <value>Continue Watching</value>
+  </data>
+  <data name="Home_ContinueLeft" xml:space="preserve">
+    <value>Scroll Continue Watching left</value>
+  </data>
+  <data name="Home_ContinueRight" xml:space="preserve">
+    <value>Scroll Continue Watching right</value>
+  </data>
+  <data name="Home_ThumbnailAlt" xml:space="preserve">
+    <value>{0} thumbnail</value>
+  </data>
+  <data name="Home_Resume" xml:space="preserve">
+    <value>Resume {0}</value>
+  </data>
+  <data name="Home_MinutesLeft" xml:space="preserve">
+    <value>{0}m left</value>
+  </data>
+  <data name="Home_HoursMinutesLeft" xml:space="preserve">
+    <value>{0}h {1}m left</value>
+  </data>
+  <data name="Home_Watched" xml:space="preserve">
+    <value>{0}% watched</value>
+  </data>
+  <data name="Home_MovieYear" xml:space="preserve">
+    <value>Movie · {0}</value>
+  </data>
+  <data name="Home_MoreInfoAbout" xml:space="preserve">
+    <value>More info about {0}</value>
+  </data>
+  <data name="Home_PlayTrailer" xml:space="preserve">
+    <value>Play trailer</value>
+  </data>
+  <data name="Home_LoadingTrailer" xml:space="preserve">
+    <value>Loading trailer…</value>
+  </data>
+  <data name="Home_PreviewTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Home_ClosePreview" xml:space="preserve">
+    <value>Close preview</value>
+  </data>
+  <data name="Home_TopTen" xml:space="preserve">
+    <value>Top 10</value>
+  </data>
+  <data name="Site_Title" xml:space="preserve">
+    <value>CineVerse – Movies &amp; TV Series in 4K</value>
+  </data>
+  <data name="AI_Beyond" xml:space="preserve">
+    <value>Beyond the Screen</value>
+  </data>
+  <data name="AI_Tagline" xml:space="preserve">
+    <value>AI-powered movie analysis and insights.</value>
+  </data>
+  <data name="AI_AskPlaceholder" xml:space="preserve">
+    <value>Ask anything about this movie...</value>
+  </data>
+  <data name="AI_Ask" xml:space="preserve">
+    <value>Ask AI</value>
+  </data>
+  <data name="AI_Suggested" xml:space="preserve">
+    <value>Suggested questions</value>
+  </data>
+  <data name="AI_Q1" xml:space="preserve">
+    <value>Why is this movie considered a masterpiece?</value>
+  </data>
+  <data name="AI_Q2" xml:space="preserve">
+    <value>What movies are similar?</value>
+  </data>
+  <data name="AI_Q3" xml:space="preserve">
+    <value>Is this movie suitable for family viewing?</value>
+  </data>
+  <data name="AI_Q4" xml:space="preserve">
+    <value>Explain the ending.</value>
+  </data>
+  <data name="AI_Insights" xml:space="preserve">
+    <value>AI insights</value>
+  </data>
+  <data name="AI_ShouldWatch" xml:space="preserve">
+    <value>Should I Watch This?</value>
+  </data>
+  <data name="AI_ShouldWatchText" xml:space="preserve">
+    <value>A spoiler-free take on who will love it, and why.</value>
+  </data>
+  <data name="AI_Generate" xml:space="preserve">
+    <value>Generate insight</value>
+  </data>
+  <data name="AI_Similar" xml:space="preserve">
+    <value>Similar Movies for My Taste</value>
+  </data>
+  <data name="AI_SimilarText" xml:space="preserve">
+    <value>Picks matched on shared genres, mood and style.</value>
+  </data>
+  <data name="AI_FindMatches" xml:space="preserve">
+    <value>Find matches</value>
+  </data>
+  <data name="AI_Details" xml:space="preserve">
+    <value>Hidden Details &amp; Easter Eggs</value>
+  </data>
+  <data name="AI_DetailsText" xml:space="preserve">
+    <value>Behind-the-scenes facts and hidden details.</value>
+  </data>
+  <data name="AI_Reveal" xml:space="preserve">
+    <value>Reveal details</value>
+  </data>
+  <data name="AI_Spoilers" xml:space="preserve">
+    <value>Spoilers</value>
+  </data>
+  <data name="AI_Explain" xml:space="preserve">
+    <value>Explain the Movie</value>
+  </data>
+  <data name="AI_ExplainText" xml:space="preserve">
+    <value>A deeper look at the story, its ending and its ideas.</value>
+  </data>
+  <data name="AI_ExplainAction" xml:space="preserve">
+    <value>Explain it</value>
+  </data>
+  <data name="AI_Disclaimer" xml:space="preserve">
+    <value>AI-generated insights. Interpretations may be subjective.</value>
+  </data>
+  <data name="AI_Discover" xml:space="preserve">
+    <value>Discover the hidden layers of {0} with CineVerse AI.</value>
+  </data>
+  <data name="AI_AskAbout" xml:space="preserve">
+    <value>Ask anything about {0}</value>
+  </data>
+  <data name="Related_Title" xml:space="preserve">
+    <value>Similar Movies</value>
+  </data>
+  <data name="Related_Left" xml:space="preserve">
+    <value>Scroll recommendations left</value>
+  </data>
+  <data name="Related_Right" xml:space="preserve">
+    <value>Scroll recommendations right</value>
+  </data>
+  <data name="Related_Watch" xml:space="preserve">
+    <value>Watch</value>
+  </data>
+  <data name="Related_None" xml:space="preserve">
+    <value>No similar movies are available at the moment.</value>
+  </data>
+  <data name="MoviePosterAlt" xml:space="preserve">
+    <value>{0} ({1}) movie poster</value>
+  </data>
+  <data name="ImdbRatingAria" xml:space="preserve">
+    <value>IMDb rating {0} out of 10</value>
+  </data>
+  <data name="AIPick_Title" xml:space="preserve">
+    <value>Not Sure What to Watch?</value>
+  </data>
+  <data name="AIPick_Text" xml:space="preserve">
+    <value>Tell us what you're in the mood for, and CineVerse AI will find your next favorite movie.</value>
+  </data>
+  <data name="AIPick_Label" xml:space="preserve">
+    <value>Describe what you want to watch</value>
+  </data>
+  <data name="AIPick_Placeholder" xml:space="preserve">
+    <value>e.g. A smart space movie that will make me cry</value>
+  </data>
+  <data name="AIPick_Button" xml:space="preserve">
+    <value>Discover Movies</value>
+  </data>
+  <data name="AIPick_Suggested" xml:space="preserve">
+    <value>Suggested prompts</value>
+  </data>
+  <data name="AIPick_P1" xml:space="preserve">
+    <value>Mind-bending sci-fi movies</value>
+  </data>
+  <data name="AIPick_P2" xml:space="preserve">
+    <value>Something to watch tonight</value>
+  </data>
+  <data name="AIPick_P3" xml:space="preserve">
+    <value>Best psychological thrillers</value>
+  </data>
+  <data name="AIPick_P4" xml:space="preserve">
+    <value>Feel-good comedies</value>
+  </data>
+  <data name="AIPick_P5" xml:space="preserve">
+    <value>Hidden gems under 90 minutes</value>
+  </data>
+  <data name="Ratings_Community" xml:space="preserve">
+    <value>Community</value>
+  </data>
+  <data name="Ratings_Title" xml:space="preserve">
+    <value>Ratings &amp; Reviews</value>
+  </data>
+  <data name="Ratings_CineVerse" xml:space="preserve">
+    <value>CineVerse Community</value>
+  </data>
+  <data name="Ratings_AverageAria" xml:space="preserve">
+    <value>Community average rating</value>
+  </data>
+  <data name="Ratings_Approved" xml:space="preserve">
+    <value>approved ratings and reviews</value>
+  </data>
+  <data name="Ratings_Imdb" xml:space="preserve">
+    <value>IMDb rating</value>
+  </data>
+  <data name="Ratings_Distribution" xml:space="preserve">
+    <value>Rating Distribution</value>
+  </data>
+  <data name="Ratings_NoDistribution" xml:space="preserve">
+    <value>Rating distribution will appear after the first approved review.</value>
+  </data>
+  <data name="Ratings_UserReviews" xml:space="preserve">
+    <value>User Reviews</value>
+  </data>
+  <data name="Ratings_SignInToReview" xml:space="preserve">
+    <value>Sign In to Write a Review</value>
+  </data>
+  <data name="Ratings_Write" xml:space="preserve">
+    <value>Write a Review</value>
+  </data>
+  <data name="Ratings_Unavailable" xml:space="preserve">
+    <value>Review Unavailable</value>
+  </data>
+  <data name="Ratings_Pending" xml:space="preserve">
+    <value>Review Pending Approval</value>
+  </data>
+  <data name="Ratings_AlreadyReviewed" xml:space="preserve">
+    <value>You Have Reviewed This Movie</value>
+  </data>
+  <data name="Ratings_NoneTitle" xml:space="preserve">
+    <value>No approved reviews yet</value>
+  </data>
+  <data name="Ratings_NoneText" xml:space="preserve">
+    <value>Be the first to share your thoughts about this movie.</value>
+  </data>
+  <data name="Ratings_You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="Ratings_Spoiler" xml:space="preserve">
+    <value>Spoiler</value>
+  </data>
+  <data name="Ratings_RevealSpoiler" xml:space="preserve">
+    <value>Reveal Spoiler</value>
+  </data>
+  <data name="Ratings_BarTitle" xml:space="preserve">
+    <value>{0}/10: {1} ratings</value>
+  </data>
+  <data name="Ratings_StarsAria" xml:space="preserve">
+    <value>{0} stars: {1}</value>
+  </data>
+  <data name="Ratings_RatedAria" xml:space="preserve">
+    <value>Rated {0} out of 10</value>
+  </data>
+  <data name="Ratings_DefaultUser" xml:space="preserve">
+    <value>CineVerse User</value>
+  </data>
+  <data name="Player_Demo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Player_Playback" xml:space="preserve">
+    <value>Playback</value>
+  </data>
+  <data name="Player_NotMovie" xml:space="preserve">
+    <value>· Not the actual movie</value>
+  </data>
+  <data name="Cast_FullTitle" xml:space="preserve">
+    <value>Full Cast · {0}</value>
+  </data>
+  <data name="Cast_Portrait" xml:space="preserve">
+    <value>{0} portrait</value>
+  </data>
+  <data name="Cast_Voice" xml:space="preserve">
+    <value>(voice)</value>
+  </data>
+  <data name="Review_OutOfTen" xml:space="preserve">
+    <value>{0} out of 10</value>
+  </data>
+  <data name="Trailer_WontPlay" xml:space="preserve">
+    <value>Trailer won't play? Open on YouTube</value>
+  </data>
+  <data name="Player_Loading" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="Player_Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="Player_AutoplayHint" xml:space="preserve">
+    <value>Press play to start the demo video</value>
+  </data>
+  <data name="Player_Unavailable" xml:space="preserve">
+    <value>Playback unavailable</value>
+  </data>
+  <data name="Player_ErrorText" xml:space="preserve">
+    <value>The demo video couldn't be loaded. Check your connection and try again.</value>
+  </data>
+  <data name="Player_Retry" xml:space="preserve">
+    <value>Try Again</value>
+  </data>
+  <data name="Player_Close" xml:space="preserve">
+    <value>Close Player</value>
+  </data>
+  <data name="Player_NativeBar" xml:space="preserve">
+    <value>Using standard browser controls · Demo playback</value>
+  </data>
+  <data name="Player_CloseAria" xml:space="preserve">
+    <value>Close player</value>
+  </data>
+  <data name="Player_Back" xml:space="preserve">
+    <value>Back to movie details</value>
+  </data>
+  <data name="Player_DemoTitle" xml:space="preserve">
+    <value>This is a royalty-free demonstration video, not the actual movie</value>
+  </data>
+  <data name="Player_Seek" xml:space="preserve">
+    <value>Seek</value>
+  </data>
+  <data name="Player_PlayK" xml:space="preserve">
+    <value>Play (K)</value>
+  </data>
+  <data name="Player_Rewind" xml:space="preserve">
+    <value>Rewind 10 seconds (Left arrow)</value>
+  </data>
+  <data name="Player_Forward" xml:space="preserve">
+    <value>Forward 10 seconds (Right arrow)</value>
+  </data>
+  <data name="Player_Mute" xml:space="preserve">
+    <value>Mute (M)</value>
+  </data>
+  <data name="Player_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Player_Subtitles" xml:space="preserve">
+    <value>Subtitles</value>
+  </data>
+  <data name="Player_SettingsAria" xml:space="preserve">
+    <value>Settings: speed, subtitles and quality</value>
+  </data>
+  <data name="Player_Pip" xml:space="preserve">
+    <value>Picture-in-Picture</value>
+  </data>
+  <data name="Player_Fullscreen" xml:space="preserve">
+    <value>Fullscreen (F)</value>
+  </data>
+  <data name="Player_Settings" xml:space="preserve">
+    <value>Player settings</value>
+  </data>
+  <data name="Player_Speed" xml:space="preserve">
+    <value>Playback Speed</value>
+  </data>
+  <data name="Player_Normal" xml:space="preserve">
+    <value>Normal (1x)</value>
+  </data>
+  <data name="Player_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Player_DemoLabel" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Player_DemoSubs" xml:space="preserve">
+    <value>Demo subtitles generated for this prototype.</value>
+  </data>
+  <data name="Player_Quality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="Player_NotInDemo" xml:space="preserve">
+    <value>Not in demo</value>
+  </data>
+  <data name="Player_QualityNote" xml:space="preserve">
+    <value>Only the demo source's resolution is available.</value>
+  </data>
+  <data name="Trailer_Title" xml:space="preserve">
+    <value>Trailer</value>
+  </data>
+  <data name="Trailer_Close" xml:space="preserve">
+    <value>Close trailer</value>
+  </data>
+  <data name="Trailer_YouTube" xml:space="preserve">
+    <value>Watch on YouTube</value>
+  </data>
+  <data name="Trailer_Fallback" xml:space="preserve">
+    <value>This video can't be embedded here. Open it on YouTube instead.</value>
+  </data>
+  <data name="Trailer_Official" xml:space="preserve">
+    <value>Watch Official Trailer</value>
+  </data>
+  <data name="Trailer_Note" xml:space="preserve">
+    <value>Official studio trailer embed · Does not affect your watch history</value>
+  </data>
+  <data name="Review_YourRating" xml:space="preserve">
+    <value>Your rating</value>
+  </data>
+  <data name="Review_ChooseRating" xml:space="preserve">
+    <value>Please choose a rating between 1 and 10.</value>
+  </data>
+  <data name="Review_TitleLabel" xml:space="preserve">
+    <value>Review title</value>
+  </data>
+  <data name="Review_TitlePlaceholder" xml:space="preserve">
+    <value>Sum up your thoughts in one line</value>
+  </data>
+  <data name="Review_TitleError" xml:space="preserve">
+    <value>A review title is required (5–100 characters).</value>
+  </data>
+  <data name="Review_YourReview" xml:space="preserve">
+    <value>Your review</value>
+  </data>
+  <data name="Review_TextPlaceholder" xml:space="preserve">
+    <value>What worked for you? What didn't?</value>
+  </data>
+  <data name="Review_Minimum" xml:space="preserve">
+    <value>Minimum 20 characters</value>
+  </data>
+  <data name="Review_TextError" xml:space="preserve">
+    <value>Your review must contain at least 20 characters.</value>
+  </data>
+  <data name="Review_HasSpoiler" xml:space="preserve">
+    <value>This review contains spoilers</value>
+  </data>
+  <data name="Review_Submit" xml:space="preserve">
+    <value>Submit Review</value>
+  </data>
+  <data name="Share_Link" xml:space="preserve">
+    <value>Movie link</value>
+  </data>
+  <data name="Share_Blocked" xml:space="preserve">
+    <value>Your browser blocked automatic copying. Select the link and copy it manually.</value>
+  </data>
+  <data name="Lightbox_Title" xml:space="preserve">
+    <value>Image gallery</value>
+  </data>
+  <data name="Lightbox_Close" xml:space="preserve">
+    <value>Close gallery</value>
+  </data>
+  <data name="Lightbox_Prev" xml:space="preserve">
+    <value>Previous image</value>
+  </data>
+  <data name="Lightbox_Next" xml:space="preserve">
+    <value>Next image</value>
+  </data>
+  <data name="Library_Title" xml:space="preserve">
+    <value>My Library</value>
+  </data>
+  <data name="Library_Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="Library_Empty" xml:space="preserve">
+    <value>Your list is empty</value>
+  </data>
+  <data name="Library_EmptyHint" xml:space="preserve">
+    <value>Tap the + icon on any title to save it here.</value>
+  </data>
+  <data name="Common_BackToTop" xml:space="preserve">
+    <value>Back to top</value>
+  </data>
+  <data name="Review_Helpful" xml:space="preserve">
+    <value>Helpful</value>
+  </data>
+  <data name="Js_Actor_PrevPage" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="Js_Actor_NextPage" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="Js_Actor_PageNumber" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <data name="Js_Actor_ListInfo" xml:space="preserve">
+    <value>Showing {1}–{2} of {0} actors</value>
+  </data>
+  <data name="Js_Actor_ListEmpty" xml:space="preserve">
+    <value>No actors to show</value>
+  </data>
+  <data name="Js_Actor_DeleteBlockedTitle" xml:space="preserve">
+    <value>This actor cannot be deleted</value>
+  </data>
+  <data name="Js_Actor_DeleteTitle" xml:space="preserve">
+    <value>Delete this actor?</value>
+  </data>
+  <data name="Js_Actor_DeleteBlockedMessage" xml:space="preserve">
+    <value>This actor is linked to movies.</value>
+  </data>
+  <data name="Js_Actor_DeleteMessage" xml:space="preserve">
+    <value>This action cannot be undone.</value>
+  </data>
+  <data name="Js_AiRecommendationsFor" xml:space="preserve">
+    <value>Recommendations for: </value>
+  </data>
+  <data name="Js_AiNoMovie" xml:space="preserve">
+    <value>We couldn't find a suitable movie in our current catalog. Try another description.</value>
+  </data>
+  <data name="Js_AiPromptLength" xml:space="preserve">
+    <value>Please enter a request between 3 and 140 characters.</value>
+  </data>
+  <data name="Js_AiFinding" xml:space="preserve">
+    <value>Finding movies...</value>
+  </data>
+  <data name="Js_AiSearching" xml:space="preserve">
+    <value>CineVerse AI is searching the movie catalog...</value>
+  </data>
+  <data name="Js_AiLimit" xml:space="preserve">
+    <value>You've reached the recommendation limit. Please try again shortly.</value>
+  </data>
+  <data name="Js_AiUnexpectedRecommendation" xml:space="preserve">
+    <value>The recommendation service returned an unexpected response.</value>
+  </data>
+  <data name="Js_AiRecommendationFailed" xml:space="preserve">
+    <value>Recommendations could not be generated.</value>
+  </data>
+  <data name="Js_AiGenericError" xml:space="preserve">
+    <value>Something went wrong. Please try again.</value>
+  </data>
+  <data name="Js_PosterAlt" xml:space="preserve">
+    <value>{0} poster</value>
+  </data>
+  <data name="Js_AiAnswerTitle" xml:space="preserve">
+    <value>CineVerse AI Answer</value>
+  </data>
+  <data name="Js_AiWatchTitle" xml:space="preserve">
+    <value>Should I Watch This?</value>
+  </data>
+  <data name="Js_AiSimilarTitle" xml:space="preserve">
+    <value>Similar Movies for You</value>
+  </data>
+  <data name="Js_AiDetailsTitle" xml:space="preserve">
+    <value>Hidden Details &amp; Easter Eggs</value>
+  </data>
+  <data name="Js_AiExplainTitle" xml:space="preserve">
+    <value>Explain the Movie</value>
+  </data>
+  <data name="Js_AiThinking" xml:space="preserve">
+    <value>Thinking...</value>
+  </data>
+  <data name="Js_AiRecommendedMovies" xml:space="preserve">
+    <value>Recommended Movies</value>
+  </data>
+  <data name="Js_AiQuestionTooLong" xml:space="preserve">
+    <value>Your question cannot exceed 160 characters.</value>
+  </data>
+  <data name="Js_AiQuestionRequired" xml:space="preserve">
+    <value>Please enter a question.</value>
+  </data>
+  <data name="Js_AiAnalyzingMovie" xml:space="preserve">
+    <value>CineVerse AI is analyzing this movie...</value>
+  </data>
+  <data name="Js_AiUnexpectedService" xml:space="preserve">
+    <value>The AI service returned an unexpected response.</value>
+  </data>
+  <data name="Js_AiTooManyRequests" xml:space="preserve">
+    <value>Too many requests. Please try again shortly.</value>
+  </data>
+  <data name="Js_AiAnalysisFailed" xml:space="preserve">
+    <value>AI analysis could not be completed.</value>
+  </data>
+  <data name="Js_AiUnavailable" xml:space="preserve">
+    <value>CineVerse AI is temporarily unavailable.</value>
+  </data>
+  <data name="Js_AddToMyList" xml:space="preserve">
+    <value>Add to My List</value>
+  </data>
+  <data name="Js_RemoveFromMyList" xml:space="preserve">
+    <value>Remove from My List</value>
+  </data>
+  <data name="Js_AddToFavoritesLabel" xml:space="preserve">
+    <value>Add {0} to favorites</value>
+  </data>
+  <data name="Js_RemoveFromFavoritesLabel" xml:space="preserve">
+    <value>Remove {0} from favorites</value>
+  </data>
+  <data name="Js_AddedToFavorites" xml:space="preserve">
+    <value>Added to Favorites</value>
+  </data>
+  <data name="Js_RemovedFromFavorites" xml:space="preserve">
+    <value>Removed from Favorites</value>
+  </data>
+  <data name="Js_AddedToMyList" xml:space="preserve">
+    <value>Added to My List</value>
+  </data>
+  <data name="Js_RemovedFromMyList" xml:space="preserve">
+    <value>Removed from My List</value>
+  </data>
+  <data name="Js_TitleAddedToFavorites" xml:space="preserve">
+    <value>{0} added to favorites.</value>
+  </data>
+  <data name="Js_TitleRemovedFromFavorites" xml:space="preserve">
+    <value>{0} removed from favorites.</value>
+  </data>
+  <data name="Js_TitleAddedToMyList" xml:space="preserve">
+    <value>{0} added to My List.</value>
+  </data>
+  <data name="Js_TitleRemovedFromMyList" xml:space="preserve">
+    <value>{0} removed from My List.</value>
+  </data>
+  <data name="Js_WatchlistUpdatedTitle" xml:space="preserve">
+    <value>Your watchlist has been updated</value>
+  </data>
+  <data name="Js_WatchlistUpdated" xml:space="preserve">
+    <value>Your watchlist has been updated.</value>
+  </data>
+  <data name="Js_UnknownTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Js_SavedTitle" xml:space="preserve">
+    <value>Saved title</value>
+  </data>
+  <data name="Js_Movie" xml:space="preserve">
+    <value>Movie</value>
+  </data>
+  <data name="Js_Series" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="Js_TvSeries" xml:space="preserve">
+    <value>TV Series</value>
+  </data>
+  <data name="Js_NoFavorites" xml:space="preserve">
+    <value>No favorites yet</value>
+  </data>
+  <data name="Js_ListEmpty" xml:space="preserve">
+    <value>Your list is empty</value>
+  </data>
+  <data name="Js_ListHintHeart" xml:space="preserve">
+    <value>Tap the heart icon on any title to save it here.</value>
+  </data>
+  <data name="Js_ListHintPlus" xml:space="preserve">
+    <value>Tap the + icon on any title to save it here.</value>
+  </data>
+  <data name="Js_RemoveItem" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="Js_Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="Js_HoursMinutes" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="Js_Minutes" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="Js_OneSeason" xml:space="preserve">
+    <value>{0} Season</value>
+  </data>
+  <data name="Js_ManySeasons" xml:space="preserve">
+    <value>{0} Seasons</value>
+  </data>
+  <data name="Js_RatingAny" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="Js_RatingAndAbove" xml:space="preserve">
+    <value>{0} and above</value>
+  </data>
+  <data name="Js_BackdropAlt" xml:space="preserve">
+    <value>{0} backdrop</value>
+  </data>
+  <data name="Js_LoadingIn4K" xml:space="preserve">
+    <value>Loading {0} in 4K…</value>
+  </data>
+  <data name="Js_PlayerDemo" xml:space="preserve">
+    <value>Player demo — streaming is available in the full CineVerse app.</value>
+  </data>
+  <data name="Js_MoodTitle" xml:space="preserve">
+    <value>Tell us your mood</value>
+  </data>
+  <data name="Js_MoodText" xml:space="preserve">
+    <value>Type a request or pick a suggestion</value>
+  </data>
+  <data name="Js_Analyzing" xml:space="preserve">
+    <value>CineVerse AI is analyzing 12,000+ titles…</value>
+  </data>
+  <data name="Js_PickedFor" xml:space="preserve">
+    <value>Picked for</value>
+  </data>
+  <data name="Js_BasedOn" xml:space="preserve">
+    <value>based on</value>
+  </data>
+  <data name="Js_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Js_Match" xml:space="preserve">
+    <value>{0}% match</value>
+  </data>
+  <data name="Js_IntentMindBending" xml:space="preserve">
+    <value>mind-bending stories</value>
+  </data>
+  <data name="Js_IntentSciFi" xml:space="preserve">
+    <value>science fiction</value>
+  </data>
+  <data name="Js_IntentPsychological" xml:space="preserve">
+    <value>psychological thrills</value>
+  </data>
+  <data name="Js_IntentFeelGood" xml:space="preserve">
+    <value>feel-good fun</value>
+  </data>
+  <data name="Js_IntentTonight" xml:space="preserve">
+    <value>crowd-pleasers for tonight</value>
+  </data>
+  <data name="Js_IntentHidden" xml:space="preserve">
+    <value>hidden gems</value>
+  </data>
+  <data name="Js_IntentShort" xml:space="preserve">
+    <value>shorter runtimes</value>
+  </data>
+  <data name="Js_IntentHorror" xml:space="preserve">
+    <value>horror</value>
+  </data>
+  <data name="Js_IntentAction" xml:space="preserve">
+    <value>high-octane action</value>
+  </data>
+  <data name="Js_IntentEmotional" xml:space="preserve">
+    <value>emotional storytelling</value>
+  </data>
+  <data name="Js_IntentCrime" xml:space="preserve">
+    <value>crime sagas</value>
+  </data>
+  <data name="Js_IntentAnimation" xml:space="preserve">
+    <value>animation</value>
+  </data>
+  <data name="Js_IntentEpic" xml:space="preserve">
+    <value>epic scale</value>
+  </data>
+  <data name="Js_IntentTaste" xml:space="preserve">
+    <value>your taste profile</value>
+  </data>
+  <data name="Js_IntentTopRated" xml:space="preserve">
+    <value>top-rated picks</value>
+  </data>
+  <data name="Js_Admin_ExpandSidebar" xml:space="preserve">
+    <value>Expand sidebar</value>
+  </data>
+  <data name="Js_Admin_CollapseSidebar" xml:space="preserve">
+    <value>Collapse sidebar</value>
+  </data>
+  <data name="Js_Admin_NoPagesMatch" xml:space="preserve">
+    <value>No admin pages match “{0}”</value>
+  </data>
+  <data name="Js_Admin_ExitFullscreen" xml:space="preserve">
+    <value>Exit fullscreen</value>
+  </data>
+  <data name="Js_Admin_EnterFullscreen" xml:space="preserve">
+    <value>Enter fullscreen</value>
+  </data>
+  <data name="Js_Admin_Fullscreen" xml:space="preserve">
+    <value>Fullscreen</value>
+  </data>
+  <data name="Actor_PreviewBirthDate" xml:space="preserve">
+    <value>Date of birth</value>
+  </data>
+  <data name="Actor_PreviewAge" xml:space="preserve">
+    <value>{0} (age {1})</value>
+  </data>
+  <data name="Actor_PreviewFirstName" xml:space="preserve">
+    <value>Actor</value>
+  </data>
+  <data name="Actor_PreviewLastName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Actor_PreviewNationality" xml:space="preserve">
+    <value>Nationality</value>
+  </data>
+  <data name="Actor_PreviewBirthPlace" xml:space="preserve">
+    <value>Place of birth</value>
+  </data>
+  <data name="Actor_PreviewBio" xml:space="preserve">
+    <value>The biography will appear here.</value>
+  </data>
+  <data name="Actor_UnsavedChanges" xml:space="preserve">
+    <value>You have unsaved changes.</value>
+  </data>
+  <data name="Actor_NoChanges" xml:space="preserve">
+    <value>No changes yet.</value>
+  </data>
+  <data name="Admin_Review_Approved" xml:space="preserve">
+    <value>The review was approved and published.</value>
+  </data>
+  <data name="Admin_Review_Unpublished" xml:space="preserve">
+    <value>The review was unpublished.</value>
+  </data>
+  <data name="Admin_Review_Republished" xml:space="preserve">
+    <value>The review was published again.</value>
+  </data>
+  <data name="Admin_Review_Deleted" xml:space="preserve">
+    <value>The review was deleted.</value>
+  </data>
+  <data name="Admin_Review_PublishedBadge" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="Admin_Movie_OriginalTitlePlaceholder" xml:space="preserve">
+    <value>e.g. Interstellar</value>
+  </data>
+  <data name="Adventure" xml:space="preserve">
+    <value>Adventure</value>
+  </data>
+  <data name="Crime" xml:space="preserve">
+    <value>Crime</value>
+  </data>
+  <data name="Fantasy" xml:space="preserve">
+    <value>Fantasy</value>
+  </data>
+  <data name="Mystery" xml:space="preserve">
+    <value>Mystery</value>
+  </data>
+  <data name="Romance" xml:space="preserve">
+    <value>Romance</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="War" xml:space="preserve">
+    <value>War</value>
+  </data>
+  <data name="Western" xml:space="preserve">
+    <value>Western</value>
+  </data>
+  <data name="Music" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="Family" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="Biography" xml:space="preserve">
+    <value>Biography</value>
+  </data>
+  <data name="Aksiyon" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Bilim Kurgu" xml:space="preserve">
+    <value>Science Fiction</value>
+  </data>
+  <data name="Gerilim" xml:space="preserve">
+    <value>Thriller</value>
+  </data>
+  <data name="Dram" xml:space="preserve">
+    <value>Drama</value>
+  </data>
+  <data name="Komedi" xml:space="preserve">
+    <value>Comedy</value>
+  </data>
+  <data name="Korku" xml:space="preserve">
+    <value>Horror</value>
+  </data>
+  <data name="Animasyon" xml:space="preserve">
+    <value>Animation</value>
+  </data>
+  <data name="Belgesel" xml:space="preserve">
+    <value>Documentary</value>
+  </data>
+  <data name="Macera" xml:space="preserve">
+    <value>Adventure</value>
+  </data>
+  <data name="Suç" xml:space="preserve">
+    <value>Crime</value>
+  </data>
+  <data name="Fantastik" xml:space="preserve">
+    <value>Fantasy</value>
+  </data>
+  <data name="Gizem" xml:space="preserve">
+    <value>Mystery</value>
+  </data>
+  <data name="Romantik" xml:space="preserve">
+    <value>Romance</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Savaş" xml:space="preserve">
+    <value>War</value>
+  </data>
+  <data name="Vahşi Batı" xml:space="preserve">
+    <value>Western</value>
+  </data>
+  <data name="Müzik" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="Aile" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="Biyografi" xml:space="preserve">
+    <value>Biography</value>
+  </data>
+  <data name="Footer_Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Footer_Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Footer_MyLibrary" xml:space="preserve">
+    <value>My Library</value>
+  </data>
+  <data name="Footer_Explore" xml:space="preserve">
+    <value>Explore</value>
+  </data>
+  <data name="Footer_Movies" xml:space="preserve">
+    <value>Movies</value>
+  </data>
+  <data name="Footer_BackToTop" xml:space="preserve">
+    <value>Back to top</value>
+  </data>
+  <data name="Footer_SignIn" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="Footer_Genres" xml:space="preserve">
+    <value>Genres</value>
+  </data>
+  <data name="Footer_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Footer_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Footer_Trending" xml:space="preserve">
+    <value>Trending</value>
+  </data>
+  <data name="Footer_MyList" xml:space="preserve">
+    <value>My List</value>
+  </data>
+  <data name="Footer_Description" xml:space="preserve">
+    <value>Discover movies, rate them and build your watchlist.</value>
+  </data>
+  <data name="Footer_Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Footer_Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="Footer_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Budget" xml:space="preserve">
+    <value>Budget</value>
+  </data>
+  <data name="Common_AllMoviesFilter" xml:space="preserve">
+    <value>All movies</value>
+  </data>
 </root>

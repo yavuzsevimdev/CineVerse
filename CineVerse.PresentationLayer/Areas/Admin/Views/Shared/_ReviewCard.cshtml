@@ -4,10 +4,10 @@
 
 @{
     var returnUrl = Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString;
-    var userName = !string.IsNullOrWhiteSpace(Model.AppUser?.Name) ? Model.AppUser.Name : Model.AppUser?.UserName ?? "Bilinmeyen kullanıcı";
-    var (badgeClass, badgeText, cardClass) = !Model.ReviewIsApproved ? ("review-badge--pending", "Onay bekliyor", "review-card--pending")
-        : Model.ReviewStatus ? ("status-badge--active", "Yayında", "")
-        : ("status-badge--inactive", "Yayından kaldırıldı", "review-card--removed");
+    var userName = !string.IsNullOrWhiteSpace(Model.AppUser?.Name) ? Model.AppUser.Name : Model.AppUser?.UserName ?? Localizer["Admin_Review_UnknownUser"].Value;
+    var (badgeClass, badgeText, cardClass) = !Model.ReviewIsApproved ? ("review-badge--pending", Localizer["Admin_Review_PendingBadge"].Value, "review-card--pending")
+        : Model.ReviewStatus ? ("status-badge--active", Localizer["Admin_Review_PublishedBadge"].Value, "")
+        : ("status-badge--inactive", Localizer["Admin_Review_RemovedBadge"].Value, "review-card--removed");
 }
 
 <article class="ad-card review-card @cardClass">
@@ -22,7 +22,7 @@
     <div class="review-card__body">
         <div class="review-card__top">
             <div>
-                <span class="review-card__movie">@(Model.Movie?.MovieTitle ?? "Film bulunamadı")</span>
+                <span class="review-card__movie">@(Model.Movie?.MovieTitle ?? Localizer["Admin_Review_MovieMissing"].Value)</span>
                 <h3>@Model.ReviewTitle</h3>
             </div>
             <span class="status-badge @badgeClass">@badgeText</span>
@@ -30,7 +30,7 @@
 
         <div class="review-card__meta">
             <span><i class="bi bi-person" aria-hidden="true"></i> @userName</span>
-            <span><i class="bi bi-calendar3" aria-hidden="true"></i> @Model.ReviewDate.ToString("d MMMM yyyy HH:mm", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))</span>
+            <span><i class="bi bi-calendar3" aria-hidden="true"></i> @Model.ReviewDate.ToString("d MMMM yyyy HH:mm")</span>
             <span class="review-card__rating"><i class="bi bi-star-fill" aria-hidden="true"></i> @Model.ReviewRating</span>
             <span><i class="bi bi-heart" aria-hidden="true"></i> @Model.ReviewLikeCount</span>
         </div>
@@ -38,7 +38,7 @@
         @if (Model.ReviewContainsSpoiler)
         {
             <details class="review-card__spoiler">
-                <summary><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Spoiler içeriyor, görmek için tıklayın</summary>
+                <summary><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> @Localizer["Admin_Review_SpoilerWarning"]</summary>
                 <p>@Model.ReviewComment</p>
             </details>
         }
@@ -53,7 +53,7 @@
                 <form asp-area="Admin" asp-controller="Review" asp-action="ApproveReview" method="post">
                     <input type="hidden" name="id" value="@Model.ReviewId" />
                     <input type="hidden" name="returnUrl" value="@returnUrl" />
-                    <button type="submit" class="ad-btn ad-btn--primary ad-btn--sm"><i class="bi bi-check-lg" aria-hidden="true"></i> Onayla</button>
+                    <button type="submit" class="ad-btn ad-btn--primary ad-btn--sm"><i class="bi bi-check-lg" aria-hidden="true"></i> @Localizer["Admin_Review_Approve"]</button>
                 </form>
             }
             else if (Model.ReviewStatus)
@@ -61,7 +61,7 @@
                 <form asp-area="Admin" asp-controller="Review" asp-action="UnpublishReview" method="post">
                     <input type="hidden" name="id" value="@Model.ReviewId" />
                     <input type="hidden" name="returnUrl" value="@returnUrl" />
-                    <button type="submit" class="ad-btn ad-btn--warning ad-btn--sm"><i class="bi bi-eye-slash" aria-hidden="true"></i> Yayından Kaldır</button>
+                    <button type="submit" class="ad-btn ad-btn--warning ad-btn--sm"><i class="bi bi-eye-slash" aria-hidden="true"></i> @Localizer["Admin_Review_Unpublish"]</button>
                 </form>
             }
             else
@@ -69,17 +69,17 @@
                 <form asp-area="Admin" asp-controller="Review" asp-action="PublishReview" method="post">
                     <input type="hidden" name="id" value="@Model.ReviewId" />
                     <input type="hidden" name="returnUrl" value="@returnUrl" />
-                    <button type="submit" class="ad-btn ad-btn--primary ad-btn--sm"><i class="bi bi-eye" aria-hidden="true"></i> Yayına Al</button>
+                    <button type="submit" class="ad-btn ad-btn--primary ad-btn--sm"><i class="bi bi-eye" aria-hidden="true"></i> @Localizer["Admin_Review_Publish"]</button>
                 </form>
             }
 
             <details class="review-card__delete">
-                <summary class="ad-btn ad-btn--ghost ad-btn--sm"><i class="bi bi-trash" aria-hidden="true"></i> Sil</summary>
+                <summary class="ad-btn ad-btn--ghost ad-btn--sm"><i class="bi bi-trash" aria-hidden="true"></i> @Localizer["Common_Delete"]</summary>
                 <form asp-area="Admin" asp-controller="Review" asp-action="DeleteReview" method="post">
                     <input type="hidden" name="id" value="@Model.ReviewId" />
                     <input type="hidden" name="returnUrl" value="@returnUrl" />
-                    <span>Kalıcı olarak silinsin mi?</span>
-                    <button type="submit" class="ad-btn ad-btn--danger ad-btn--sm">Evet, sil</button>
+                    <span>@Localizer["Admin_Review_ConfirmDelete"]</span>
+                    <button type="submit" class="ad-btn ad-btn--danger ad-btn--sm">@Localizer["Common_YesDelete"]</button>
                 </form>
             </details>
         </div>

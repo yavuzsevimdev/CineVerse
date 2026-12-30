@@ -1,7 +1,7 @@
 ﻿@model CineVerse.PresentationLayer.Models.Account.RegisterModel
 
 @{
-    ViewData["Title"] = "Kayıt Ol";
+    ViewData["Title"] = Localizer["Register"].Value;
 }
 
 <link rel="stylesheet"
@@ -13,8 +13,8 @@
 
         <div class="account-header">
             <h1>CineVerse</h1>
-            <h2>Hesap Oluştur</h2>
-            <p>CineVerse dünyasına katıl ve film deneyimini keşfet.</p>
+            <h2>@Localizer["Account_CreateAccount"]</h2>
+            <p>@Localizer["Account_RegisterSubtitle"]</p>
         </div>
 
         <form asp-controller="Account"
@@ -31,50 +31,50 @@
             </div>
 
             <div class="account-field">
-                <label asp-for="Name">Ad Soyad</label>
+                <label asp-for="Name">@Localizer["Account_FullName"]</label>
                 <input asp-for="Name"
-                       placeholder="Adınız ve soyadınız"
+                       placeholder="@Localizer["Account_FullNamePlaceholder"]"
                        autocomplete="name" />
                 <span asp-validation-for="Name"></span>
             </div>
 
             <div class="account-field">
-                <label asp-for="Email">E-posta</label>
+                <label asp-for="Email">@Localizer["Account_Email"]</label>
                 <input asp-for="Email"
-                       placeholder="ornek@mail.com"
+                       placeholder="@Localizer["Account_EmailPlaceholder"]"
                        autocomplete="email" />
                 <span asp-validation-for="Email"></span>
             </div>
 
             <div class="account-field">
-                <label asp-for="Password">Şifre</label>
+                <label asp-for="Password">@Localizer["Account_Password"]</label>
                 <input asp-for="Password"
-                       placeholder="En az 8 karakter"
+                       placeholder="@Localizer["Account_NewPasswordPlaceholder"]"
                        autocomplete="new-password" />
                 <span asp-validation-for="Password"></span>
             </div>
 
             <div class="account-field">
-                <label asp-for="ConfirmPassword">Şifre Tekrarı</label>
+                <label asp-for="ConfirmPassword">@Localizer["Account_ConfirmPassword"]</label>
                 <input asp-for="ConfirmPassword"
-                       placeholder="Şifrenizi tekrar giriniz"
+                       placeholder="@Localizer["Account_ConfirmPasswordPlaceholder"]"
                        autocomplete="new-password" />
                 <span asp-validation-for="ConfirmPassword"></span>
             </div>
 
             <button type="submit" class="account-submit">
-                Hesap Oluştur
+                @Localizer["Account_CreateAccount"]
             </button>
 
         </form>
 
         <div class="account-footer">
             <p>
-                Zaten hesabın var mı?
+                @Localizer["Account_HaveAccount"]
                 <a asp-controller="Account"
                    asp-action="Login"
                    asp-route-returnUrl="@Model.ReturnUrl">
-                    Giriş Yap
+                    @Localizer["SignIn"]
                 </a>
             </p>
         </div>

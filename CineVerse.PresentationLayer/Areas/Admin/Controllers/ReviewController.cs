@@ -3,6 +3,7 @@ using CineVerse.EntityLayer.Entities;
 using CineVerse.PresentationLayer.Areas.Admin.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using System.Globalization;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
@@ -13,10 +14,12 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
     {
         private const int PageSize = 10;
         private readonly IReviewService _reviewService;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public ReviewController(IReviewService reviewService)
+        public ReviewController(IReviewService reviewService, IStringLocalizer<SharedResource> localizer)
         {
             _reviewService = reviewService;
+            _localizer = localizer;
         }
 
         public IActionResult ReviewList(string? search, string? status, int? movieId, int? rating,
@@ -69,7 +72,6 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
             var filtered = query.ToList();
 
-            // Onay bekleyenler sayfalanmadan en üstte gösterilir.
             if (model.Status is "all" or "pending")
             {
                 model.PendingReviews = filtered.Where(IsPending).ToList();
@@ -96,17 +98,17 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult ApproveReview(int id, string? returnUrl) =>
-            SetPublication(id, returnUrl, true, "Yorum onaylandı ve yayına alındı.");
+            SetPublication(id, returnUrl, true, _localizer["Admin_Review_Approved"].Value);
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult UnpublishReview(int id, string? returnUrl) =>
-            SetPublication(id, returnUrl, false, "Yorum yayından kaldırıldı.");
+            SetPublication(id, returnUrl, false, _localizer["Admin_Review_Unpublished"].Value);
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult PublishReview(int id, string? returnUrl) =>
-            SetPublication(id, returnUrl, true, "Yorum tekrar yayına alındı.");
+            SetPublication(id, returnUrl, true, _localizer["Admin_Review_Republished"].Value);
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -120,7 +122,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             }
 
             _reviewService.TDelete(review);
-            TempData["SuccessMessage"] = "Yorum silindi.";
+            TempData["SuccessMessage"] = _localizer["Admin_Review_Deleted"].Value;
 
             return Back(returnUrl);
         }
@@ -132,14 +134,12 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            // TUpdate yorumu yeniden onaya gönderdiği için burada kullanılmaz.
             _reviewService.TSetReviewPublication(id, isPublished);
             TempData["SuccessMessage"] = message;
 
             return Back(returnUrl);
         }
 
-        // İşlemden sonra aynı filtre ve sayfaya döner.
         private IActionResult Back(string? returnUrl) =>
             !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)
                 ? LocalRedirect(returnUrl)
@@ -149,7 +149,6 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         private static bool IsPublished(Review x) => x.ReviewIsApproved && x.ReviewStatus;
         private static bool IsRemoved(Review x) => x.ReviewIsApproved && !x.ReviewStatus;
 
-        // "kullanici" araması "Kullanıcı" ile de eşleşir.
         private static bool Contains(string? text, string term) =>
             text != null && CultureInfo.InvariantCulture.CompareInfo
                 .IndexOf(Fold(text), Fold(term), CompareOptions.IgnoreNonSpace) >= 0;

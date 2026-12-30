@@ -36,10 +36,10 @@
 
     <div class="cv-container">
 
-        <span class="section-kicker">Community</span>
+        <span class="section-kicker">@Localizer["Ratings_Community"]</span>
 
         <h2 class="section-title mb-2" id="reviews-title">
-            Ratings &amp; Reviews
+            @Localizer["Ratings_Title"]
         </h2>
 
         @if (TempData["ReviewSuccess"] is string successMessage)
@@ -56,15 +56,13 @@
             </div>
         }
 
-        <!-- RATING SUMMARY -->
         <div class="rating-layout">
 
-            <!-- COMMUNITY -->
             <div class="rating-card rating-card--community">
 
                 <div class="rating-card__label">
                     <i class="bi bi-people-fill"></i>
-                    CineVerse Community
+                    @Localizer["Ratings_CineVerse"]
                 </div>
 
                 <div class="rating-big">
@@ -75,7 +73,7 @@
                 </div>
 
                 <div class="rating-stars" id="communityStars"
-                     aria-label="Community average rating">
+                     aria-label="@Localizer["Ratings_AverageAria"]">
 
                     @for (var star = 1; star <= 10; star++)
                     {
@@ -92,7 +90,7 @@
 
                 <p class="rating-card__count">
                     <strong id="communityCount">@ratingCount</strong>
-                    approved ratings and reviews
+                    @Localizer["Ratings_Approved"]
                 </p>
 
                 <div class="imdb-compare">
@@ -105,18 +103,17 @@
                         </span>
                     </span>
 
-                    <small>IMDb rating</small>
+                    <small>@Localizer["Ratings_Imdb"]</small>
 
                 </div>
 
             </div>
 
-            <!-- RATING DISTRIBUTION -->
             <div class="rating-card">
 
                 <div class="rating-card__label">
                     <i class="bi bi-bar-chart-fill"></i>
-                    Rating Distribution
+                    @Localizer["Ratings_Distribution"]
                 </div>
 
                 <div class="dist-chart" id="distChart"
@@ -132,7 +129,7 @@
                             height.ToString("0.##", CultureInfo.InvariantCulture) + "%";
 
                         <span style="height:@heightCss"
-                              title="@item.Score/10: @item.Count ratings">
+                              title="@Localizer["Ratings_BarTitle", item.Score, item.Count]">
                         </span>
                     }
 
@@ -165,7 +162,7 @@
 
                             <span class="dist-row__bar"
                                   role="img"
-                                  aria-label="@item.Score stars: @percentageText">
+                                  aria-label="@Localizer["Ratings_StarsAria", item.Score, percentageText]">
 
                                 <span style="width:@widthCss"></span>
 
@@ -183,7 +180,7 @@
                 @if (ratingCount == 0)
                 {
                     <p class="text-secondary small mt-3 mb-0">
-                        Rating distribution will appear after the first approved review.
+                        @Localizer["Ratings_NoDistribution"]
                     </p>
                 }
 
@@ -191,11 +188,10 @@
 
         </div>
 
-        <!-- USER REVIEWS -->
         <div class="reviews-toolbar">
 
             <h3>
-                User Reviews
+                @Localizer["Ratings_UserReviews"]
                 <span id="reviewsShownCount">
                     (@ratingCount)
                 </span>
@@ -211,7 +207,7 @@
                        asp-route-returnUrl="@returnUrl">
 
                         <i class="bi bi-box-arrow-in-right"></i>
-                        Sign In to Write a Review
+                        @Localizer["Ratings_SignInToReview"]
 
                     </a>
                 }
@@ -224,7 +220,7 @@
                             data-bs-target="#reviewModal">
 
                         <i class="bi bi-pencil-square"></i>
-                        Write a Review
+                        @Localizer["Ratings_Write"]
 
                     </button>
                 }
@@ -235,7 +231,7 @@
                             disabled>
 
                         <i class="bi bi-info-circle"></i>
-                        Review Unavailable
+                        @Localizer["Ratings_Unavailable"]
 
                     </button>
                 }
@@ -246,7 +242,7 @@
                             disabled>
 
                         <i class="bi bi-clock-history"></i>
-                        Review Pending Approval
+                        @Localizer["Ratings_Pending"]
 
                     </button>
                 }
@@ -257,7 +253,7 @@
                             disabled>
 
                         <i class="bi bi-check-circle"></i>
-                        You Have Reviewed This Movie
+                        @Localizer["Ratings_AlreadyReviewed"]
 
                     </button>
                 }
@@ -266,7 +262,6 @@
 
         </div>
 
-        <!-- REVIEW CARDS -->
         <div class="reviews-grid" id="reviewsGrid" aria-live="polite">
 
             @if (reviews.Count == 0)
@@ -274,11 +269,11 @@
                 <article class="review-card">
                     <div class="review-card__body">
                         <h3 class="review-card__title">
-                            No approved reviews yet
+                            @Localizer["Ratings_NoneTitle"]
                         </h3>
 
                         <p class="review-card__text">
-                            Be the first to share your thoughts about this movie.
+                            @Localizer["Ratings_NoneText"]
                         </p>
                     </div>
                 </article>
@@ -291,7 +286,7 @@
 
                     if (string.IsNullOrWhiteSpace(authorName))
                     {
-                        authorName = review.AppUser?.UserName ?? "CineVerse User";
+                        authorName = review.AppUser?.UserName ?? Localizer["Ratings_DefaultUser"].Value;
                     }
 
                     var initials = string.Concat(
@@ -324,7 +319,7 @@
 
                                     @if (isOwnReview)
                                     {
-                                        <span class="own-badge">You</span>
+                                        <span class="own-badge">@Localizer["Ratings_You"]</span>
                                     }
                                 </p>
 
@@ -338,7 +333,7 @@
                             </div>
 
                             <span class="review-score"
-                                  aria-label="Rated @review.ReviewRating out of 10">
+                                  aria-label="@Localizer["Ratings_RatedAria", review.ReviewRating]">
 
                                 <i class="bi bi-star-fill"></i>
 
@@ -358,7 +353,7 @@
                             {
                                 <span class="spoiler-badge">
                                     <i class="bi bi-exclamation-triangle"></i>
-                                    Spoiler
+                                    @Localizer["Ratings_Spoiler"]
                                 </span>
                             }
 
@@ -378,7 +373,7 @@
                                             data-review-action="reveal">
 
                                         <i class="bi bi-eye"></i>
-                                        Reveal Spoiler
+                                        @Localizer["Ratings_RevealSpoiler"]
 
                                     </button>
                                 </div>

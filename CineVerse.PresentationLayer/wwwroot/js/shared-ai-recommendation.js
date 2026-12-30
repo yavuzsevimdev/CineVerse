@@ -1,6 +1,7 @@
 ﻿(() => {
     "use strict";
 
+    const T = window.cvText;
     const form = document.getElementById("aiForm");
 
     if (!form || form.dataset.initialized === "true") return;
@@ -18,7 +19,6 @@
 
     const originalButtonText = submitText.textContent;
 
-    // Suggested prompts
     chips.forEach(chip => {
         chip.addEventListener("click", () => {
             input.value = chip.dataset.prompt || "";
@@ -52,7 +52,7 @@
         header.className = "ai-results__head";
 
         const description = document.createElement("p");
-        description.textContent = "Recommendations for: ";
+        description.textContent = T.aiRecommendationsFor;
 
         const strong = document.createElement("strong");
         strong.textContent = prompt;
@@ -64,7 +64,7 @@
 
         if (!items || items.length === 0) {
             showMessage(
-                "We couldn't find a suitable movie in our current catalog. Try another description.",
+                T.aiNoMovie,
                 "info"
             );
             return;
@@ -79,12 +79,11 @@
             link.className = "ai-result";
             link.href = movie.detailUrl || "#";
 
-            // Poster
             if (movie.posterUrl && /^https?:\/\//i.test(movie.posterUrl)) {
                 const image = document.createElement("img");
 
                 image.src = movie.posterUrl;
-                image.alt = `${movie.movieTitle} poster`;
+                image.alt = T.posterAlt.replace('{0}', movie.movieTitle);
                 image.loading = "lazy";
 
                 image.addEventListener("error", () => image.remove());
@@ -125,21 +124,20 @@
         results.appendChild(grid);
     }
 
-    // Submit recommendation request
     form.addEventListener("submit", async event => {
         event.preventDefault();
 
         const prompt = input.value.trim();
 
         if (prompt.length < 3 || prompt.length > 140) {
-            showMessage("Please enter a request between 3 and 140 characters.");
+            showMessage(T.aiPromptLength);
             return;
         }
 
         submitButton.disabled = true;
-        submitText.textContent = "Finding movies...";
+        submitText.textContent = T.aiFinding;
 
-        showMessage("CineVerse AI is searching the movie catalog...", "info");
+        showMessage(T.aiSearching, "info");
 
         try {
             const response = await fetch(form.action, {
@@ -152,21 +150,21 @@
 
             if (response.status === 429) {
                 throw new Error(
-                    "You've reached the recommendation limit. Please try again shortly."
+                    T.aiLimit
                 );
             }
 
             const contentType = response.headers.get("content-type") || "";
 
             if (!contentType.includes("application/json")) {
-                throw new Error("The recommendation service returned an unexpected response.");
+                throw new Error(T.aiUnexpectedRecommendation);
             }
 
             const data = await response.json();
 
             if (!response.ok || !data.success) {
                 throw new Error(
-                    data.message || "Recommendations could not be generated."
+                    data.message || T.aiRecommendationFailed
                 );
             }
 
@@ -174,7 +172,7 @@
 
         } catch (error) {
             showMessage(
-                error.message || "Something went wrong. Please try again."
+                error.message || T.aiGenericError
             );
         } finally {
             submitButton.disabled = false;

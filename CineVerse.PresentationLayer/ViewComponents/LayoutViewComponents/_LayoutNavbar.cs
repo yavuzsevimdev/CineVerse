@@ -2,6 +2,7 @@
 using CineVerse.PresentationLayer.Models.Shared;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 
 namespace CineVerse.PresentationLayer.ViewComponents.LayoutViewComponents
@@ -9,10 +10,12 @@ namespace CineVerse.PresentationLayer.ViewComponents.LayoutViewComponents
     public class _LayoutNavbar : ViewComponent
     {
         private readonly UserManager<AppUser> _userManager;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public _LayoutNavbar(UserManager<AppUser> userManager)
+        public _LayoutNavbar(UserManager<AppUser> userManager, IStringLocalizer<SharedResource> localizer)
         {
             _userManager = userManager;
+            _localizer = localizer;
         }
 
         public async Task<IViewComponentResult> InvokeAsync()
@@ -50,7 +53,7 @@ namespace CineVerse.PresentationLayer.ViewComponents.LayoutViewComponents
 
             if (string.IsNullOrWhiteSpace(displayName))
             {
-                displayName = isAuthenticated ? "Kullanıcı" : string.Empty;
+                displayName = isAuthenticated ? _localizer["Common_UserFallback"].Value : string.Empty;
             }
 
             var email =

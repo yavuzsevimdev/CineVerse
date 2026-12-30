@@ -4,8 +4,6 @@
 
 @inject Microsoft.Extensions.Localization.IStringLocalizer<CineVerse.PresentationLayer.SharedResource> Localizer
 
-<!-- MovieGridViewComponent START -->
-
 <div class="movie-results"
      id="movieResults"
      data-view="grid"
@@ -45,7 +43,7 @@
                 <img loading="lazy"
                      decoding="async"
                      src="@posterUrl"
-                     alt="@movie.MovieTitle (@movie.MovieReleaseDate.Year) movie poster">
+                     alt="@Localizer["MoviePosterAlt", movie.MovieTitle, movie.MovieReleaseDate.Year]">
 
                 <a class="poster-card__link"
                    href="@detailUrl"
@@ -224,4 +222,3 @@
     </div>
 }
 
-<!-- MovieGridViewComponent END -->

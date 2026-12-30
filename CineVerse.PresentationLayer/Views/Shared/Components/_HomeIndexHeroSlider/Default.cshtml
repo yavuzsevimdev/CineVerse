@@ -75,7 +75,6 @@ else
                          aria-label="@HeroLocalizer["Home_SlidePosition", i + 1, Model.Count]"
                          aria-hidden="@(!isFirstSlide ? "true" : "false")">
 
-                    <!-- BACKGROUND IMAGE -->
                     <div class="hero-slide__media">
 
                         @if (!string.IsNullOrWhiteSpace(movie.MoviePosterUrl))
@@ -88,17 +87,14 @@ else
 
                     </div>
 
-                    <!-- CINEMATIC OVERLAYS -->
                     <div class="hero-slide__overlay hero-slide__overlay--h"></div>
                     <div class="hero-slide__overlay hero-slide__overlay--v"></div>
                     <div class="hero-slide__overlay hero-slide__overlay--vignette"></div>
 
-                    <!-- CONTENT -->
                     <div class="cv-container hero-slide__content">
 
                         <div class="hero-slide__inner">
 
-                            <!-- BADGES -->
                             <div class="d-flex flex-wrap align-items-center gap-2">
 
                                 <span class="cv-badge cv-badge--accent">
@@ -115,12 +111,10 @@ else
 
                             </div>
 
-                            <!-- MOVIE TITLE -->
                             <h1 class="hero-title">
                                 @movie.MovieTitle
                             </h1>
 
-                            <!-- MOVIE METADATA -->
                             <div class="meta-list hero-meta">
 
                                 <span class="imdb">
@@ -138,7 +132,7 @@ else
                                 @if (movie.Genre != null)
                                 {
                                     <span class="meta-dot">
-                                        @movie.Genre.GenreTitle
+                                        @Localizer[movie.Genre.GenreTitle]
                                     </span>
                                 }
 
@@ -158,12 +152,10 @@ else
 
                             </div>
 
-                            <!-- MOVIE DESCRIPTION -->
                             <p class="hero-desc">
                                 @description
                             </p>
 
-                            <!-- ACTIONS -->
                             <div class="hero-actions">
 
                                 @if (!string.IsNullOrWhiteSpace(movie.MovieTrailerUrl))
@@ -212,7 +204,6 @@ else
 
         </div>
 
-        <!-- HERO CONTROLS -->
         <div class="hero-controls">
 
             <div class="cv-container">
@@ -239,7 +230,6 @@ else
 
                 </div>
 
-                <!-- PREVIOUS / NEXT -->
                 <div class="hero-arrows">
 
                     <button class="hero-arrow"

@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using CineVerse.EntityLayer.Entities;
+using Microsoft.Extensions.Localization;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
@@ -8,9 +9,9 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Reports
 {
     public static class MovieListPdfReport
     {
-        public static byte[] Create(List<Movie> movies)
+        public static byte[] Create(List<Movie> movies, IStringLocalizer<SharedResource> localizer)
         {
-            var tr = new CultureInfo("tr-TR");
+            var culture = CultureInfo.CurrentCulture;
 
             return Document.Create(document =>
             {
@@ -22,9 +23,9 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Reports
 
                     page.Header().PaddingBottom(12).Column(column =>
                     {
-                        column.Item().Text("CineVerse Film Listesi Raporu").FontSize(18).Bold();
-                        column.Item().Text($"Rapor tarihi: {DateTime.Now.ToString("dd.MM.yyyy HH:mm", tr)}");
-                        column.Item().Text($"Toplam film: {movies.Count}");
+                        column.Item().Text(localizer["Pdf_Title"].Value).FontSize(18).Bold();
+                        column.Item().Text(localizer["Pdf_ReportDate", DateTime.Now.ToString("dd.MM.yyyy HH:mm", culture)].Value);
+                        column.Item().Text(localizer["Pdf_TotalMovies", movies.Count].Value);
                     });
 
                     page.Content().Table(table =>
@@ -40,10 +41,9 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Reports
                             columns.ConstantColumn(55);
                         });
 
-                        // Tablo başlığı her sayfada tekrar eder
                         table.Header(header =>
                         {
-                            string[] titles = { "#", "Film Adı", "Kategori", "Yayın Tarihi", "Süre", "IMDb", "Durum" };
+                            string[] titles = { "#", localizer["Pdf_MovieName"], localizer["Pdf_Genre"], localizer["Pdf_ReleaseDate"], localizer["Pdf_Duration"], "IMDb", localizer["Pdf_Status"] };
 
                             foreach (var title in titles)
                             {
@@ -68,11 +68,11 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Reports
 
                             Cell().Text(row.ToString());
                             Cell().Text(movie.MovieTitle);
-                            Cell().Text(movie.Genre?.GenreTitle ?? "-");
-                            Cell().Text(movie.MovieReleaseDate.ToString("dd.MM.yyyy", tr));
-                            Cell().Text($"{movie.MovieDuration} dk");
-                            Cell().Text(movie.MovieImdbRating.ToString("0.0", tr));
-                            Cell().Text(movie.MovieStatus ? "Aktif" : "Pasif");
+                            Cell().Text(localizer[movie.Genre?.GenreTitle ?? "-"].Value);
+                            Cell().Text(movie.MovieReleaseDate.ToString("dd.MM.yyyy", culture));
+                            Cell().Text($"{movie.MovieDuration} {localizer["MinuteShort"]}");
+                            Cell().Text(movie.MovieImdbRating.ToString("0.0", culture));
+                            Cell().Text(localizer[movie.MovieStatus ? "Common_Active" : "Common_Inactive"].Value);
 
                             row++;
                         }
@@ -80,7 +80,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Reports
 
                     page.Footer().AlignRight().Text(text =>
                     {
-                        text.Span("Sayfa ");
+                        text.Span(localizer["Pdf_Page"] + " ");
                         text.CurrentPageNumber();
                         text.Span(" / ");
                         text.TotalPages();

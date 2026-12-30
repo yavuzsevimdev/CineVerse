@@ -116,7 +116,6 @@ namespace CineVerse.DataAccessLayer.EntityFramework
             return query.Any();
         }
 
-
         public (List<Movie> Movies, int TotalCount) SearchMovies(
             string? searchTerm,
             int? genreId,
@@ -136,7 +135,6 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 .Include(x => x.Genre)
                 .Where(x => x.MovieStatus);
 
-            // Film adıyla arama
             if (!string.IsNullOrWhiteSpace(searchTerm))
             {
                 searchTerm = searchTerm.Trim();
@@ -146,37 +144,31 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                     x.MovieOriginalTitle.Contains(searchTerm));
             }
 
-            // Kategori filtresi
             if (genreId.HasValue)
             {
                 query = query.Where(x => x.GenreId == genreId.Value);
             }
 
-            // Minimum IMDb
             if (minImdbRating.HasValue)
             {
                 query = query.Where(x =>
                     x.MovieImdbRating >= minImdbRating.Value);
             }
 
-            // Maksimum IMDb
             if (maxImdbRating.HasValue)
             {
                 query = query.Where(x =>
                     x.MovieImdbRating <= maxImdbRating.Value);
             }
 
-            // Yayın yılı
             if (releaseYear.HasValue)
             {
                 query = query.Where(x =>
                     x.MovieReleaseDate.Year == releaseYear.Value);
             }
 
-            // Filtrelenmiş toplam kayıt sayısı
             var totalCount = query.Count();
 
-            // Dinamik sıralama
             IOrderedQueryable<Movie> orderedQuery =
                 sortBy?.Trim().ToLowerInvariant() switch
                 {
@@ -201,7 +193,6 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                         : query.OrderBy(x => x.MovieReleaseDate)
                 };
 
-            // Sayfalama sırasında kayıt sırasını kararlı tutma
             orderedQuery = orderedQuery.ThenBy(x => x.MovieId);
 
             var skip = (int)Math.Min(
@@ -244,7 +235,6 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 .Include(x => x.Genre)
                 .Where(x => x.MovieStatus);
 
-            // 1. Search
             if (!string.IsNullOrWhiteSpace(filters.Search))
             {
                 var searchTerm = filters.Search.Trim();
@@ -256,14 +246,12 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                      x.Genre.GenreTitle.Contains(searchTerm)));
             }
 
-            // 2. Tekli genre filtresi (Genre Navigation)
             if (filters.GenreId.HasValue)
             {
                 query = query.Where(x =>
                     x.GenreId == filters.GenreId.Value);
             }
 
-            // 3. Çoklu genre filtresi
             var selectedGenres = filters.Genres
                 .Distinct()
                 .ToList();
@@ -275,7 +263,6 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                     selectedGenres.Contains(x.GenreId.Value));
             }
 
-            // 4. Release Year
             if (filters.MinYear.HasValue)
             {
                 query = query.Where(x =>
@@ -288,14 +275,12 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                     x.MovieReleaseDate.Year <= filters.MaxYear.Value);
             }
 
-            // 5. IMDb Rating
             if (filters.MinRating.HasValue)
             {
                 query = query.Where(x =>
                     x.MovieImdbRating >= filters.MinRating.Value);
             }
 
-            // 6. Duration
             var durations = filters.Duration
                 .Distinct()
                 .ToList();
@@ -321,7 +306,6 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                     (over150 && x.MovieDuration > 150));
             }
 
-            // 7. Country
             var countries = filters.Country
                 .Where(x => !string.IsNullOrWhiteSpace(x))
                 .Distinct()
@@ -335,7 +319,6 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                         countries));
             }
 
-            // 8. Language
             var languages = filters.Language
                 .Where(x => !string.IsNullOrWhiteSpace(x))
                 .Distinct()
@@ -349,7 +332,6 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                         languages));
             }
 
-            // 9. Age Rating
             var ageRatings = filters.AgeRating
                 .Distinct()
                 .ToList();
@@ -360,7 +342,6 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                     ageRatings.Contains(x.MovieAgeRating));
             }
 
-            // 10. Video Quality
             var qualities = filters.Quality
                 .Distinct()
                 .ToList();
@@ -371,10 +352,8 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                     qualities.Contains(x.MovieQuality));
             }
 
-            // 11. Total Count
             var totalCount = query.Count();
 
-            // 12. Sorting
             IOrderedQueryable<Movie> orderedQuery =
                 filters.SortBy?.Trim().ToLowerInvariant() switch
                 {
@@ -405,10 +384,8 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                     _ => query.OrderByDescending(x => x.MovieViewCount)
                 };
 
-            // 13. Stable ordering
             orderedQuery = orderedQuery.ThenBy(x => x.MovieId);
 
-            // 14. Pagination
             var page = Math.Max(1, filters.Page);
             var pageSize = Math.Clamp(filters.PageSize, 1, 50);
 

@@ -1,5 +1,4 @@
-﻿/* CineVerse Admin – Yorum Yönetimi (renkler _AdminLayout değişkenlerinden) */
-
+﻿
 .stats-grid.review-stats {
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
 }

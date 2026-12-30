@@ -6,14 +6,14 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Models
     {
         public string Id { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Ad soyad zorunludur.")]
+        [Required(ErrorMessage = "Validation_FullNameRequired")]
         public string Name { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Kullanıcı adı zorunludur.")]
+        [Required(ErrorMessage = "Validation_UserNameRequired")]
         public string UserName { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "E-posta zorunludur.")]
-        [EmailAddress(ErrorMessage = "Geçerli bir e-posta girin.")]
+        [Required(ErrorMessage = "Validation_EmailRequired")]
+        [EmailAddress(ErrorMessage = "Validation_EmailInvalidShort")]
         public string Email { get; set; } = string.Empty;
 
         public bool AppUserStatus { get; set; }

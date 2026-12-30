@@ -32,12 +32,11 @@
                 </div>
 
                 <h1 id="notFoundTitle">
-                    Movie Not Found
+                    @Localizer["MovieDetail_NotFoundTitle"]
                 </h1>
 
                 <p id="notFoundText">
-                    We couldn't find the movie you're looking for.
-                    It may have been removed, or the link might be incorrect.
+                    @Localizer["MovieDetail_NotFoundText"]
                 </p>
 
                 <div class="d-flex flex-wrap justify-content-center gap-2">
@@ -47,7 +46,7 @@
                        asp-action="Index">
 
                         <i class="bi bi-arrow-left"></i>
-                        Back to Movies
+                        @Localizer["MovieDetail_BackToMovies"]
 
                     </a>
 
@@ -56,7 +55,7 @@
                        asp-action="Index">
 
                         <i class="bi bi-house"></i>
-                        Go to Home
+                        @Localizer["MovieDetail_GoHome"]
 
                     </a>
 

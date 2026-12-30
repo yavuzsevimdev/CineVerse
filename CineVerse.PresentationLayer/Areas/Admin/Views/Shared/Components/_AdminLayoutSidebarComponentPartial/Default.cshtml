@@ -12,9 +12,7 @@
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
 
-    // Aktif controller'ın linkini işaretler
     string Active(string name) => controller == name ? "is-active" : "";
-    // Aktif action'ın alt linkini işaretler
     string SubActive(string name) => action == name ? "is-current" : "";
 
     var pendingCount = ReviewService.TGetAll().Count(x => !x.ReviewIsApproved);
@@ -49,8 +47,7 @@
     }
 </style>
 
-<!-- AdminSidebarComponent START -->
-<aside class="admin-sidebar offcanvas-lg offcanvas-start" id="adminSidebar" tabindex="-1" aria-label="Yönetim paneli navigasyonu">
+<aside class="admin-sidebar offcanvas-lg offcanvas-start" id="adminSidebar" tabindex="-1" aria-label="@Localizer["Admin_SidebarNav"]">
 
     <div class="sidebar__brand">
         <span class="brand-mark" aria-hidden="true">
@@ -59,78 +56,76 @@
             </svg>
         </span>
 
-        <a class="sidebar__brand-text" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" aria-label="CineVerse yönetim paneli">
+        <a class="sidebar__brand-text" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" aria-label="@Localizer["Admin_PanelHome"]">
             <span class="sidebar__brand-name">Cine<span>Verse</span></span>
-            <span class="sidebar__brand-label">Yönetim Paneli</span>
+            <span class="sidebar__brand-label">@Localizer["Admin_Title"]</span>
         </a>
 
-        <button class="icon-btn icon-btn--sm sidebar__collapse" type="button" id="sidebarCollapseBtn" aria-label="Menüyü daralt" aria-controls="adminSidebar" aria-expanded="true">
+        <button class="icon-btn icon-btn--sm sidebar__collapse" type="button" id="sidebarCollapseBtn" aria-label="@Localizer["Admin_CollapseMenu"]" aria-controls="adminSidebar" aria-expanded="true">
             <i class="bi bi-chevron-double-left"></i>
         </button>
 
-        <button class="icon-btn icon-btn--sm d-lg-none ms-auto" type="button" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Menüyü kapat">
+        <button class="icon-btn icon-btn--sm d-lg-none ms-auto" type="button" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="@Localizer["Admin_CloseMenu"]">
             <i class="bi bi-x-lg"></i>
         </button>
     </div>
 
-    <nav class="sidebar__nav" id="sidebarNav" aria-label="Yönetim bölümleri">
+    <nav class="sidebar__nav" id="sidebarNav" aria-label="@Localizer["Admin_Sections"]">
 
-        <!-- Genel Bakış -->
         <div class="nav-group">
-            <span class="nav-group__label">Genel Bakış</span>
+            <span class="nav-group__label">@Localizer["Admin_Overview"]</span>
             <ul>
                 <li>
-                    <a class="side-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" data-nav-item="Kontrol Paneli">
+                    <a class="side-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" data-nav-item="@Localizer["Navigation_Dashboard"]">
                         <i class="bi bi-speedometer2"></i>
-                        <span class="side-link__label">Kontrol Paneli</span>
+                        <span class="side-link__label">@Localizer["Navigation_Dashboard"]</span>
                     </a>
                 </li>
             </ul>
         </div>
 
-        <!-- İçerik Yönetimi -->
         <div class="nav-group">
-            <span class="nav-group__label">İçerik Yönetimi</span>
+            <span class="nav-group__label">@Localizer["Admin_ContentManagement"]</span>
             <ul>
                 <li>
-                    <a class="side-link @Active("Movie")" asp-area="Admin" asp-controller="Movie" asp-action="MovieList" data-nav-item="Filmler">
+                    <a class="side-link @Active("Movie")" asp-area="Admin" asp-controller="Movie" asp-action="MovieList" data-nav-item="@Localizer["Navigation_Movies"]">
                         <i class="bi bi-film"></i>
-                        <span class="side-link__label">Filmler</span>
+                        <span class="side-link__label">@Localizer["Navigation_Movies"]</span>
                     </a>
                     @if (controller == "Movie")
                     {
                         <ul class="side-sub">
-                            <li><a class="@SubActive("MovieList")" asp-area="Admin" asp-controller="Movie" asp-action="MovieList">Film Listesi</a></li>
-                            <li><a class="@SubActive("MovieListWithGenres")" asp-area="Admin" asp-controller="Movie" asp-action="MovieListWithGenres">Kategorili Liste</a></li>
-                            <li><a class="@SubActive("CreateMovie")" asp-area="Admin" asp-controller="Movie" asp-action="CreateMovie">Yeni Film</a></li>
+                            <li><a class="@SubActive("MovieList")" asp-area="Admin" asp-controller="Movie" asp-action="MovieList">@Localizer["Admin_Nav_MovieList"]</a></li>
+                            <li><a class="@SubActive("MovieListWithGenres")" asp-area="Admin" asp-controller="Movie" asp-action="MovieListWithGenres">@Localizer["Admin_Nav_MovieListWithGenres"]</a></li>
+                            <li><a class="@SubActive("CreateMovie")" asp-area="Admin" asp-controller="Movie" asp-action="CreateMovie">@Localizer["Admin_Nav_NewMovie"]</a></li>
                             @if (action == "UpdateMovie")
                             {
-                                <li><a class="is-current" href="@Context.Request.Path">Film Güncelle</a></li>
+                                <li><a class="is-current" href="@Context.Request.Path">@Localizer["Admin_Nav_UpdateMovie"]</a></li>
                             }
                         </ul>
                     }
                 </li>
 
                 <li>
-                    <a class="side-link @Active("Genre")" asp-area="Admin" asp-controller="Genre" asp-action="GenreList" data-nav-item="Kategoriler">
+                    <a class="side-link @Active("Genre")" asp-area="Admin" asp-controller="Genre" asp-action="GenreList" data-nav-item="@Localizer["Navigation_Genres"]">
                         <i class="bi bi-tags"></i>
-                        <span class="side-link__label">Kategoriler</span>
+                        <span class="side-link__label">@Localizer["Navigation_Genres"]</span>
                     </a>
                 </li>
 
                 <li>
-                    <a class="side-link @Active("Actor")" asp-area="Admin" asp-controller="Actor" asp-action="ActorList" data-nav-item="Oyuncular">
+                    <a class="side-link @Active("Actor")" asp-area="Admin" asp-controller="Actor" asp-action="ActorList" data-nav-item="@Localizer["Navigation_Actors"]">
                         <i class="bi bi-person-video2"></i>
-                        <span class="side-link__label">Oyuncular</span>
+                        <span class="side-link__label">@Localizer["Navigation_Actors"]</span>
                     </a>
                     @if (controller == "Actor")
                     {
                         <ul class="side-sub">
-                            <li><a class="@SubActive("ActorList")" asp-area="Admin" asp-controller="Actor" asp-action="ActorList">Oyuncu Listesi</a></li>
-                            <li><a class="@SubActive("CreateActor")" asp-area="Admin" asp-controller="Actor" asp-action="CreateActor">Yeni Oyuncu</a></li>
+                            <li><a class="@SubActive("ActorList")" asp-area="Admin" asp-controller="Actor" asp-action="ActorList">@Localizer["Admin_Nav_ActorList"]</a></li>
+                            <li><a class="@SubActive("CreateActor")" asp-area="Admin" asp-controller="Actor" asp-action="CreateActor">@Localizer["Admin_Nav_NewActor"]</a></li>
                             @if (action == "UpdateActor")
                             {
-                                <li><a class="is-current" href="@Context.Request.Path">Oyuncu Güncelle</a></li>
+                                <li><a class="is-current" href="@Context.Request.Path">@Localizer["Admin_Nav_UpdateActor"]</a></li>
                             }
                         </ul>
                     }
@@ -138,50 +133,48 @@
             </ul>
         </div>
 
-        <!-- Kullanıcı ve Topluluk Yönetimi -->
         <div class="nav-group">
-            <span class="nav-group__label">Topluluk Yönetimi</span>
+            <span class="nav-group__label">@Localizer["Admin_CommunityManagement"]</span>
             <ul>
                 <li>
-                    <a class="side-link @Active("User")" asp-area="Admin" asp-controller="User" asp-action="UserList" data-nav-item="Kullanıcılar">
+                    <a class="side-link @Active("User")" asp-area="Admin" asp-controller="User" asp-action="UserList" data-nav-item="@Localizer["Navigation_Users"]">
                         <i class="bi bi-people"></i>
-                        <span class="side-link__label">Kullanıcılar</span>
+                        <span class="side-link__label">@Localizer["Navigation_Users"]</span>
                     </a>
                     @if (controller == "User")
                     {
                         <ul class="side-sub">
-                            <li><a class="@SubActive("UserList")" asp-area="Admin" asp-controller="User" asp-action="UserList">Kullanıcı Listesi</a></li>
-                            <li><a class="@SubActive("CreateUser")" asp-area="Admin" asp-controller="User" asp-action="CreateUser">Yeni Kullanıcı</a></li>
-                            <li><a class="@SubActive("CreateAdmin")" asp-area="Admin" asp-controller="User" asp-action="CreateAdmin">Yeni Admin</a></li>
+                            <li><a class="@SubActive("UserList")" asp-area="Admin" asp-controller="User" asp-action="UserList">@Localizer["Admin_Nav_UserList"]</a></li>
+                            <li><a class="@SubActive("CreateUser")" asp-area="Admin" asp-controller="User" asp-action="CreateUser">@Localizer["Admin_Nav_NewUser"]</a></li>
+                            <li><a class="@SubActive("CreateAdmin")" asp-area="Admin" asp-controller="User" asp-action="CreateAdmin">@Localizer["Admin_Nav_NewAdmin"]</a></li>
                             @if (action == "UpdateUser")
                             {
-                                <li><a class="is-current" href="@Context.Request.Path">Kullanıcı Güncelle</a></li>
+                                <li><a class="is-current" href="@Context.Request.Path">@Localizer["Admin_Nav_UpdateUser"]</a></li>
                             }
                         </ul>
                     }
                 </li>
 
                 <li>
-                    <a class="side-link @Active("Review")" asp-area="Admin" asp-controller="Review" asp-action="ReviewList" data-nav-item="Yorumlar">
+                    <a class="side-link @Active("Review")" asp-area="Admin" asp-controller="Review" asp-action="ReviewList" data-nav-item="@Localizer["Navigation_Reviews"]">
                         <i class="bi bi-chat-square-quote"></i>
-                        <span class="side-link__label">Yorumlar</span>
+                        <span class="side-link__label">@Localizer["Navigation_Reviews"]</span>
                         @if (pendingCount > 0)
                         {
-                            <span class="side-link__badge" aria-label="Onay bekleyen @pendingCount yorum">@pendingCount</span>
+                            <span class="side-link__badge" aria-label="@Localizer["Admin_PendingReviewsAria", pendingCount]">@pendingCount</span>
                         }
                     </a>
                 </li>
             </ul>
         </div>
 
-        <!-- Sistem -->
         <div class="nav-group">
-            <span class="nav-group__label">Sistem</span>
+            <span class="nav-group__label">@Localizer["Admin_System"]</span>
             <ul>
                 <li>
-                    <a class="side-link" href="~/" target="_blank" rel="noopener" data-nav-item="Siteye Git">
+                    <a class="side-link" href="~/" target="_blank" rel="noopener" data-nav-item="@Localizer["Admin_GoToWebsite"]">
                         <i class="bi bi-box-arrow-up-right"></i>
-                        <span class="side-link__label">Siteye Git</span>
+                        <span class="side-link__label">@Localizer["Admin_GoToWebsite"]</span>
                         <i class="bi bi-arrow-up-right side-link__external" aria-hidden="true"></i>
                     </a>
                 </li>
@@ -190,17 +183,15 @@
 
     </nav>
 
-    <!-- Yönetici Profil Alanı -->
-    <div class="sidebar__profile" data-nav-item="@userName · Sistem Yöneticisi">
+    <div class="sidebar__profile" data-nav-item="@userName · @Localizer["Admin_SystemAdministrator"]">
         <span class="avatar" aria-hidden="true">@initials</span>
 
         <span class="sidebar__profile-text">
             <span class="sidebar__profile-name">@userName</span>
-            <span class="sidebar__profile-role">Sistem Yöneticisi</span>
+            <span class="sidebar__profile-role">@Localizer["Admin_SystemAdministrator"]</span>
         </span>
 
-        <span class="status-dot" title="Çevrimiçi"></span>
+        <span class="status-dot" title="@Localizer["Admin_Online"]"></span>
     </div>
 
 </aside>
-<!-- AdminSidebarComponent END -->

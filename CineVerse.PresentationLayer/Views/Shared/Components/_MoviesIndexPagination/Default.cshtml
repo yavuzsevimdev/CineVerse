@@ -15,7 +15,6 @@
         Model.CurrentPage * Model.PageSize,
         Model.TotalCount);
 
-    // Mevcut QueryString parametrelerini koru.
     var queryParameters = Context.Request.Query
         .Where(parameter =>
             !string.Equals(
@@ -28,7 +27,6 @@
                 parameter.Value))
         .ToList();
 
-    // İstenen sayfa için URL oluştur.
     string GetPageUrl(int page)
     {
         var parameters =
@@ -45,7 +43,6 @@
         return QueryHelpers.AddQueryString(baseUrl, parameters);
     }
 
-    // Görüntülenecek sayfa numaralarını belirle.
     const int visiblePageCount = 5;
 
     var startPage = Math.Max(1, Model.CurrentPage - 2);
@@ -67,8 +64,6 @@
 
 @if (Model.TotalCount > 0)
 {
-    <!-- MoviePaginationViewComponent START -->
-
     <nav class="catalog-pagination"
          id="catalogPagination"
          aria-label="@Localizer["MovieCatalogPages"]">
@@ -89,7 +84,6 @@
         {
             <ul class="cv-pagination" id="paginationList">
 
-                <!-- PREVIOUS PAGE -->
                 <li>
 
                     @if (Model.HasPreviousPage)
@@ -121,7 +115,6 @@
 
                 </li>
 
-                <!-- PAGE NUMBERS -->
                 @foreach (var pageNumber in visiblePages)
                 {
                     <li>
@@ -151,7 +144,6 @@
                     </li>
                 }
 
-                <!-- NEXT PAGE -->
                 <li>
 
                     @if (Model.HasNextPage)
@@ -188,5 +180,4 @@
 
     </nav>
 
-    <!-- MoviePaginationViewComponent END -->
 }

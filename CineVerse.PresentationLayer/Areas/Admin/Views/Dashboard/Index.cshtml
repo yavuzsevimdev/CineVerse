@@ -4,7 +4,7 @@
 
 @{
     Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
-    ViewData["Title"] = "Kontrol Paneli";
+    ViewData["Title"] = Localizer["Navigation_Dashboard"].Value;
 
     var genreCounts = ViewBag.GenreCounts as List<KeyValuePair<string, int>> ?? new List<KeyValuePair<string, int>>();
     var ratingCounts = ViewBag.RatingCounts as Dictionary<int, int> ?? new Dictionary<int, int>();
@@ -14,7 +14,6 @@
     int genreMax = Math.Max(1, genreCounts.Select(x => x.Value).DefaultIfEmpty(0).Max());
     int ratingMax = Math.Max(1, ratingCounts.Values.DefaultIfEmpty(0).Max());
 
-    // Halka grafiğin dilimleri (yüzde)
     int total = Math.Max(1, (int)ViewBag.ReviewCount);
     int published = (int)ViewBag.PublishedCount * 100 / total;
     int pendingEnd = published + (int)ViewBag.PendingCount * 100 / total;
@@ -27,13 +26,13 @@
 
     <header class="page-header">
         <div>
-            <span class="page-header__eyebrow"><i class="bi bi-speedometer2"></i> Genel Bakış</span>
-            <h1>Kontrol Paneli</h1>
-            <p>CineVerse'ün güncel durumu.</p>
+            <span class="page-header__eyebrow"><i class="bi bi-speedometer2"></i> @Localizer["Admin_Overview"]</span>
+            <h1>@Localizer["Navigation_Dashboard"]</h1>
+            <p>@Localizer["Admin_Dashboard_Subtitle"]</p>
         </div>
         <div class="page-header__actions">
             <a class="ad-btn ad-btn--primary" asp-area="Admin" asp-controller="Movie" asp-action="CreateMovie">
-                <i class="bi bi-plus-lg"></i> Yeni Film
+                <i class="bi bi-plus-lg"></i> @Localizer["Admin_Nav_NewMovie"]
             </a>
         </div>
     </header>
@@ -41,17 +40,17 @@
     <section class="stats-grid dash-stats">
         @foreach (var (label, value, icon, tone, controller, action) in new[]
         {
-            ("Film", (int)ViewBag.MovieCount, "bi-film", "tone-accent", "Movie", "MovieList"),
-            ("Kategori", (int)ViewBag.GenreCount, "bi-tags", "tone-warning", "Genre", "GenreList"),
-            ("Oyuncu", (int)ViewBag.ActorCount, "bi-person-video2", "tone-success", "Actor", "ActorList"),
-            ("Kullanıcı", (int)ViewBag.UserCount, "bi-people", "tone-accent", "User", "UserList"),
-            ("Yorum", (int)ViewBag.ReviewCount, "bi-chat-dots", "tone-success", "Review", "ReviewList")
+            (Localizer["Admin_Unit_Movie"].Value, (int)ViewBag.MovieCount, "bi-film", "tone-accent", "Movie", "MovieList"),
+            (Localizer["Admin_Unit_Genre"].Value, (int)ViewBag.GenreCount, "bi-tags", "tone-warning", "Genre", "GenreList"),
+            (Localizer["Admin_Unit_Actor"].Value, (int)ViewBag.ActorCount, "bi-person-video2", "tone-success", "Actor", "ActorList"),
+            (Localizer["Admin_Unit_User"].Value, (int)ViewBag.UserCount, "bi-people", "tone-accent", "User", "UserList"),
+            (Localizer["Admin_Unit_Review"].Value, (int)ViewBag.ReviewCount, "bi-chat-dots", "tone-success", "Review", "ReviewList")
         })
         {
             <a class="ad-card stat-card" asp-area="Admin" asp-controller="@controller" asp-action="@action">
                 <span class="stat-card__icon @tone"><i class="bi @icon"></i></span>
                 <span class="stat-card__body">
-                    <span class="stat-card__label">Toplam @label</span>
+                    <span class="stat-card__label">@Localizer["Admin_Dashboard_TotalOf", label]</span>
                     <span class="stat-card__value">@value</span>
                 </span>
             </a>
@@ -60,40 +59,40 @@
 
     <section class="dash-highlights">
         <a class="ad-card dash-highlight dash-highlight--warning" asp-area="Admin" asp-controller="Review" asp-action="ReviewList" asp-route-status="pending">
-            <span class="dash-highlight__label"><i class="bi bi-hourglass-split"></i> Bekleyen Yorum</span>
+            <span class="dash-highlight__label"><i class="bi bi-hourglass-split"></i> @Localizer["Admin_Dashboard_PendingReviews"]</span>
             <strong>@ViewBag.PendingCount</strong>
-            <span>İncelemek için tıklayın</span>
+            <span>@Localizer["Admin_Dashboard_ClickToReview"]</span>
         </a>
         <article class="ad-card dash-highlight">
-            <span class="dash-highlight__label"><i class="bi bi-star-fill"></i> Ortalama IMDb</span>
+            <span class="dash-highlight__label"><i class="bi bi-star-fill"></i> @Localizer["Admin_Dashboard_AverageImdb"]</span>
             <strong>@(((decimal)ViewBag.AverageImdb).ToString("0.0"))</strong>
-            <span>Tüm filmler</span>
+            <span>@Localizer["Common_AllMoviesFilter"]</span>
         </article>
         <article class="ad-card dash-highlight">
-            <span class="dash-highlight__label"><i class="bi bi-trophy"></i> En Yüksek Puanlı</span>
+            <span class="dash-highlight__label"><i class="bi bi-trophy"></i> @Localizer["TopRated"]</span>
             <strong class="dash-highlight__text">@(topMovie?.MovieTitle ?? "-")</strong>
             <span>IMDb @(topMovie?.MovieImdbRating.ToString("0.0") ?? "-")</span>
         </article>
         <article class="ad-card dash-highlight">
-            <span class="dash-highlight__label"><i class="bi bi-chat-heart"></i> En Çok Yorum Alan</span>
+            <span class="dash-highlight__label"><i class="bi bi-chat-heart"></i> @Localizer["Admin_Dashboard_MostReviewed"]</span>
             <strong class="dash-highlight__text">@(mostReviewed?.MovieTitle ?? "-")</strong>
-            <span>@ViewBag.MostReviewedCount yorum</span>
+            <span>@Localizer["Admin_Dashboard_ReviewCount", (object)ViewBag.MostReviewedCount]</span>
         </article>
         <article class="ad-card dash-highlight">
-            <span class="dash-highlight__label"><i class="bi bi-collection-play"></i> En Kalabalık Kategori</span>
-            <strong class="dash-highlight__text">@(genreCounts.FirstOrDefault().Key ?? "-")</strong>
-            <span>@genreCounts.FirstOrDefault().Value film</span>
+            <span class="dash-highlight__label"><i class="bi bi-collection-play"></i> @Localizer["Admin_Dashboard_LargestGenre"]</span>
+            <strong class="dash-highlight__text">@Localizer[genreCounts.FirstOrDefault().Key ?? "-"]</strong>
+            <span>@Localizer["Admin_Dashboard_FilmCount", genreCounts.FirstOrDefault().Value]</span>
         </article>
     </section>
 
     <section class="dash-row">
         <article class="ad-card dash-panel">
-            <h2>Kategorilere Göre Film Sayısı</h2>
+            <h2>@Localizer["Admin_Dashboard_MoviesByGenre"]</h2>
             <ul class="bar-chart">
                 @foreach (var item in genreCounts)
                 {
                     <li>
-                        <span class="bar-chart__label">@item.Key</span>
+                        <span class="bar-chart__label">@Localizer[item.Key]</span>
                         <span class="bar-chart__track"><span style="width:@(item.Value * 100 / genreMax)%"></span></span>
                         <strong>@item.Value</strong>
                     </li>
@@ -102,16 +101,16 @@
         </article>
 
         <article class="ad-card dash-panel">
-            <h2>Yorum Durumları</h2>
+            <h2>@Localizer["Admin_Dashboard_ReviewStates"]</h2>
             <div class="donut-box">
-                <div class="donut" role="img" aria-label="Yorum durumu dağılımı"
+                <div class="donut" role="img" aria-label="@Localizer["Admin_Dashboard_ReviewStatesAria"]"
                      style="background: conic-gradient(var(--ad-success) 0 @(published)%, var(--ad-warning) @(published)% @(pendingEnd)%, var(--ad-danger) @(pendingEnd)% @(removedEnd)%, var(--ad-card-2) @(removedEnd)% 100%);">
-                    <span><strong>@ViewBag.ReviewCount</strong>yorum</span>
+                    <span><strong>@ViewBag.ReviewCount</strong>@Localizer["Admin_Unit_Review"]</span>
                 </div>
                 <ul class="donut-legend">
-                    <li><i style="background:var(--ad-success)"></i> Yayında <strong>@ViewBag.PublishedCount</strong></li>
-                    <li><i style="background:var(--ad-warning)"></i> Onay bekleyen <strong>@ViewBag.PendingCount</strong></li>
-                    <li><i style="background:var(--ad-danger)"></i> Kaldırılan <strong>@ViewBag.RemovedCount</strong></li>
+                    <li><i style="background:var(--ad-success)"></i> @Localizer["Admin_Dashboard_Published"] <strong>@ViewBag.PublishedCount</strong></li>
+                    <li><i style="background:var(--ad-warning)"></i> @Localizer["Admin_Dashboard_Pending"] <strong>@ViewBag.PendingCount</strong></li>
+                    <li><i style="background:var(--ad-danger)"></i> @Localizer["Admin_Dashboard_Removed"] <strong>@ViewBag.RemovedCount</strong></li>
                 </ul>
             </div>
         </article>
@@ -119,7 +118,7 @@
 
     <section class="dash-row">
         <article class="ad-card dash-panel">
-            <h2>Yorum Puanlarının Dağılımı</h2>
+            <h2>@Localizer["Admin_Dashboard_RatingDistribution"]</h2>
             <div class="column-chart">
                 @foreach (var item in ratingCounts)
                 {
@@ -133,7 +132,7 @@
         </article>
 
         <article class="ad-card dash-panel">
-            <h2>Son Eklenen Filmler</h2>
+            <h2>@Localizer["Admin_Dashboard_RecentMovies"]</h2>
             <ul class="latest-list">
                 @foreach (var item in Model)
                 {

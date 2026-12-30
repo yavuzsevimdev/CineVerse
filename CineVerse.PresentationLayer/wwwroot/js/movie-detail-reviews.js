@@ -67,7 +67,6 @@
         submitButton.disabled = false;
     }
 
-    // Rating selection
     ratingPicker.addEventListener("click", event => {
         const button = event.target.closest("button[data-value]");
 
@@ -82,7 +81,6 @@
         selectRating(value);
     });
 
-    // Keyboard navigation
     ratingPicker.addEventListener("keydown", event => {
         const currentButton = event.target.closest("button[data-value]");
 
@@ -113,7 +111,6 @@
         }
     });
 
-    // Character counter
     contentInput.addEventListener("input", () => {
         const length = contentInput.value.length;
 
@@ -139,7 +136,6 @@
         );
     });
 
-    // Form validation
     form.addEventListener("submit", event => {
         const ratingValid =
             Number.isInteger(selectedRating) &&
@@ -169,7 +165,6 @@
         }
     });
 
-    // Reset when the modal closes
     const modal = document.getElementById("reviewModal");
 
     modal?.addEventListener("hidden.bs.modal", () => {
@@ -197,7 +192,6 @@
         submitButton.disabled = true;
     });
 
-    // Reveal spoiler in review cards
     document.addEventListener("click", event => {
         const revealButton = event.target.closest(
             '[data-review-action="reveal"]'

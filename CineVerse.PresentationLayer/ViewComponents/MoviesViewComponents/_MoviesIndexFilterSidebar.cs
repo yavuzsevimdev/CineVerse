@@ -21,17 +21,14 @@ namespace CineVerse.PresentationLayer.ViewComponents.MoviesViewComponents
 
         public IViewComponentResult Invoke()
         {
-            // Aktif filmleri getir.
             var movies = _movieService.TGetActiveMoviesForFilters();
 
-            // Aktif türleri getir.
             var genres = _genreService.TGetActiveGenres();
 
             var model = new MovieFilterSidebarViewModel
             {
                 TotalMovieCount = movies.Count,
 
-                // Genre counts
                 Genres = genres.Select(genre => new GenreFilterItemViewModel
                 {
                     GenreId = genre.GenreId,
@@ -39,10 +36,8 @@ namespace CineVerse.PresentationLayer.ViewComponents.MoviesViewComponents
                     Count = movies.Count(movie => movie.GenreId == genre.GenreId)
                 }).ToList(),
 
-                // Release years
                 Years = GetReleaseYears(movies),
 
-                // Duration counts
                 Under90Count = movies.Count(x => x.MovieDuration < 90),
 
                 From90To120Count = movies.Count(x =>
@@ -53,32 +48,27 @@ namespace CineVerse.PresentationLayer.ViewComponents.MoviesViewComponents
 
                 Over150Count = movies.Count(x => x.MovieDuration > 150),
 
-                // Countries
                 Countries = GetOptions(
                     movies,
                     x => SplitValues(x.MovieCountry),
                     GetCountryResourceKey),
 
-                // Languages
                 Languages = GetOptions(
                     movies,
                     x => SplitValues(x.MovieLanguage),
                     GetLanguageResourceKey),
 
-                // Age ratings
                 AgeRatings = GetOptions(
                     movies,
                     x => new[] { x.MovieAgeRating },
                     x => x),
 
-                // Video qualities
                 Qualities = GetOptions(
                     movies,
                     x => new[] { x.MovieQuality },
                     x => x)
             };
 
-            // Query string içerisindeki seçili filtreleri koru.
             model.SelectedGenres = GetSelectedIntegerValues("genres");
 
             model.SelectedDurations = GetSelectedValues("duration");
@@ -87,7 +77,6 @@ namespace CineVerse.PresentationLayer.ViewComponents.MoviesViewComponents
             model.SelectedAgeRatings = GetSelectedValues("ageRating");
             model.SelectedQualities = GetSelectedValues("quality");
 
-            // Selected years
             if (int.TryParse(
                 GetQueryValue("minYear"),
                 NumberStyles.Integer,
@@ -106,7 +95,6 @@ namespace CineVerse.PresentationLayer.ViewComponents.MoviesViewComponents
                 model.SelectedMaxYear = maxYear;
             }
 
-            // Selected IMDb rating
             if (decimal.TryParse(
                 GetQueryValue("minRating"),
                 NumberStyles.Number,

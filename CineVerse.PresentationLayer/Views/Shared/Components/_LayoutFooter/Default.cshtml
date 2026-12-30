@@ -12,14 +12,12 @@
         $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
 }
 
-<!-- FooterViewComponent START -->
 <footer class="cv-footer" id="site-footer">
 
     <div class="cv-container">
 
         <div class="row g-5">
 
-            <!-- BRAND -->
             <div class="col-lg-5 cv-footer__brand">
 
                 <a class="cv-logo"
@@ -46,7 +44,6 @@
 
             </div>
 
-            <!-- EXPLORE -->
             <div class="col-6 col-lg-2">
 
                 <h3>@Localizer["Footer_Explore"]</h3>
@@ -94,7 +91,6 @@
 
             </div>
 
-            <!-- ACCOUNT -->
             <div class="col-6 col-lg-2">
 
                 <h3>@Localizer["Footer_Account"]</h3>
@@ -129,7 +125,6 @@
 
             </div>
 
-            <!-- LANGUAGE -->
             <div class="col-lg-3">
 
                 <h3>@Localizer["Footer_Language"]</h3>
@@ -177,7 +172,6 @@
 
         </div>
 
-        <!-- FOOTER BOTTOM -->
         <div class="cv-footer__bottom">
 
             <span>
@@ -200,8 +194,6 @@
     </div>
 
 </footer>
-<!-- FooterViewComponent END -->
-<!-- SHARED UI: MY LIST OFFCANVAS -->
 <div class="offcanvas offcanvas-end cv-offcanvas"
      tabindex="-1"
      id="myListPanel"
@@ -254,8 +246,6 @@
 
 </div>
 
-
-<!-- SHARED UI: TOASTS & BACK TO TOP -->
 <div class="cv-toast-stack"
      id="toastStack"
      aria-live="polite"
@@ -271,33 +261,23 @@
 
 </button>
 
-
-<!-- BOOTSTRAP JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-
-<!-- HOME / INDEX -->
 @if (controller == "Home" && action == "Index")
 {
     <script src="~/js/home-index.js"></script>
 }
 
-
-<!-- MOVIES / INDEX -->
 @if (controller == "Movies" && action == "Index")
 {
     <script src="~/js/movies-index.js"></script>
 }
 
-
-<!-- MOVIES / DETAIL -->
 @if (controller == "Movies" && action == "Detail")
 {
     <script src="~/js/movies-detail.js"></script>
 }
 
-
-<!-- SHARED AI RECOMMENDATION -->
 @if ((controller == "Home" && action == "Index") ||
      (controller == "Movies" && action == "Index"))
 {

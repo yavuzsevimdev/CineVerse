@@ -24,12 +24,11 @@
                     </span>
 
                     <h2 class="ai-title" id="ai-discovery-title">
-                        Not Sure What to Watch?
+                        @Localizer["AIPick_Title"]
                     </h2>
 
                     <p class="ai-subtitle">
-                        Tell us what you're in the mood for,
-                        and CineVerse AI will find your next favorite movie.
+                        @Localizer["AIPick_Text"]
                     </p>
 
                 </div>
@@ -48,14 +47,14 @@
                         <i class="bi bi-magic" aria-hidden="true"></i>
 
                         <label for="aiInput" class="visually-hidden">
-                            Describe what you want to watch
+                            @Localizer["AIPick_Label"]
                         </label>
 
                         <input class="ai-input"
                                id="aiInput"
                                name="Prompt"
                                type="text"
-                               placeholder="e.g. A smart space movie that will make me cry"
+                               placeholder="@Localizer["AIPick_Placeholder"]"
                                maxlength="140"
                                required>
 
@@ -64,7 +63,7 @@
                                 id="aiSubmit">
 
                             <i class="bi bi-stars"></i>
-                            <span>Discover Movies</span>
+                            <span>@Localizer["AIPick_Button"]</span>
 
                         </button>
 
@@ -72,36 +71,36 @@
 
                     <div class="ai-chips"
                          role="list"
-                         aria-label="Suggested prompts">
+                         aria-label="@Localizer["AIPick_Suggested"]">
 
                         <button class="ai-chip" type="button"
                                 role="listitem"
                                 data-prompt="Mind-bending sci-fi movies">
-                            Mind-bending sci-fi movies
+                            @Localizer["AIPick_P1"]
                         </button>
 
                         <button class="ai-chip" type="button"
                                 role="listitem"
                                 data-prompt="Something to watch tonight">
-                            Something to watch tonight
+                            @Localizer["AIPick_P2"]
                         </button>
 
                         <button class="ai-chip" type="button"
                                 role="listitem"
                                 data-prompt="Best psychological thrillers">
-                            Best psychological thrillers
+                            @Localizer["AIPick_P3"]
                         </button>
 
                         <button class="ai-chip" type="button"
                                 role="listitem"
                                 data-prompt="Feel-good comedies">
-                            Feel-good comedies
+                            @Localizer["AIPick_P4"]
                         </button>
 
                         <button class="ai-chip" type="button"
                                 role="listitem"
                                 data-prompt="Hidden gems under 90 minutes">
-                            Hidden gems under 90 minutes
+                            @Localizer["AIPick_P5"]
                         </button>
 
                     </div>

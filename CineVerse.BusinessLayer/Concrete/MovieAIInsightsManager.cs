@@ -56,7 +56,6 @@ namespace CineVerse.BusinessLayer.Concrete
                     "Question cannot exceed 160 characters.");
             }
 
-            // Film bilgilerini hazırla.
             var currentMovie = new
             {
                 movie.MovieId,
@@ -84,7 +83,6 @@ namespace CineVerse.BusinessLayer.Concrete
                     .ToList()
             };
 
-            // Benzer filmler için aday kataloğu.
             var candidateMovies = insightType == "similar"
                 ? _movieService.TGetAllMoviesWithGenres()
                     .Where(x =>
@@ -107,7 +105,6 @@ namespace CineVerse.BusinessLayer.Concrete
                 description = Truncate(x.MovieDescription, 300)
             }).ToList();
 
-            // Modelin alacağı veri.
             var input = JsonSerializer.Serialize(new
             {
                 insightType,
@@ -117,7 +114,6 @@ namespace CineVerse.BusinessLayer.Concrete
                 candidateMovies = catalog
             });
 
-            // Structured Output JSON Schema.
             var schema = BinaryData.FromBytes("""
             {
                 "type": "object",
@@ -225,7 +221,6 @@ namespace CineVerse.BusinessLayer.Concrete
                 }
             };
 
-            // OpenAI isteği.
             var operation = await _responsesClient.CreateResponseAsync(
                 requestOptions,
                 cancellationToken);
@@ -265,11 +260,9 @@ namespace CineVerse.BusinessLayer.Concrete
                 Answer = Truncate(aiResult.Answer, 6000)
             };
 
-            // Benzer film işlemi dışındaki türlerde öneri kabul etme.
             if (insightType != "similar")
                 return result;
 
-            // AI'nin önerdiği film ID'lerini katalogla doğrula.
             var movieDictionary = candidateMovies
                 .ToDictionary(x => x.MovieId);
 

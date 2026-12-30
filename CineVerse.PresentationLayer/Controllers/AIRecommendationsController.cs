@@ -1,4 +1,5 @@
-﻿using CineVerse.BusinessLayer.Abstract;
+﻿using Microsoft.Extensions.Localization;
+using CineVerse.BusinessLayer.Abstract;
 using CineVerse.PresentationLayer.Models.AI;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,9 +12,11 @@ namespace CineVerse.PresentationLayer.Controllers
     {
         private readonly IAIRecommendationService _aiService;
         private readonly ILogger<AIRecommendationsController> _logger;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public AIRecommendationsController(IAIRecommendationService aiService, ILogger<AIRecommendationsController> logger)
+        public AIRecommendationsController(IAIRecommendationService aiService, ILogger<AIRecommendationsController> logger, IStringLocalizer<SharedResource> localizer)
         {
+            _localizer = localizer;
             _aiService = aiService;
             _logger = logger;
         }
@@ -28,7 +31,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 return BadRequest(new
                 {
                     success = false,
-                    message = "Please enter a valid movie request."
+                    message = _localizer["AI_InvalidMovieRequest"].Value
                 });
             }
 
@@ -50,7 +53,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 return Ok(new
                 {
                     success = true,
-                    message = recommendations.Any() ? "Recommendations generated successfully." : "No matching movies were found.",
+                    message = recommendations.Any() ? _localizer["AI_RecommendationsReady"].Value : _localizer["AI_NoMatches"].Value,
                     recommendations = result
                 });
             }
@@ -65,7 +68,7 @@ namespace CineVerse.PresentationLayer.Controllers
                 return StatusCode(502, new
                 {
                     success = false,
-                    message = "AI recommendations are temporarily unavailable. Please try again."
+                    message = _localizer["AI_RecommendationsUnavailable"].Value
                 });
             }
         }

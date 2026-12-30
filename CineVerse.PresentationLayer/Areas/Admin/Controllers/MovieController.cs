@@ -1,4 +1,5 @@
-﻿using CineVerse.BusinessLayer.Abstract;
+﻿using Microsoft.Extensions.Localization;
+using CineVerse.BusinessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
 using CineVerse.PresentationLayer.Areas.Admin.Models.Shared;
 using Microsoft.AspNetCore.Authorization;
@@ -17,9 +18,11 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         private readonly IGenreService _genreService;
         private readonly IActorService _actorService;
         private readonly IMovieActorService _movieActorService;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public MovieController(IMovieService movieService, IGenreService genreService, IActorService actorService, IMovieActorService movieActorService)
+        public MovieController(IMovieService movieService, IGenreService genreService, IActorService actorService, IMovieActorService movieActorService, IStringLocalizer<SharedResource> localizer)
         {
+            _localizer = localizer;
             _movieService = movieService;
             _genreService = genreService;
             _actorService = actorService;
@@ -37,7 +40,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             ViewBag.Genres = _genreService.TGetAll()
                 .Select(x => new SelectListItem
                 {
-                    Text = x.GenreTitle,
+                    Text = _localizer[x.GenreTitle].Value,
                     Value = x.GenreId.ToString()
                 })
                 .ToList();
@@ -59,7 +62,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             ViewBag.Genres = _genreService.TGetAll()
                 .Select(x => new SelectListItem
                 {
-                    Text = x.GenreTitle,
+                    Text = _localizer[x.GenreTitle].Value,
                     Value = x.GenreId.ToString()
                 })
                 .ToList();
@@ -97,12 +100,12 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
             if (castMembers.GroupBy(x => x.ActorId).Any(x => x.Count() > 1))
             {
-                ModelState.AddModelError(string.Empty, "Aynı oyuncu kadroya birden fazla eklenemez.");
+                ModelState.AddModelError(string.Empty, _localizer["MovieMsg_DuplicateActor"].Value);
             }
 
             if (castMembers.Any(x => !activeActorIds.Contains(x.ActorId)))
             {
-                ModelState.AddModelError(string.Empty, "Seçilen oyunculardan biri bulunamadı veya pasif durumda.");
+                ModelState.AddModelError(string.Empty, _localizer["MovieMsg_ActorUnavailable"].Value);
             }
 
             if (!ModelState.IsValid)
@@ -166,7 +169,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
             if (castMembers.GroupBy(x => x.ActorId).Any(x => x.Count() > 1))
             {
-                ModelState.AddModelError(string.Empty, "Aynı oyuncu kadroya birden fazla eklenemez.");
+                ModelState.AddModelError(string.Empty, _localizer["MovieMsg_DuplicateActor"].Value);
             }
 
             if (!ModelState.IsValid)
@@ -219,7 +222,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
                 .OrderBy(x => x.MovieTitle)
                 .ToList();
 
-            var pdf = MovieListPdfReport.Create(values);
+            var pdf = MovieListPdfReport.Create(values, _localizer);
 
             return File(pdf, "application/pdf", $"film-listesi-{DateTime.Now:yyyy-MM-dd}.pdf");
         }

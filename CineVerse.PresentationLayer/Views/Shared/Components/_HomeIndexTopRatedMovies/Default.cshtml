@@ -140,7 +140,7 @@
 
                                         <br />
 
-                                        @(movie.Genre?.GenreTitle ?? "")
+                                        @Localizer[movie.Genre?.GenreTitle ?? ""]
 
                                     </p>
 
@@ -172,7 +172,7 @@
                                     @if (movie.Genre != null)
                                     {
                                         <span class="meta-dot">
-                                            @movie.Genre.GenreTitle
+                                            @Localizer[movie.Genre.GenreTitle]
                                         </span>
                                     }
 

@@ -4,7 +4,7 @@
 
 @{
     Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
-    ViewData["Title"] = "Kullanıcı Yönetimi";
+    ViewData["Title"] = Localizer["Admin_User_Management"].Value;
 
     var admins = ViewBag.Admins as List<AppUser> ?? new List<AppUser>();
     string search = ViewBag.Search;
@@ -13,7 +13,6 @@
     int page = ViewBag.Page;
     int totalPages = ViewBag.TotalPages;
 
-    // Ad soyadın baş harfleri
     string Initials(string name) => string.Concat((name ?? "?")
         .Split(' ', StringSplitOptions.RemoveEmptyEntries)
         .Take(2)
@@ -26,16 +25,16 @@
 
     <header class="page-header">
         <div>
-            <span class="page-header__eyebrow"><i class="bi bi-people"></i> Topluluk Yönetimi</span>
-            <h1>Kullanıcı Yönetimi</h1>
-            <p>Yöneticileri ve üyeleri buradan yönetebilirsiniz.</p>
+            <span class="page-header__eyebrow"><i class="bi bi-people"></i> @Localizer["Admin_CommunityManagement"]</span>
+            <h1>@Localizer["Admin_User_Management"]</h1>
+            <p>@Localizer["Admin_User_Description"]</p>
         </div>
         <div class="page-header__actions">
             <a class="ad-btn ad-btn--ghost user-btn-admin" asp-area="Admin" asp-controller="User" asp-action="CreateAdmin">
-                <i class="bi bi-shield-plus"></i> Yeni Admin Oluştur
+                <i class="bi bi-shield-plus"></i> @Localizer["Admin_User_NewAdmin"]
             </a>
             <a class="ad-btn ad-btn--primary" asp-area="Admin" asp-controller="User" asp-action="CreateUser">
-                <i class="bi bi-plus-lg"></i> Yeni Kullanıcı
+                <i class="bi bi-plus-lg"></i> @Localizer["Admin_Nav_NewUser"]
             </a>
         </div>
     </header>
@@ -43,45 +42,45 @@
     <section class="stats-grid user-stats">
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-accent"><i class="bi bi-people"></i></span>
-            <div class="stat-card__body"><span class="stat-card__label">Toplam Kullanıcı</span><span class="stat-card__value">@ViewBag.TotalCount</span></div>
+            <div class="stat-card__body"><span class="stat-card__label">@Localizer["Admin_User_Total"]</span><span class="stat-card__value">@ViewBag.TotalCount</span></div>
         </article>
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-warning"><i class="bi bi-shield-check"></i></span>
-            <div class="stat-card__body"><span class="stat-card__label">Admin</span><span class="stat-card__value">@ViewBag.AdminCount</span></div>
+            <div class="stat-card__body"><span class="stat-card__label">@Localizer["Admin_User_Admin"]</span><span class="stat-card__value">@ViewBag.AdminCount</span></div>
         </article>
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-success"><i class="bi bi-person-check"></i></span>
-            <div class="stat-card__body"><span class="stat-card__label">Aktif</span><span class="stat-card__value">@ViewBag.ActiveCount</span></div>
+            <div class="stat-card__body"><span class="stat-card__label">@Localizer["Common_Active"]</span><span class="stat-card__value">@ViewBag.ActiveCount</span></div>
         </article>
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-accent"><i class="bi bi-person-dash"></i></span>
-            <div class="stat-card__body"><span class="stat-card__label">Pasif</span><span class="stat-card__value">@ViewBag.PassiveCount</span></div>
+            <div class="stat-card__body"><span class="stat-card__label">@Localizer["Common_Inactive"]</span><span class="stat-card__value">@ViewBag.PassiveCount</span></div>
         </article>
     </section>
 
     <form class="ad-card user-toolbar" asp-area="Admin" asp-controller="User" asp-action="UserList" method="get">
-        <input type="search" name="search" value="@search" class="ad-input user-toolbar__search" placeholder="Ad, kullanıcı adı veya e-posta ara" />
+        <input type="search" name="search" value="@search" class="ad-input user-toolbar__search" placeholder="@Localizer["Admin_User_SearchPlaceholder"]" />
 
         <select name="status" class="ad-select">
-            <option value="">Tüm durumlar</option>
-            <option value="active" selected="@(status == "active")">Aktif</option>
-            <option value="passive" selected="@(status == "passive")">Pasif</option>
+            <option value="">@Localizer["Common_AllStatuses"]</option>
+            <option value="active" selected="@(status == "active")">@Localizer["Common_Active"]</option>
+            <option value="passive" selected="@(status == "passive")">@Localizer["Common_Inactive"]</option>
         </select>
 
         <select name="sort" class="ad-select">
-            <option value="">Ada göre (A-Z)</option>
-            <option value="name_desc" selected="@(sort == "name_desc")">Ada göre (Z-A)</option>
-            <option value="username" selected="@(sort == "username")">Kullanıcı adına göre</option>
-            <option value="email" selected="@(sort == "email")">E-postaya göre</option>
+            <option value="">@Localizer["Admin_User_SortNameAsc"]</option>
+            <option value="name_desc" selected="@(sort == "name_desc")">@Localizer["Admin_User_SortNameDesc"]</option>
+            <option value="username" selected="@(sort == "username")">@Localizer["Admin_User_SortUserName"]</option>
+            <option value="email" selected="@(sort == "email")">@Localizer["Admin_User_SortEmail"]</option>
         </select>
 
-        <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-search"></i> Ara</button>
-        <a class="ad-btn ad-btn--ghost" asp-area="Admin" asp-controller="User" asp-action="UserList">Temizle</a>
+        <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-search"></i> @Localizer["Common_Search"]</button>
+        <a class="ad-btn ad-btn--ghost" asp-area="Admin" asp-controller="User" asp-action="UserList">@Localizer["Common_Clear"]</a>
     </form>
 
     @if (admins.Any())
     {
-        <h2 class="user-title"><i class="bi bi-shield-lock-fill"></i> Yöneticiler <span>@admins.Count</span></h2>
+        <h2 class="user-title"><i class="bi bi-shield-lock-fill"></i> @Localizer["Admin_User_Admins"] <span>@admins.Count</span></h2>
         <div class="admin-grid">
             @foreach (var item in admins)
             {
@@ -92,16 +91,16 @@
                             <strong>@item.Name</strong>
                             <span>@@@item.UserName</span>
                         </div>
-                        <span class="admin-badge"><i class="bi bi-star-fill"></i> Admin</span>
+                        <span class="admin-badge"><i class="bi bi-star-fill"></i> @Localizer["Admin_User_Admin"]</span>
                     </div>
                     <div class="admin-card__mail"><i class="bi bi-envelope"></i> @item.Email</div>
                     <div class="admin-card__bottom">
-                        <span class="status-badge @(item.AppUserStatus ? "status-badge--active" : "status-badge--inactive")">@(item.AppUserStatus ? "Aktif" : "Pasif")</span>
+                        <span class="status-badge @(item.AppUserStatus ? "status-badge--active" : "status-badge--inactive")">@Localizer[item.AppUserStatus ? "Common_Active" : "Common_Inactive"]</span>
                         <div class="user-actions">
-                            <a class="ad-btn ad-btn--warning ad-btn--sm" title="Güncelle" asp-area="Admin" asp-controller="User" asp-action="UpdateUser" asp-route-id="@item.Id"><i class="bi bi-pencil"></i></a>
+                            <a class="ad-btn ad-btn--warning ad-btn--sm" title="@Localizer["Common_Update"]" asp-area="Admin" asp-controller="User" asp-action="UpdateUser" asp-route-id="@item.Id"><i class="bi bi-pencil"></i></a>
                             <form asp-area="Admin" asp-controller="User" asp-action="DeleteUser" asp-route-id="@item.Id" method="post"
-                                  onsubmit="return confirm('Bu admin kalıcı olarak silinecek. Devam edilsin mi?');">
-                                <button type="submit" class="ad-btn ad-btn--danger ad-btn--sm" title="Sil"><i class="bi bi-trash"></i></button>
+                                  onsubmit="return confirm('@Localizer["Admin_User_ConfirmDeleteAdmin"]');">
+                                <button type="submit" class="ad-btn ad-btn--danger ad-btn--sm" title="@Localizer["Common_Delete"]"><i class="bi bi-trash"></i></button>
                             </form>
                         </div>
                     </div>
@@ -110,7 +109,7 @@
         </div>
     }
 
-    <h2 class="user-title"><i class="bi bi-person-lines-fill"></i> Kullanıcılar <span>@ViewBag.UserCount</span></h2>
+    <h2 class="user-title"><i class="bi bi-person-lines-fill"></i> @Localizer["Navigation_Users"] <span>@ViewBag.UserCount</span></h2>
 
     @if (Model.Any())
     {
@@ -119,10 +118,10 @@
                 <table class="ad-table">
                     <thead>
                         <tr>
-                            <th>Kullanıcı</th>
-                            <th>E-posta</th>
-                            <th>Durum</th>
-                            <th class="text-end">İşlemler</th>
+                            <th>@Localizer["Admin_User_User"]</th>
+                            <th>@Localizer["Admin_User_Email"]</th>
+                            <th>@Localizer["Common_Status"]</th>
+                            <th class="text-end">@Localizer["Common_Actions"]</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -140,14 +139,14 @@
                                 </td>
                                 <td>@item.Email</td>
                                 <td>
-                                    <span class="status-badge @(item.AppUserStatus ? "status-badge--active" : "status-badge--inactive")">@(item.AppUserStatus ? "Aktif" : "Pasif")</span>
+                                    <span class="status-badge @(item.AppUserStatus ? "status-badge--active" : "status-badge--inactive")">@Localizer[item.AppUserStatus ? "Common_Active" : "Common_Inactive"]</span>
                                 </td>
                                 <td>
                                     <div class="user-actions justify-content-end">
-                                        <a class="ad-btn ad-btn--warning ad-btn--sm" asp-area="Admin" asp-controller="User" asp-action="UpdateUser" asp-route-id="@item.Id"><i class="bi bi-pencil"></i> Güncelle</a>
+                                        <a class="ad-btn ad-btn--warning ad-btn--sm" asp-area="Admin" asp-controller="User" asp-action="UpdateUser" asp-route-id="@item.Id"><i class="bi bi-pencil"></i> @Localizer["Common_Update"]</a>
                                         <form asp-area="Admin" asp-controller="User" asp-action="DeleteUser" asp-route-id="@item.Id" method="post"
-                                              onsubmit="return confirm('Kullanıcı ve yorumları silinebilir. Devam edilsin mi?');">
-                                            <button type="submit" class="ad-btn ad-btn--danger ad-btn--sm"><i class="bi bi-trash"></i> Sil</button>
+                                              onsubmit="return confirm('@Localizer["Admin_User_ConfirmDelete"]');">
+                                            <button type="submit" class="ad-btn ad-btn--danger ad-btn--sm"><i class="bi bi-trash"></i> @Localizer["Common_Delete"]</button>
                                         </form>
                                     </div>
                                 </td>
@@ -162,8 +161,8 @@
     {
         <div class="ad-card empty-state">
             <span class="empty-state__icon"><i class="bi bi-search"></i></span>
-            <h3>Kullanıcı bulunamadı</h3>
-            <p>Arama veya filtreyi değiştirip tekrar deneyin.</p>
+            <h3>@Localizer["Admin_User_NotFound"]</h3>
+            <p>@Localizer["Admin_User_NotFoundText"]</p>
         </div>
     }
 

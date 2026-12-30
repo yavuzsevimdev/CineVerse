@@ -18,8 +18,6 @@
     @Localizer["SkipToMainContent"]
 </a>
 
-<!-- NavbarViewComponent START -->
-
 <header>
     <nav class="cv-navbar navbar navbar-expand-lg"
          id="site-navbar"
@@ -27,7 +25,6 @@
 
         <div class="cv-container">
 
-            <!-- LOGO -->
             <a class="cv-logo"
                asp-area=""
                asp-controller="Home"
@@ -46,7 +43,6 @@
 
             </a>
 
-            <!-- NAVIGATION -->
             <div class="collapse navbar-collapse" id="primaryNav">
 
                 <ul class="navbar-nav cv-nav-links">
@@ -137,10 +133,8 @@
 
             </div>
 
-            <!-- NAV ACTIONS -->
             <div class="cv-nav-actions">
 
-                <!-- SEARCH -->
                 <form class="cv-search"
                       id="navSearch"
                       asp-area=""
@@ -183,14 +177,12 @@
 
                 </form>
 
-                <!-- LANGUAGE SWITCHER -->
                 <div class="cv-language-switcher">
 
                     @await Html.PartialAsync("~/Views/Shared/_CultureSwitcher.cshtml")
 
                 </div>
 
-                <!-- AUTHENTICATED USER -->
                 @if (Model.IsAuthenticated)
                 {
                     <div class="dropdown nav-profile">
@@ -275,7 +267,6 @@
                 }
                 else
                 {
-                    <!-- UNAUTHENTICATED USER -->
                     <div class="nav-auth-actions">
 
                         <a class="btn-cv btn-cv--glass btn-cv--xs"
@@ -301,7 +292,6 @@
                     </div>
                 }
 
-                <!-- MOBILE TOGGLER -->
                 <button class="cv-toggler"
                         type="button"
                         data-bs-toggle="collapse"
@@ -321,4 +311,3 @@
     </nav>
 </header>
 
-<!-- NavbarViewComponent END -->
