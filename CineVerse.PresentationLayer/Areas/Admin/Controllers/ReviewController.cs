@@ -22,8 +22,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             _localizer = localizer;
         }
 
-        public IActionResult ReviewList(string? search, string? status, int? movieId, int? rating,
-                                        bool spoilerOnly, string? sort, int page = 1)
+        public IActionResult ReviewList(string? search, string? status, int? movieId, int? rating, bool spoilerOnly, string? sort, int page = 1)
         {
             var all = _reviewService.TGetReviewsWithMovieAndUser();
 
@@ -97,18 +96,26 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult ApproveReview(int id, string? returnUrl) =>
-            SetPublication(id, returnUrl, true, _localizer["Admin_Review_Approved"].Value);
+        public IActionResult ApproveReview(int id, string? returnUrl)
+        {
+            return SetPublication(id, returnUrl, true, _localizer["Admin_Review_Approved"].Value);
+        }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult UnpublishReview(int id, string? returnUrl) =>
-            SetPublication(id, returnUrl, false, _localizer["Admin_Review_Unpublished"].Value);
+        public IActionResult UnpublishReview(int id, string? returnUrl)
+        {
+            return SetPublication(id, returnUrl, false, _localizer["Admin_Review_Unpublished"].Value);
+        }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult PublishReview(int id, string? returnUrl) =>
-            SetPublication(id, returnUrl, true, _localizer["Admin_Review_Republished"].Value);
+        public IActionResult PublishReview(int id, string? returnUrl)
+        {
+            return SetPublication(id, returnUrl, true, _localizer["Admin_Review_Republished"].Value);
+        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -140,20 +147,37 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             return Back(returnUrl);
         }
 
-        private IActionResult Back(string? returnUrl) =>
-            !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)
+        private IActionResult Back(string? returnUrl)
+        {
+            return !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)
                 ? LocalRedirect(returnUrl)
                 : RedirectToAction(nameof(ReviewList));
+        }
 
-        private static bool IsPending(Review x) => !x.ReviewIsApproved;
-        private static bool IsPublished(Review x) => x.ReviewIsApproved && x.ReviewStatus;
-        private static bool IsRemoved(Review x) => x.ReviewIsApproved && !x.ReviewStatus;
 
-        private static bool Contains(string? text, string term) =>
-            text != null && CultureInfo.InvariantCulture.CompareInfo
+        private static bool IsPending(Review x)
+        {
+            return !x.ReviewIsApproved;
+        }
+
+        private static bool IsPublished(Review x)
+        {
+            return x.ReviewIsApproved && x.ReviewStatus;
+        }
+        private static bool IsRemoved(Review x)
+        {
+            return x.ReviewIsApproved && !x.ReviewStatus;
+        }
+
+        private static bool Contains(string? text, string term)
+        {
+            return text != null && CultureInfo.InvariantCulture.CompareInfo
                 .IndexOf(Fold(text), Fold(term), CompareOptions.IgnoreNonSpace) >= 0;
+        }
 
-        private static string Fold(string value) =>
-            value.ToLower(CultureInfo.GetCultureInfo("tr-TR")).Replace('ı', 'i');
+        private static string Fold(string value)
+        {
+            return value.ToLower(CultureInfo.GetCultureInfo("tr-TR")).Replace('ı', 'i');
+        }
     }
 }
