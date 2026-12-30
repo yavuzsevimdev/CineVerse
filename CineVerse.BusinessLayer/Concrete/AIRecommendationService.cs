@@ -17,10 +17,7 @@ namespace CineVerse.BusinessLayer.Concrete
         private readonly ResponsesClient _responsesClient;
         private readonly OpenAIOptions _options;
 
-        public AIRecommendationService(
-            IMovieService movieService,
-            ResponsesClient responsesClient,
-            IOptions<OpenAIOptions> options)
+        public AIRecommendationService(IMovieService movieService, ResponsesClient responsesClient, IOptions<OpenAIOptions> options)
         {
             _movieService = movieService;
             _responsesClient = responsesClient;
